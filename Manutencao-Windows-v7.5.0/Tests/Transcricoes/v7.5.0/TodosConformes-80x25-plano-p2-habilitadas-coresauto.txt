@@ -1,0 +1,28 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 80x25
+# Cenário fictício: TodosConformes-80x25-plano-p2-habilitadas-coresauto | tema: Padrao | paleta: lida do console | menor contraste de texto: 5,09:1 (Red sobre Black)
+# ------------------------------------------------------------
+ PLANO DE EXCLUSÃO — CONFIRA ANTES DE CONFIRMAR
+     [X] CONTA LOCAL do Windows (removida primeiro; confirmada ausente antes de
+         tocar no perfil)
+     [X] perfil local: pasta C:\Users\joao e associação ProfileList
+     Backup: SEM BACKUP (regra Local >365 dias)
+
+  4. maria.silva.departamento.financeiro (Domínio) — SID S-1-5-21-7-7-7-1101
+     Regra: AD >9 meses — AD >9 meses (classificação pelo AD, independente do
+            uso local): maior lastLogon 2025-12-02 12:00:00Z em
+            dc1.empresa.exemplo (2 de 2 DC(s) responderam), anterior ao limite
+            2025-12-28 12:00:00Z (lastLogonTimestamp ausente). Uso local em
+            2026-09-16 12:00:00Z (Win32_UserProfile.LastUseTime) — não exigido
+            pela regra. Remove só o perfil local; a conta no AD é preservada.
+            SEM backup.
+     [ ] conta no Active Directory — PRESERVADA (nada é gravado no AD)
+     [X] perfil local: pasta C:\Users\maria.silva.departamento.financeiro e
+         associação ProfileList
+     Backup: SEM BACKUP (regra AD >9 meses)
+
+ Total: 4 alvo(s) — 1 com backup verificado (Local >180 dias) · 3 SEM BACKUP
+   (AD >9 meses: 1 · Local >365 dias: 2)
+ Cada alvo é revalidado (sessão, processos, privilégios, idade local e AD)
+   antes da primeira alteração e depois do backup; se a regra efetiva mudar, o
+ [Página 2/3] P próxima · A anterior · ENTER continua · 0 sai
+ Página:

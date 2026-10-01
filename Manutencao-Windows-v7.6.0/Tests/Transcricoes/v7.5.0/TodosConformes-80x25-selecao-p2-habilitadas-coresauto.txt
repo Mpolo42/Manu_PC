@@ -1,0 +1,28 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 80x25
+# Cenário fictício: TodosConformes-80x25-selecao-p2-habilitadas-coresauto | tema: Padrao | paleta: lida do console | menor contraste de texto: 11,27:1 (Cyan sobre Black)
+# ------------------------------------------------------------
+ SELEÇÃO DE ALVOS
+ [X]   3 joao                 Local >365 dias  SEM BACKUP   AUTORIZADO
+         Local 04/08/2025 · AD n/a · SID S-1-5-21-1000-2000-3000-1005
+         Motivo: Local >365 dias: uso local em 2025-08-04 12:00:00Z
+                 (Win32_UserProfile.LastUseTime), há 420 dias — mais de 365.
+                 Precede AD >9 meses e Local >180 dias. SEM backup.
+ [ ]   4 maria.silva.departa… AD >9 meses      SEM BACKUP   AUTORIZADO
+         Local 16/09/2026 · AD 02/12/2025 (InativoConfirmado) ·
+         maria.silva.departamento.financeiro · SID S-1-5-21-7-7-7-1101
+         Motivo: AD >9 meses (classificação pelo AD, independente do uso
+                 local): maior lastLogon 2025-12-02 12:00:00Z em
+                 dc1.empresa.exemplo (2 de 2 DC(s) responderam), anterior ao
+                 limite 2025-12-28 12:00:00Z (lastLogonTimestamp ausente). Uso
+                 local em 2026-09-16 12:00:00Z (Win32_UserProfile.LastUseTime)
+                 — não exigido pela regra. Remove só o perfil local; a conta no
+                 AD é preservada. SEM backup.
+
+ Bloqueados — proteção ativa (1)
+ SEL   # Conta                Política         Backup       Estado
+ [Página 2/4] P próxima · A anterior (a seleção continua valendo)
+ Seleção: 2 alvo(s) — 1 com backup verificado (Local >180 dias) · 1 SEM BACKUP
+   (Local >365 dias: 1)
+ [1,3] marcar [2-5] intervalo [T] todos os autorizados [N] nenhum [P/A] página
+   [C] continuar para o plano [X] cancelar
+  Opção:

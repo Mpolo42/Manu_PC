@@ -1,0 +1,33 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 100x30
+# Cenário fictício: TodosConformes-100x30-plano-p1-habilitadas-claro | tema: Claro | paleta: lida do console | menor contraste de texto: 5,42:1 (DarkRed sobre White)
+# ------------------------------------------------------------
+ PLANO DE EXCLUSÃO — CONFIRA ANTES DE CONFIRMAR
+
+  1. ana.souza (Domínio) — SID S-1-5-21-7-7-7-1102
+     Regra: Local >180 dias — Local >180 dias: uso local em 2026-03-12 12:00:00Z
+            (Win32_UserProfile.LastUseTime), há 200 dias — mais de 180. Backup verificado
+            obrigatório antes de remover.
+     [ ] conta no Active Directory — PRESERVADA (nada é gravado no AD)
+     [X] perfil local: pasta C:\Users\ana.souza e associação ProfileList
+     Backup: Backup VERIFICADO antes de remover, em D:\BackupPerfis (falha no backup = nenhuma
+             remoção)
+
+  2. estagiario2024 (Local) — SID S-1-5-21-1000-2000-3000-1010
+     Regra: Local >365 dias — Local >365 dias: uso local em 2025-05-16 12:00:00Z (LastLogon da
+            conta local (SAM)), há 500 dias — mais de 365. Precede AD >9 meses e Local >180 dias.
+            SEM backup.
+     [X] CONTA LOCAL do Windows (removida primeiro; confirmada ausente antes de tocar no perfil)
+     Backup: SEM BACKUP (regra Local >365 dias)
+
+  3. joao (Local) — SID S-1-5-21-1000-2000-3000-1005
+     Regra: Local >365 dias — Local >365 dias: uso local em 2025-08-04 12:00:00Z
+            (Win32_UserProfile.LastUseTime), há 420 dias — mais de 365. Precede AD >9 meses e Local
+            >180 dias. SEM backup.
+     [X] CONTA LOCAL do Windows (removida primeiro; confirmada ausente antes de tocar no perfil)
+     [X] perfil local: pasta C:\Users\joao e associação ProfileList
+     Backup: SEM BACKUP (regra Local >365 dias)
+
+  4. maria.silva.departamento.financeiro (Domínio) — SID S-1-5-21-7-7-7-1101
+     Regra: AD >9 meses — AD >9 meses (classificação pelo AD, independente do uso local): maior
+ [Página 1/2] P próxima · A anterior · ENTER continua · 0 sai
+ Página:

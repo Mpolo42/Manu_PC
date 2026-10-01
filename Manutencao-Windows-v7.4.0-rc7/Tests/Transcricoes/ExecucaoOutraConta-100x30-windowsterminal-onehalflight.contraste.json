@@ -1,0 +1,54 @@
+{
+    "Captura":  "ExecucaoOutraConta-100x30-windowsterminal-onehalflight",
+    "Tema":  "Padrao",
+    "Paleta":  "lida do console",
+    "Host":  "ConsoleHost",
+    "PowerShell":  "5.1.26100.9549",
+    "Largura":  120,
+    "Altura":  40,
+    "FundoPadrao":  "Black",
+    "MenorRazao":  4.31,
+    "ParesAbaixoDe45":  [
+                            {
+                                "Texto":  "DarkGray",
+                                "Fundo":  "Black",
+                                "Celulas":  354,
+                                "Razao":  4.31
+                            }
+                        ],
+    "ParesAbaixoDe3":  [
+
+                       ],
+    "Pares":  [
+                  {
+                      "Texto":  "DarkGray",
+                      "Fundo":  "Black",
+                      "Celulas":  354,
+                      "Razao":  4.31
+                  },
+                  {
+                      "Texto":  "Green",
+                      "Fundo":  "Black",
+                      "Celulas":  16,
+                      "Razao":  8.49
+                  },
+                  {
+                      "Texto":  "Cyan",
+                      "Fundo":  "Black",
+                      "Celulas":  143,
+                      "Razao":  11.27
+                  },
+                  {
+                      "Texto":  "Gray",
+                      "Fundo":  "Black",
+                      "Celulas":  858,
+                      "Razao":  12.18
+                  },
+                  {
+                      "Texto":  "Yellow",
+                      "Fundo":  "Black",
+                      "Celulas":  66,
+                      "Razao":  16.91
+                  }
+              ]
+}

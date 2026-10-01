@@ -1,0 +1,2027 @@
+{
+    "Versao":  "7.4.0-rc7",
+    "Motor":  "powershell",
+    "DataUtc":  "2026-09-28T23:04:39.1951683Z",
+    "ScriptSha256":  "52DB3E6956C36564D314D48B5A4624532E18A66FAE0AB82B154A2774A1E897FC",
+    "Observacao":  "Razão de contraste WCAG 2.x calculada com a paleta LIDA do console de captura, sobre as células com caractere visível. Temas emulados só na janela de captura.",
+    "Capturas":  [
+                     {
+                         "Captura":  "AcessoNegado-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-100x30-altocontrasteemulado",
+                         "Tema":  "AltoContrasteEmulado",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-100x30-claro",
+                         "Tema":  "Claro",
+                         "MenorRazao":  7.33,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-100x30-legadovga",
+                         "Tema":  "LegadoVGA",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-redimensionamento1-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-redimensionamento2-80x24",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-redimensionamento3-30x15",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AcessoNegado-redimensionamento4-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-100x30-altocontrasteemulado",
+                         "Tema":  "AltoContrasteEmulado",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-100x30-claro",
+                         "Tema":  "Claro",
+                         "MenorRazao":  7.33,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-100x30-legadovga",
+                         "Tema":  "LegadoVGA",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-100x48",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-100x48-detalhes",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AdIndisponivel-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AposOpcao12-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AposOpcao12-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AposOpcao12-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "AposOpcao12-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "AposOpcao12-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAntigo-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAntigo-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAntigo-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAntigo-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAntigo-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAusente-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAusente-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAusente-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAusente-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "CacheAusente-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ContaLocalEmMaquinaAD-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ContaLocalEmMaquinaAD-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ContaLocalEmMaquinaAD-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ContaLocalEmMaquinaAD-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ContaLocalEmMaquinaAD-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "DominioDiferente-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-100x30-altocontrasteemulado",
+                         "Tema":  "AltoContrasteEmulado",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-100x30-claro",
+                         "Tema":  "Claro",
+                         "MenorRazao":  7.33,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-100x30-legadovga",
+                         "Tema":  "LegadoVGA",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-100x48",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-100x48-detalhes",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ExecucaoOutraConta-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "FalhaAtualizacao-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "FalhaAtualizacao-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "FalhaAtualizacao-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "FalhaAtualizacao-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "FalhaAtualizacao-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  11.27,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "GerenciadoPorPolitica-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "GerenciadoPorPolitica-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "GerenciadoPorPolitica-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "GerenciadoPorPolitica-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "GerenciadoPorPolitica-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "IdentidadeLonga-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "ModoSimulacao-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SecureBootDesativado-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "SecureBootDesativado-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "SecureBootDesativado-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "SecureBootDesativado-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SecureBootDesativado-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "SessaoSistema-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-100x30-altocontrasteemulado",
+                         "Tema":  "AltoContrasteEmulado",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-100x30-claro",
+                         "Tema":  "Claro",
+                         "MenorRazao":  7.33,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-100x30-legadovga",
+                         "Tema":  "LegadoVGA",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-100x48",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-100x48-detalhes",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TodosConformes-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TpmNaoPronto-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TpmNaoPronto-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TpmNaoPronto-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "TpmNaoPronto-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "TpmNaoPronto-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-100x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  294,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-100x30-altocontrasteemulado",
+                         "Tema":  "AltoContrasteEmulado",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-100x30-claro",
+                         "Tema":  "Claro",
+                         "MenorRazao":  7.33,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-100x30-legadovga",
+                         "Tema":  "LegadoVGA",
+                         "MenorRazao":  5.32,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-120x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-120x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  4.31,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+                                                 {
+                                                     "Texto":  "DarkGray",
+                                                     "Fundo":  "Black",
+                                                     "Celulas":  354,
+                                                     "Razao":  4.31
+                                                 }
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-25x40",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-40x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-79x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-80x14",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-80x20",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-80x25",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-80x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     },
+                     {
+                         "Captura":  "UefiAguardandoReinicio-99x30",
+                         "Tema":  "Padrao",
+                         "MenorRazao":  8.49,
+                         "ParesAbaixoDe3":  [
+
+                                            ],
+                         "ParesAbaixoDe45":  [
+
+                                             ]
+                     }
+                 ]
+}

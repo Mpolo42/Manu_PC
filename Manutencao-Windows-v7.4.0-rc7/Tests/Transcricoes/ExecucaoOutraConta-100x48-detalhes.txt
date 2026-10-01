@@ -1,0 +1,51 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 100x48
+# Cenário fictício: ExecucaoOutraConta-100x48-detalhes | tema: Padrao | paleta: lida do console | menor contraste de texto: 8,49:1 (Green sobre Black)
+# ------------------------------------------------------------
+
+ Detalhes do diagnóstico
+ Sistema          Windows 11 build 26100 — Microsoft Windows 11 Pro
+ Usuário sessão   EMPRESA\maria | sessão 3, RDP, ativa | origem WTS da sessão do processo
+ Executando como  EMPRESA\suporte.admin | SID S-1-5-21-1000-2000-3000-1001 | origem token do
+                  processo
+                  identidade coletada em 26/09/2026 14:05:00 (atualizada pela opção 7)
+ Domínio/autoridade EMPRESA
+ Computador       AD empresa.exemplo
+ Consulta AD      não feita
+ Opção 13         [BLOQUEADO] Trava global ativa + remoção desligada + backup não configurado +
+                  dominio + só avalia
+ Opção 13 travas  [TRAVA] trava global ativa (ExcluirContasLocais=false) — nenhuma exclusão em
+                  nenhuma política | [TRAVA] política AD >9 meses desligada
+                  (PermitirRemoverPerfisInativosAD=false) | [BACKUP] a política AD exige backup
+                  (CriarBackupPerfil=true com DestinoBackup) ou PerfisInativosADSemBackup=true
+                  explícito | [DOMINIO] perfil de conta de domínio
+                  (PermitirRemoverPerfilDominio=false)
+ Coleta           26/09/2026 14:05:00 (UTC 17:05:00) | há 3 min | rodada 1 | origem Preparacao
+ Situação         Última consulta: 14:05 • há 3 min; válida até 14:35
+ Fontes           TPM = Consultada | Secure Boot = Consultada | Certificados UEFI = Consultada |
+                  Disco C: = Consultada
+
+ Segurança do sistema                           Última consulta: 14:05 • há 3 min; válida até 14:35
+ [OK]         TPM 2.0              Pronto para uso
+ [OK]         Secure Boot          Ativado
+ [OK]         Certificados UEFI    Atualizados (CA 2023)
+ [INFO]       Disco C:             82,30 GB livres de 200,00 GB (41,2%)
+ [OK]         Data e hora          Sincronizado às 14:04 (a.ntp.exemplo)
+ TPM              consulta realizada | resultado Conforme | presente sim | versão 2.0, 0, 1.59 |
+                  habilitado sim | ativado sim | pronto sim
+ Secure Boot      consulta realizada | resultado Ativo
+ Certificados     consulta realizada | resultado Atualizado | UEFICA2023Status Updated |
+                  AvailableUpdates 0x0 | política não | tarefa Secure-Boot-Update existe
+                  último evento nenhum | eventos desde o boot: nenhum
+ Log completo     (linha abaixo)
+   C:\ProgramData\Manutencao-Windows\Logs\Manutencao_Windows_2026-09-26_140500_EXEMPLO00001.log
+ Observação       Esta opção só consulta. Certificados UEFI só são alterados pela opção 12.
+
+
+
+
+
+
+
+
+
+

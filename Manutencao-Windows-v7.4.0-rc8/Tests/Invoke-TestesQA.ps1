@@ -1,0 +1,527 @@
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+    Suíte dos achados de QA da v7.4.0-rc2 (portátil, somente mocks e dados
+    fictícios). Participa do código de saída e do gate de empacotamento.
+
+.DESCRIPTION
+    Grupos:
+      Q1  QA-01 — relógio: prova de sincronização/medição, âncora UTC validada,
+          saltos do relógio de parede, coerência monotônica, RunId, validade;
+          transição de estados e fluxos de exclusão (política 365, conta sem
+          perfil, revalidação imediata);
+      Q2  QA-02 — contrato de completude de Get-StatusAgregadoDiagnostico;
+      Q3  QA-03 — contrato de completude de Get-BloqueioDependencia;
+      Q4  console: largura mínima, altura insuficiente, redimensionamento, notas
+          da opção 13, [SEM DADO] x [FALHA], [ANTERIOR], cor padrão do tema;
+      Q5  harness: remoção recursiva validada e detector de impureza.
+    As fixtures de Q2/Q3 são montadas À MÃO (independentes dos produtores),
+    para que teste e implementação não compartilhem o mesmo erro.
+    Tipos: Reproducao (falha na 7.4.0-rc2), Regressao (contrato novo da rc3;
+    na rc2 falha por ausência ou por contrato antigo), Positivo (guarda:
+    comportamento que JÁ era correto na rc2 ou fluxo autorizado que precisa
+    continuar possível; passa nas duas), Contrato. O resultado de cada caso
+    contra a rc2 fica em Tests\Resultados\reproducao-rc2-Invoke-TestesQA-*.json.
+
+.EXAMPLE
+    .\Invoke-TestesQA.ps1
+    .\Invoke-TestesQA.ps1 -ScriptPath <rc2>\Manutencao-Windows.ps1 -Grupos Q1,Q2,Q3
+#>
+param(
+    [string]$ScriptPath = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Manutencao-Windows.ps1'),
+    [string]$ArquivoResultado,
+    [string[]]$Grupos = @('Q1', 'Q2', 'Q3', 'Q4', 'Q5'),
+    [switch]$Detalhado
+)
+$Grupos = @($Grupos | ForEach-Object { "$_" -split '[,;\s]+' } | Where-Object { $_ })
+$raizTestes = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+. (Join-Path $raizTestes 'Harness.ps1')
+$Script:H.Suite = 'QA'; $Script:H.Detalhado = [bool]$Detalhado
+Set-ExecucaoSuite -Disponiveis @('Q1', 'Q2', 'Q3', 'Q4', 'Q5') -Solicitados $Grupos   # rc6 — execução filtrada por -Grupos é PARCIAL
+$plano = Get-PlanoImportacao -Caminho $ScriptPath
+if ($plano.Modo -eq 'DotSource') { . $plano.Caminho } else { . $plano.Bloco }
+Initialize-Sandbox -Rotulo 'mwqa'
+. (Join-Path $raizTestes 'Fixturas-Painel.ps1')
+Write-Host ("Script: {0} | importação: {1} | PowerShell {2}" -f (Split-Path $ScriptPath -Leaf), $plano.Modo, $PSVersionTable.PSVersion) -ForegroundColor Gray
+
+$Interface = 'Tecnico'; $NaoPausar = $true; $Silencioso = $true; $Elevado = $false
+$Tarefas = @(); $Simular = $false; $RelatorioJson = $false; $LogPath = $null; $ConfigPath = $null
+Set-Item -Path 'function:script:Write-Log' -Value { param([string]$Mensagem, [string]$Nivel = 'INFO', [switch]$SemConsole) [void]$Script:Log.Add("[$Nivel] $Mensagem") }
+Set-Item -Path 'function:script:Write-Titulo' -Value { param([string]$Texto) }
+$Script:H.Originais['Write-Log'] = ${function:Write-Log}; $Script:H.Originais['Write-Titulo'] = ${function:Write-Titulo}
+function Test-Grupo { param([string]$G) return ($Grupos -contains $G) }
+function Test-FuncaoExiste { param([string]$Nome) return [bool](Get-Command -Name $Nome -CommandType Function -ErrorAction SilentlyContinue) }
+
+$Script:RaizPerfis = Join-Path $Script:H.TmpBase 'Users'
+Microsoft.PowerShell.Management\New-Item -ItemType Directory -Path $Script:RaizPerfis -Force | Out-Null
+$T0 = [datetime]::SpecifyKind([datetime]'2026-09-26T12:00:00', [DateTimeKind]::Utc)
+$SID_JOAO = 'S-1-5-21-1-1-1-1005'; $SID_SEMPERFIL = 'S-1-5-21-1-1-1-1010'
+
+$Script:RotasCim = @{}
+function Set-RotaCim { param([string]$Chave, [scriptblock]$Corpo) $Script:RotasCim[$Chave] = $Corpo }
+$Script:MockCim = {
+    [CmdletBinding()] param([string]$ClassName, [string]$Filter, [string]$Namespace, [string]$Query)
+    $chave = if ($Query) { 'QUERY' } else { $ClassName }
+    if ($Script:RotasCim.ContainsKey($chave)) { return (& $Script:RotasCim[$chave] $Filter $Namespace $Query) }
+    Register-Violacao 'Get-CimInstance' "classe não roteada: $chave"; throw "Get-CimInstance não roteado no teste: $chave"
+}
+function New-DepsCompletas { [pscustomobject]@{ PorSid = @{}; NaoResolvidos = @(); Completo = $true; Mapa = @{}
+    Fontes = [ordered]@{ Servicos = [pscustomobject]@{ Nome = 'Servicos'; Disponivel = $true; Consultada = $true; Itens = 0; Erro = $null }
+                         Tarefas  = [pscustomobject]@{ Nome = 'Tarefas';  Disponivel = $true; Consultada = $true; Itens = 0; Erro = $null } } } }
+function Reset-Cenario {
+    Reset-TodosMocks; Clear-Chamadas; $Script:Log.Clear(); $Script:RotasCim = @{}
+    $Script:Estado.RunId = 'TESTE0000001'; $Script:Estado.ModoEfetivo = 'Corporativo'; $Script:Estado.Simulacao = $false
+    $Script:Estado.DestrutivoBloqueado = $false; $Script:Estado.ModulosSolicitados = $null; $Script:Estado.TarefasSolicitadas = @()
+    $Script:Estado.Cancelado = $false; $Script:Estado.PoliticaAtiva = 'Manual'; $Script:Estado.PreparacaoConcluida = $true
+    $Script:Estado.Hora = $null; $Script:Estado.Seguranca = $null
+    $Script:Estado.ReferenciaTemporalConfiavel = $false; $Script:Estado.MotivoReferenciaTemporal = 'não avaliado'
+    $Script:Estado.ReferenciaTemporalValidaAteSeg = $null; $Script:Estado.EvidenciaTemporal = $null
+    $Script:ReferenciaTempo = $null; $Script:RelogioFixoUtc = $null
+    foreach ($k in @('DiagnosticoTentativa', 'SolicitacaoUEFI')) { if ($Script:Estado.Contains($k)) { $Script:Estado[$k] = $null } }
+    $Script:Modulos = [ordered]@{}; $Script:ModulosDetalhe = [ordered]@{}
+    foreach ($k in @($Script:Stats.Keys)) { $Script:Stats[$k] = 0 }
+    $Script:Config = Get-DefaultConfig
+    $Script:Ambiente = [pscustomobject]@{
+        Administrador = $true; UsuarioSID = 'S-1-5-21-9-9-9-1001'; Usuario = 'tester'; Sessoes = @(); SessoesCompleto = $true
+        PartOfDomain = $false; PapelMaquina = 1; PapelMaquinaTexto = 'Estação'; Computador = 'PC-TESTE'; PerfilAmbiente = 'Teste'
+        SO = 'Windows'; Versao = '10.0'; Build = 26100; Arquitetura = '64 bits'; Geracao = 'Windows 11'; TipoIngresso = 'Workgroup'
+    }
+    $Script:ContasLocaisCompleto = $true
+    $Script:Silencioso = $true; $Script:NaoPausar = $true
+    Set-Mock 'Get-CimInstance' $Script:MockCim
+    Set-Mock 'Test-Administrator' { return $true }
+}
+function Set-Travas { $Script:Config.ExcluirContasLocais = $true; $Script:Config.ExcluirInativos365SemBackup = $true }
+function New-PerfilQA { param([string]$Sid, [string]$Nome, [datetime]$UltimoUsoUtc)
+    $dir = Join-Path $Script:RaizPerfis $Nome
+    if (-not (Microsoft.PowerShell.Management\Test-Path -LiteralPath $dir)) { Microsoft.PowerShell.Management\New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    (Microsoft.PowerShell.Management\Get-Item -LiteralPath $dir -Force).LastWriteTime = $UltimoUsoUtc.ToLocalTime()
+    [pscustomobject]@{ SID = $Sid; LocalPath = $dir; Loaded = $false; Special = $false; LastUseTime = $UltimoUsoUtc } }
+
+# ---- relógio simulado -------------------------------------------------------
+# Relógio de PAREDE = $Script:RelogioFixoUtc (o que [DateTime]::UtcNow devolveria);
+# relógio MONOTÔNICO = $Script:MonoAgora; medição de desvio = $Script:DesvioSim.
+function Set-Relogio {
+    param([datetime]$ParedeUtc, [double]$AgoraSeg = 1000.0, [object]$Desvio = $null)
+    $Script:RelogioFixoUtc = $ParedeUtc; $Script:MonoAgora = $AgoraSeg; $Script:DesvioSim = $Desvio
+    Set-Mock 'Get-SegundosMonotonicos' { return $Script:MonoAgora }
+    Set-Mock 'Get-FonteHoraAtual' { return 'time.windows.com,0x8' }
+    Set-Mock 'Measure-DesvioRelogio' { Add-Chamada 'Medir'
+        if ($null -eq $Script:DesvioSim) { return [pscustomobject]@{ Medido = $false; DesvioSegundos = $null; Servidor = $null; Amostras = 0; Erro = 'sem resposta NTP (simulado)' } }
+        # rc4 (contrato): a medição traz as amostras vinculadas ao relógio simulado
+        return (New-MedicaoDesvioTeste -Desvio ([double]$Script:DesvioSim) -Servidor 'ntp.exemplo') }
+}
+function Set-ProvaSinc { param([datetime]$ValidadoUtc = $T0, [double]$Seg = 990.0, [string]$RunId = 'TESTE0000001', [switch]$SemValidadoUtc)
+    $h = [ordered]@{ RunId = $RunId; Origem = 'Preparacao'; Tentado = $true; Realizado = $true; Simulado = $false; FonteDepois = 'time.windows.com'; CodigoResync = 0; ConcluidoEmSeg = $Seg }
+    if (-not $SemValidadoUtc) { $h.ValidadoUtc = $ValidadoUtc }
+    $Script:Estado.Hora = [pscustomobject]$h }
+function Get-AncoraUtc { if ($Script:ReferenciaTempo) { return [datetime]$Script:ReferenciaTempo.Utc }; return $null }
+
+# =============================================================================
+if (Test-Grupo 'Q1') {
+Write-Host ''; Write-Host '=== Q1 — QA-01: RELÓGIO, ÂNCORA VALIDADA E SALTOS ===' -ForegroundColor Cyan
+
+# Cenário do relatório: sincronização realizada há 10 s; âncora anterior em
+# 26/09/2026; salto do relógio de parede para 26/09/2028.
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$r1 = Test-ReferenciaTemporal -Perfis @()
+$Script:RelogioFixoUtc = $T0.AddYears(2).AddSeconds(20); $Script:MonoAgora = 1010.0
+Clear-Chamadas
+$r2 = Test-ReferenciaTemporal -Perfis @()
+$Script:AncoraDepoisDoSalto = Get-AncoraUtc
+$Script:VigenteDepoisDoSalto = Test-ReferenciaTemporalVigente
+$Script:MedicoesDepoisDoSalto = Get-Chamadas 'Medir'
+Test-Caso -Id 'Q1.1' -Tipo Reproducao 'Salto de +2 anos com sincronização de 10 s atrás => evidência NÃO confiável' { ($r1 -eq $true) -and ($r2 -eq $false) }
+Test-Caso -Id 'Q1.2' -Tipo Reproducao 'Salto de +2 anos => âncora NÃO é recriada com o relógio de parede (continua em 2026)' {
+    ($null -ne $Script:AncoraDepoisDoSalto) -and ($Script:AncoraDepoisDoSalto.Year -eq 2026) }
+Test-Caso -Id 'Q1.3' -Tipo Reproducao 'Salto detectado => nova evidência é buscada (medição de desvio chamada)' { $Script:MedicoesDepoisDoSalto -ge 1 }
+Test-Caso -Id 'Q1.4' -Tipo Reproducao 'Depois do salto a evidência não está vigente' { $Script:VigenteDepoisDoSalto -eq $false }
+$Script:RelogioFixoUtc = $null   # remove o gancho de relógio de parede (como no relatório)
+Test-Caso -Id 'Q1.5' -Tipo Reproducao 'Sem o gancho: perfil usado em 25/09/2026 NÃO passa de 365 dias pela âncora armazenada' {
+    $uso = [pscustomobject]@{ TemFonteConfiavel = $true; DataConservadora = $T0.AddDays(-1); DiasInatividade = 1; DiasInatividadeExato = 1.0; FonteConfiavel = 'teste' }
+    -not (Test-InatividadeExcedida -Uso $uso -Dias 365).Excedida }
+
+# Salto de -2 anos (base 2030 -> 2028, ambos acima do ano mínimo)
+$T2030 = [datetime]::SpecifyKind([datetime]'2030-09-26T12:00:00', [DateTimeKind]::Utc)
+Reset-Cenario; Set-Relogio -ParedeUtc $T2030.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T2030 -Seg 990
+$null = Test-ReferenciaTemporal -Perfis @()
+$Script:RelogioFixoUtc = $T2030.AddYears(-2); $Script:MonoAgora = 1010.0
+Test-Caso -Id 'Q1.6' -Tipo Reproducao 'Salto de -2 anos => NÃO confiável e âncora preservada' { (-not (Test-ReferenciaTemporal -Perfis @())) -and ((Get-AncoraUtc).Year -eq 2030) }
+
+# Pequeno desvio permitido: a referência avança pelo monotônico, não pela parede
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$null = Test-ReferenciaTemporal -Perfis @()
+$Script:RelogioFixoUtc = $T0.AddSeconds(20 + 120); $Script:MonoAgora = 1010.0
+$r = Test-ReferenciaTemporal -Perfis @()
+Test-Caso -Id 'Q1.7' -Tipo Reproducao 'Desvio de +120 s (dentro de 300 s): confiável, e "agora" = UTC validado + tempo monotônico (T0+20 s), não o relógio de parede' {
+    ($r -eq $true) -and ((Get-AgoraUtc) -eq $T0.AddSeconds(20)) -and ((Get-AncoraUtc) -eq $T0) }
+Test-Caso -Id 'Q1.8' -Tipo Positivo 'Desvio pequeno permitido não gera medição nova' { (Get-Chamadas 'Medir') -eq 0 }
+
+# Desvio acima da tolerância, com medição nova que comprova o relógio atual
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000 -Desvio 0.2; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$null = Test-ReferenciaTemporal -Perfis @()
+$Script:RelogioFixoUtc = $T0.AddSeconds(20 + 301); $Script:MonoAgora = 1010.0
+$r = Test-ReferenciaTemporal -Perfis @()
+Test-Caso -Id 'Q1.9' -Tipo Regressao 'Salto de 301 s => nova medição; medição dentro do limite cria âncora NOVA de origem "Desvio"' {
+    ($r -eq $true) -and ((Get-Chamadas 'Medir') -ge 1) -and ("$($Script:ReferenciaTempo.Origem)" -eq 'Desvio') -and ((Get-AncoraUtc) -eq $T0.AddSeconds(321)) }
+
+# Validade expirada
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(3700) -AgoraSeg 4690 -Desvio 0.3; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+Test-Caso -Id 'Q1.10' -Tipo Positivo 'Validade expirada => medição nova; medição boa => confiável' { (Test-ReferenciaTemporal -Perfis @()) -and ((Get-Chamadas 'Medir') -ge 1) }
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(3700) -AgoraSeg 4690; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+Test-Caso -Id 'Q1.11' -Tipo Positivo 'Validade expirada e medição indisponível => NÃO confiável' { -not (Test-ReferenciaTemporal -Perfis @()) }
+
+# RunId diferente
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990 -RunId 'OUTRAEXECUCAO'
+Test-Caso -Id 'Q1.12' -Tipo Positivo 'Prova de sincronização de OUTRO RunId não vale' { -not (Test-ReferenciaTemporal -Perfis @()) }
+Reset-Cenario; $Script:ReferenciaTempo = [pscustomobject]@{ Utc = [datetime]::SpecifyKind([datetime]'2020-01-01', 'Utc'); Seg = 0.0; Origem = 'Sincronizacao'; RunId = 'OUTRAEXECUCAO'; ValidoAteSeg = [double]::MaxValue }
+Set-Mock 'Get-SegundosMonotonicos' { return 1000.0 }
+Test-Caso -Id 'Q1.13' -Tipo Reproducao 'Âncora de OUTRO RunId é ignorada por Get-AgoraUtc (usa o relógio de parede)' { [Math]::Abs(((Get-AgoraUtc) - [DateTime]::UtcNow).TotalSeconds) -lt 30 }
+
+# Tempo monotônico incoerente
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T0 -Seg 5000
+Test-Caso -Id 'Q1.14' -Tipo Reproducao 'Sincronização "no futuro" do relógio monotônico (5000 s > 1000 s) => NÃO confiável' { -not (Test-ReferenciaTemporal -Perfis @()) }
+Reset-Cenario; $Script:ReferenciaTempo = [pscustomobject]@{ Utc = $T0; Seg = 5000.0; Origem = 'Sincronizacao'; RunId = 'TESTE0000001'; ValidoAteSeg = [double]::MaxValue }
+Set-Mock 'Get-SegundosMonotonicos' { return 1000.0 }
+Test-Caso -Id 'Q1.15' -Tipo Reproducao 'Âncora com instante monotônico no futuro é ignorada por Get-AgoraUtc' { [Math]::Abs(((Get-AgoraUtc) - [DateTime]::UtcNow).TotalSeconds) -lt 30 }
+
+# Ausência de âncora e de prova
+Reset-Cenario; Set-Relogio -ParedeUtc $T0 -AgoraSeg 1000
+Test-Caso -Id 'Q1.16' -Tipo Positivo 'Sem âncora, sem sincronização e sem medição => NÃO confiável (SEM_PROVA)' {
+    (-not (Test-ReferenciaTemporal -Perfis @())) -and ("$($Script:Estado.MotivoReferenciaTemporal)" -match 'SEM_PROVA') }
+
+# Sincronização normal: conjunto coerente
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$r = Test-ReferenciaTemporal -Perfis @()
+Test-Caso -Id 'Q1.17' -Tipo Regressao 'Sincronização normal: âncora = {UTC validado, instante monotônico, origem, RunId, validade} da PROVA, não do relógio de parede' {
+    $a = $Script:ReferenciaTempo
+    $r -and ($a.Utc -eq $T0) -and ([double]$a.Seg -eq 990) -and ("$($a.Origem)" -eq 'Sincronizacao') -and ("$($a.RunId)" -eq 'TESTE0000001') -and
+    ([double]$a.ValidoAteSeg -eq (990 + 3600)) -and ([double]$Script:Estado.ReferenciaTemporalValidaAteSeg -eq (990 + 3600)) }
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -Seg 990 -SemValidadoUtc
+Test-Caso -Id 'Q1.18' -Tipo Regressao 'Prova de sincronização SEM o UTC validado é incompleta (e sem medição => NÃO confiável)' { -not (Test-ReferenciaTemporal -Perfis @()) }
+
+# Transição de estados: normal -> salto -> bloqueio -> relógio volta -> normal
+Reset-Cenario; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000 -Desvio (2.0 * 365 * 86400); Set-ProvaSinc -ValidadoUtc $T0 -Seg 990; Set-Travas
+$pJoaoAntigo = New-PerfilQA $SID_JOAO 'joao' $T0.AddDays(-400)
+$usoAntigo = [pscustomobject]@{ TemFonteConfiavel = $true; DataConservadora = $T0.AddDays(-400); DiasInatividade = 400; DiasInatividadeExato = 400.0; FonteConfiavel = 'teste' }
+$contas = @{ $SID_JOAO = [pscustomobject]@{ Nome = 'joao'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-400) } }
+$adm = [pscustomobject]@{ Sids = @(); SidsGrupos = @(); Confiavel = $true; AninhadosCompletos = $true }
+$codigosDe = { @(Get-CodigosMotivo (Test-ProtectedUser -Perfil $pJoaoAntigo -Admins $adm -ContasLocais $contas -MachineSid 'S-1-5-21-1-1-1' -Uso $usoAntigo -Dias 365 -Politica 'Manual' -Dependencias (New-DepsCompletas))) }
+$seq = [ordered]@{}
+$seq.a_normal = (Test-ReferenciaTemporal -Perfis @()) -and (Test-ReferenciaTemporalVigente) -and ((& $codigosDe) -notcontains 'RELOGIO')
+$Script:RelogioFixoUtc = $T0.AddYears(2).AddSeconds(40); $Script:MonoAgora = 1030.0
+$seq.b_vigente_falso = -not (Test-ReferenciaTemporalVigente)
+$seq.c_bloqueio_relogio = (& $codigosDe) -contains 'RELOGIO'
+$seq.d_reavaliacao_falsa = -not (Test-ReferenciaTemporal -Perfis @())
+$Script:RelogioFixoUtc = $T0.AddSeconds(60); $Script:MonoAgora = 1050.0
+$seq.e_volta_normal = (Test-ReferenciaTemporal -Perfis @()) -and ((& $codigosDe) -notcontains 'RELOGIO')
+Test-Caso -Id 'Q1.19' -Tipo Reproducao ('Transição de estados normal -> salto -> bloqueio -> volta: {0}' -f (($seq.Keys | ForEach-Object { '{0}={1}' -f $_, $seq[$_] }) -join ' ')) {
+    @($seq.Values | Where-Object { $_ -ne $true }).Count -eq 0 }
+
+# Fluxo de exclusão (política 365, Corporativo) com relógio saltado: ZERO exclusões
+function Set-MocksFluxo365 { param([object[]]$Perfis, [hashtable]$Contas)
+    $Script:PerfisF = @($Perfis); $Script:ContasF = $Contas
+    Set-RotaCim 'Win32_UserProfile' { param($f) if ($f) { return @($Script:PerfisF | Where-Object { $f -match [regex]::Escape($_.SID) }) }; return $Script:PerfisF }
+    Set-RotaCim 'Win32_UserAccount' { param($f) @() }
+    Set-Mock 'Get-SidsAdministradores' { [pscustomobject]@{ Sids = @(); SidsGrupos = @(); Confiavel = $true; AninhadosCompletos = $true } }
+    Set-Mock 'Get-ContasLocaisMap' { $Script:ContasLocaisCompleto = $true; return $Script:ContasF }
+    Set-Mock 'Get-MachineSid' { 'S-1-5-21-1-1-1' }
+    Set-Mock 'Get-DependenciasDeContas' { New-DepsCompletas }
+    Set-Mock 'Get-SessoesAtivas' { @() }
+    Set-Mock 'Get-InventarioSessoes' { [pscustomobject]@{ Sessoes = @(); Completo = $true; Falhas = @() } }
+    Set-Mock 'Remove-UserProfileControlled' { [CmdletBinding()] param($Usuario, [int]$Dias, [string]$Politica) Add-Chamada ("RemoverPerfil:{0}" -f $Usuario.Nome); return $true }
+    Set-Mock 'Remove-ContaLocalSemPerfil' { [CmdletBinding()] param($Conta) Add-Chamada ("RemoverConta:{0}" -f $Conta.Nome); return $true }
+}
+Reset-Cenario; Set-Travas; Set-Relogio -ParedeUtc $T0.AddYears(2).AddSeconds(10) -AgoraSeg 1000 -Desvio (2.0 * 365 * 86400); Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$pRecente = New-PerfilQA $SID_JOAO 'joao' $T0.AddDays(-10)
+Set-MocksFluxo365 -Perfis @($pRecente) -Contas @{ $SID_JOAO = [pscustomobject]@{ Nome = 'joao'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-10) }
+                                                  $SID_SEMPERFIL = [pscustomobject]@{ Nome = 'semperfil'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-10) } }
+Invoke-PoliticaInativos365 -Origem 'Corporativo'
+Test-Caso -Id 'Q1.20' -Tipo Reproducao 'Política 365 com relógio de parede +2 anos: ZERO exclusões de perfil e de conta sem perfil (uso real há 10 dias)' {
+    ((Get-Chamadas 'RemoverPerfil*') -eq 0) -and ((Get-Chamadas 'RemoverConta*') -eq 0) }
+Reset-Cenario; Set-Travas; Set-Relogio -ParedeUtc $T0.AddSeconds(10) -AgoraSeg 1000; Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$pVelho = New-PerfilQA $SID_JOAO 'joao' $T0.AddDays(-400)
+Set-MocksFluxo365 -Perfis @($pVelho) -Contas @{ $SID_JOAO = [pscustomobject]@{ Nome = 'joao'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-400) }
+                                                $SID_SEMPERFIL = [pscustomobject]@{ Nome = 'semperfil'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-500) } }
+Invoke-PoliticaInativos365 -Origem 'Corporativo'
+Test-Caso -Id 'Q1.21' -Tipo Positivo 'Relógio coerente e travas ligadas: o fluxo autorizado continua possível (1 perfil + 1 conta sem perfil)' {
+    ((Get-Chamadas 'RemoverPerfil:joao') -eq 1) -and ((Get-Chamadas 'RemoverConta:semperfil') -eq 1) }
+
+# Conta sem perfil (caminho real) com relógio saltado depois de uma avaliação
+Reset-Cenario; Set-Travas; $Script:Estado.PoliticaAtiva = 'Inativos365'
+Set-Relogio -ParedeUtc $T0.AddYears(2).AddSeconds(10) -AgoraSeg 1000 -Desvio (2.0 * 365 * 86400); Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+Set-MocksFluxo365 -Perfis @() -Contas @{ $SID_SEMPERFIL = [pscustomobject]@{ Nome = 'semperfil'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-10) } }
+Reset-Mock 'Remove-ContaLocalSemPerfil'
+Set-Mock 'Remove-LocalUser' { [CmdletBinding()] param($SID, $Name) Add-Chamada 'MUT:Remove-LocalUser' }
+$null = Test-ReferenciaTemporal -Perfis @()
+$rc = Remove-ContaLocalSemPerfil -Conta ([pscustomobject]@{ Nome = 'semperfil'; SID = $SID_SEMPERFIL; LastLogon = $T0.AddDays(-10) })
+Test-Caso -Id 'Q1.22' -Tipo Reproducao 'Conta sem perfil com relógio saltado: não removida, zero chamadas de exclusão' { ($rc -eq $false) -and ((Get-Chamadas 'MUT:*') -eq 0) }
+
+# Revalidação imediata com relógio saltado
+# (rc8: política Manual exige backup — ligado para a revalidação chegar à etapa do relógio)
+Reset-Cenario; Set-Travas; $Script:Config.CriarBackupPerfil = $true; $Script:Config.DestinoBackup = (Join-Path $Script:H.TmpBase 'bkp')
+Set-Relogio -ParedeUtc $T0.AddYears(2).AddSeconds(10) -AgoraSeg 1000 -Desvio (2.0 * 365 * 86400); Set-ProvaSinc -ValidadoUtc $T0 -Seg 990
+$pR = New-PerfilQA $SID_JOAO 'joao' $T0.AddDays(-10)
+Set-MocksFluxo365 -Perfis @($pR) -Contas @{ $SID_JOAO = [pscustomobject]@{ Nome = 'joao'; Desabilitada = $false; Bloqueada = $false; LastLogon = $T0.AddDays(-10) } }
+$null = Test-ReferenciaTemporal -Perfis @()
+Test-Caso -Id 'Q1.23' -Tipo Reproducao 'Revalidação imediata com relógio saltado aborta por [RELOGIO] (nenhuma etapa posterior é alcançada)' {
+    $alvo = [pscustomobject]@{ Nome = 'joao'; SID = $SID_JOAO; Perfil = $pR.LocalPath; Tipo = 'Local'; ContaLocal = $true }
+    $rv = Invoke-RevalidacaoImediata -Usuario $alvo -Dias 365
+    ($null -eq $rv) -and (@($Script:Log | Where-Object { $_ -match 'ABORTADO \[RELOGIO\]' }).Count -ge 1) }
+}
+
+# =============================================================================
+if (Test-Grupo 'Q2') {
+Write-Host ''; Write-Host '=== Q2 — QA-02: CONTRATO DE Get-StatusAgregadoDiagnostico ===' -ForegroundColor Cyan
+Reset-Cenario
+function F { param([string]$Estado = 'Consultada', [object]$Principal = $true, [string]$Nome = 'X', [switch]$SemEstado, [switch]$SemPrincipal)
+    $o = [ordered]@{ Nome = $Nome; Rotulo = $Nome; Detalhe = '' }
+    if (-not $SemEstado) { $o.Estado = $Estado }; if (-not $SemPrincipal) { $o.Principal = $Principal }
+    [pscustomobject]$o }
+function A { param($Fontes) Get-StatusAgregadoDiagnostico -Fontes $Fontes }
+function Test-Parcial { param($R) ($R.Status -eq 'PARCIAL') -and ($R.Realizado -eq $false) }
+Test-Caso -Id 'Q2.1' -Tipo Reproducao 'Só Fontes.TPM (Principal, Consultada) => PARCIAL, motivo cita SecureBoot e CertificadosUEFI ausentes' {
+    $r = A ([ordered]@{ TPM = (F -Nome 'TPM') }); (Test-Parcial $r) -and ("$($r.Motivo)" -match 'SecureBoot') -and ("$($r.Motivo)" -match 'CertificadosUEFI') }
+Test-Caso -Id 'Q2.2' -Tipo Positivo 'Fontes nulo => PARCIAL' { Test-Parcial (A $null) }
+Test-Caso -Id 'Q2.3' -Tipo Positivo 'Fontes vazio => PARCIAL' { Test-Parcial (A ([ordered]@{})) }
+Test-Caso -Id 'Q2.4' -Tipo Reproducao 'Chave presente com valor nulo (SecureBoot = $null) => PARCIAL' {
+    Test-Parcial (A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = $null; CertificadosUEFI = (F -Nome 'CertificadosUEFI') })) }
+Test-Caso -Id 'Q2.5' -Tipo Reproducao 'Campo Principal ausente numa fonte obrigatória => PARCIAL (não é descartada em silêncio)' {
+    Test-Parcial (A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot' -SemPrincipal); CertificadosUEFI = (F -Nome 'CertificadosUEFI') })) }
+Test-Caso -Id 'Q2.6' -Tipo Positivo 'Campo Estado ausente => PARCIAL' {
+    Test-Parcial (A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI' -SemEstado) })) }
+Test-Caso -Id 'Q2.7' -Tipo Positivo 'Erro parcial (SecureBoot = Falhou / SemPrivilegio) => PARCIAL' {
+    (Test-Parcial (A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F 'Falhou' -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI') }))) -and
+    (Test-Parcial (A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F 'SemPrivilegio' -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI') }))) }
+Test-Caso -Id 'Q2.8' -Tipo Reproducao 'Dado contraditório: fonte obrigatória marcada Principal=$false => PARCIAL' {
+    Test-Parcial (A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot' -Principal $false); CertificadosUEFI = (F -Nome 'CertificadosUEFI') })) }
+Test-Caso -Id 'Q2.9' -Tipo Reproducao 'Estado com valor desconhecido ou caixa diferente ("consultada", "Talvez") => PARCIAL' {
+    (Test-Parcial (A ([ordered]@{ TPM = (F 'consultada' -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI') }))) -and
+    (Test-Parcial (A ([ordered]@{ TPM = (F 'Talvez' -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI') }))) }
+Test-Caso -Id 'Q2.10' -Tipo Positivo 'Positivo: as três consultadas (disco com falha, complementar) => CONCLUÍDO/Realizado' {
+    $r = A ([ordered]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI'); Disco = (F 'Falhou' -Nome 'Disco' -Principal $false) })
+    ($r.Status -eq 'CONCLUÍDO') -and ($r.Realizado -eq $true) }
+Test-Caso -Id 'Q2.11' -Tipo Regressao 'Fontes em forma de objeto (ex.: lido de JSON) com as três consultadas => CONCLUÍDO' {
+    $r = A ([pscustomobject]@{ TPM = (F -Nome 'TPM'); SecureBoot = (F -Nome 'SecureBoot'); CertificadosUEFI = (F -Nome 'CertificadosUEFI') }); ($r.Status -eq 'CONCLUÍDO') }
+}
+
+# =============================================================================
+if (Test-Grupo 'Q3') {
+Write-Host ''; Write-Host '=== Q3 — QA-03: CONTRATO DE Get-BloqueioDependencia ===' -ForegroundColor Cyan
+Reset-Cenario
+function Fo { param([string]$Nome, [object]$Consultada = $true, [object]$Disponivel = $true, [object]$Erro = $null, [switch]$SemConsultada)
+    $o = [ordered]@{ Nome = $Nome; Disponivel = $Disponivel; Itens = 0; Erro = $Erro }; if (-not $SemConsultada) { $o.Consultada = $Consultada }; [pscustomobject]$o }
+function D { param($Fontes, $PorSid = @{}) [pscustomobject]@{ PorSid = $PorSid; NaoResolvidos = @(); Completo = $true; Mapa = @{}; Fontes = $Fontes } }
+function B { param($Deps) @(Get-BloqueioDependencia -Dependencias $Deps -Sid $SID_JOAO -Tipo 'Local') }
+function Test-Bloq { param([object[]]$M) [bool](@($M | Where-Object { "$_" -like '*DEPENDENCIA_FONTE*' }).Count -gt 0) }
+Test-Caso -Id 'Q3.1' -Tipo Reproducao 'PorSid vazio e Fontes só com Servicos consultada (sem Tarefas) => [DEPENDENCIA_FONTE]' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos') }))) }
+Test-Caso -Id 'Q3.2' -Tipo Positivo 'Fontes nulo => bloqueia' { Test-Bloq (B (D $null)) }
+Test-Caso -Id 'Q3.3' -Tipo Positivo 'Fontes vazio => bloqueia' { Test-Bloq (B (D ([ordered]@{}))) }
+Test-Caso -Id 'Q3.4' -Tipo Positivo 'Chave Tarefas com valor nulo => bloqueia' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = $null }))) }
+Test-Caso -Id 'Q3.5' -Tipo Positivo 'Campo Consultada ausente => bloqueia' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas' -SemConsultada) }))) }
+Test-Caso -Id 'Q3.6' -Tipo Reproducao 'Contraditório: Tarefas Consultada=$true mas Disponivel=$false => bloqueia' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas' -Disponivel $false) }))) }
+Test-Caso -Id 'Q3.7' -Tipo Reproducao 'Tipo errado: Consultada = "False" (texto) => bloqueia (só [bool]$true vale)' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas' -Consultada 'False') }))) }
+Test-Caso -Id 'Q3.8' -Tipo Reproducao 'PorSid nulo (inventário malformado) => bloqueia, sem exceção' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas') }) -PorSid $null)) }
+Test-Caso -Id 'Q3.9' -Tipo Positivo 'Erro parcial registrado (Consultada=$true + Erro) => bloqueia' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos' -Erro 'falha no item X'); Tarefas = (Fo 'Tarefas') }))) }
+Test-Caso -Id 'Q3.10' -Tipo Positivo 'Positivo: Servicos e Tarefas consultadas, zero itens, PorSid vazio => nenhum motivo' { (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas') }))).Count -eq 0 }
+Test-Caso -Id 'Q3.11' -Tipo Regressao 'Fontes em forma de objeto (ex.: lido de JSON) completas => nenhum motivo' { (B (D ([pscustomobject]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas') }))).Count -eq 0 }
+Test-Caso -Id 'Q3.12' -Tipo Positivo 'Fonte extra não consultada também bloqueia' { Test-Bloq (B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas'); Outra = (Fo 'Outra' -Consultada $false) }))) }
+Test-Caso -Id 'Q3.13' -Tipo Positivo 'Dependência real por SID continua bloqueando ([DEPENDENCIA])' {
+    $m = B (D ([ordered]@{ Servicos = (Fo 'Servicos'); Tarefas = (Fo 'Tarefas') }) -PorSid @{ $SID_JOAO = @('tarefa \T1') }); @($m | Where-Object { "$_" -like '`[DEPENDENCIA`]*' }).Count -eq 1 }
+}
+
+# =============================================================================
+if (Test-Grupo 'Q4') {
+Write-Host ''; Write-Host '=== Q4 — CONSOLE: LIMITES, ESTADOS E TEMA ===' -ForegroundColor Cyan
+Reset-Cenario
+$Script:FxQ = @{}; foreach ($f in (Get-FixturasPainel)) { $Script:FxQ[$f.Nome] = $f }
+function Get-TelaFx { param([string]$Nome, [int]$L, [int]$A, [string]$Msg, [switch]$Degradado)
+    Set-EstadoFixtura -Fixtura $Script:FxQ[$Nome]
+    if ($Degradado) { $Script:Estado.ConfigDegradada = $true; $Script:Estado.DestrutivoBloqueado = $true }
+    $menu = Get-ModeloMenuTecnico -Administrador ([bool]$Script:Ambiente.Administrador) -PermitirUEFI ([bool]$Script:Config.PermitirAtualizacaoCertificadosUEFI) -Simulacao ([bool]$Script:Estado.Simulacao) `
+                                  -Autorizacao365 (Get-DecisaoAutorizacaoExclusao -Politica 'Inativos365') -AutorizacaoManual (Get-DecisaoAutorizacaoExclusao -Politica 'Manual') -AutorizacaoAD (Get-DecisaoAutorizacaoExclusao -Politica 'Inativos9MesesAD' -Tipo 'Domínio')
+    Format-TelaPrincipal -Cabecalho (Get-ModeloCabecalhoAtual) -Painel (Get-ModeloPainelAtual) -Menu $menu -Largura $L -Altura $A -Mensagem $Msg }
+function Get-Txt { param($Tela) @(@($Tela.Linhas) | ForEach-Object { -join @(@($_) | ForEach-Object { if ($null -ne $_) { $_.T } }) }) }
+function Test-Opcoes { param([string[]]$Txt) $j = $Txt -join "`n"; foreach ($op in 0..14) { if ([regex]::Matches($j, ('(?<!\d){0}\s+\S' -f $op)).Count -lt 1) { return $false } }; return $true }
+
+Test-Caso -Id 'Q4.1' -Tipo Reproducao 'Largura real de 30 colunas: nenhuma linha passa de 29 (sem inventar geometria de 40)' {
+    $t = Get-TelaFx 'TodosConformes' 30 40; @(Get-Txt $t | Where-Object { $_.Length -gt 29 }).Count -eq 0 }
+Test-Caso -Id 'Q4.2' -Tipo Reproducao 'Largura real de 39 colunas: nenhuma linha passa de 38' {
+    $t = Get-TelaFx 'AcessoNegado' 39 40; @(Get-Txt $t | Where-Object { $_.Length -gt 38 }).Count -eq 0 }
+Test-Caso -Id 'Q4.3' -Tipo Regressao 'Abaixo do mínimo suportado (40): aviso explícito, todas as opções 0–14 e ">9 meses" (opção 13) inteiro' {
+    $ok = $true
+    foreach ($l in 30, 39) { $x = Get-Txt (Get-TelaFx 'TodosConformes' $l 60); $j = $x -join "`n"
+        if (-not (Test-Opcoes $x) -or ($j -cnotmatch '>9 meses') -or ($j -notmatch 'estreita')) { $ok = $false } }
+    $ok }
+Test-Caso -Id 'Q4.4' -Tipo Regressao 'Dimensões do console: valores reais são repassados (30 colunas continua 30)' {
+    if (-not (Test-FuncaoExiste 'ConvertTo-DimensoesConsole')) { return $false }
+    $d = ConvertTo-DimensoesConsole -LarguraJanela 30 -LarguraBuffer 120 -AlturaJanela 12
+    ($d.Largura -eq 30) -and ($d.Altura -eq 12) }
+Test-Caso -Id 'Q4.5' -Tipo Reproducao 'Altura insuficiente (80x10): aviso de janela baixa com a altura necessária; opções 0–14 continuam todas presentes' {
+    $t = Get-TelaFx 'TodosConformes' 80 10; $x = Get-Txt $t
+    ($t.Excede -eq $true) -and (($x -join ' ') -match 'Janela com 10 linhas') -and (Test-Opcoes $x) }
+Test-Caso -Id 'Q4.5b' -Tipo Regressao 'Aviso de janela baixa: o número sugerido é a altura necessária e, com ela, a mesma tela cabe sem aviso (80x10, 40x12, 30x20)' {
+    $ok = $true
+    foreach ($d in @(@(80, 10), @(40, 12), @(30, 20))) {
+        $t = Get-TelaFx 'AcessoNegado' $d[0] $d[1]; $j = ((Get-Txt $t) -join ' ') -replace '\s+', ' '   # o aviso pode quebrar entre linhas
+        if (-not $t.Excede -or -not $t.AlturaNecessaria -or $j -notmatch ('amplie para {0} linhas' -f $t.AlturaNecessaria)) { $ok = $false; continue }
+        $t2 = Get-TelaFx 'AcessoNegado' $d[0] $t.AlturaNecessaria; $x2 = Get-Txt $t2
+        if ($t2.Excede -or (($x2.Count + 1) -gt $t.AlturaNecessaria) -or (($x2 -join ' ') -match 'Janela com')) { $ok = $false }
+    }
+    $ok }
+Test-Caso -Id 'Q4.6' -Tipo Positivo 'Caso observado: 80x20 cabe exatamente, sem aviso' {
+    $t = Get-TelaFx 'TodosConformes' 80 20; $x = Get-Txt $t
+    (($x.Count + 1) -le 20) -and ($t.Excede -ne $true) -and (($x -join ' ') -notmatch 'Janela com') }
+Test-Caso -Id 'Q4.7' -Tipo Positivo '80/100/120 colunas x 24/30/40 linhas: cabe, sem aviso, sem passar da largura' {
+    $ok = $true
+    foreach ($n in $Script:FxQ.Keys) { foreach ($l in 80, 100, 120) { foreach ($a in 24, 30, 40) {
+        $t = Get-TelaFx $n $l $a; $x = Get-Txt $t
+        if ((($x.Count + 1) -gt $a) -or ($t.Excede -eq $true) -or (@($x | Where-Object { $_.Length -gt ($l - 1) }).Count)) { $ok = $false } } } }
+    $ok }
+Test-Caso -Id 'Q4.8' -Tipo Positivo 'Larguras 40/79/99 sem passar da largura e com todas as opções' {
+    $ok = $true
+    foreach ($n in $Script:FxQ.Keys) { foreach ($l in 40, 79, 99) { $x = Get-Txt (Get-TelaFx $n $l 40)
+        if (@($x | Where-Object { $_.Length -gt ($l - 1) }).Count -or -not (Test-Opcoes $x)) { $ok = $false } } }
+    $ok }
+Test-Caso -Id 'Q4.9' -Tipo Reproducao 'Duas colunas (100/120): nota de bloqueio da opção 13 numa linha só, sem continuação ao lado de ações da outra coluna' {
+    $ok = $true
+    foreach ($n in $Script:FxQ.Keys) { foreach ($deg in $false, $true) { foreach ($l in 100, 120) {
+        $x = Get-Txt (Get-TelaFx $n $l 40 -Degradado:$deg)
+        # posição da coluna da opção 13; a nota fica logo abaixo, nessa coluna,
+        # e a linha seguinte (nessa coluna) é vazia ou a próxima opção
+        $i = -1; for ($k = 0; $k -lt $x.Count; $k++) { if ($x[$k] -match '13  Perfis AD') { $i = $k } }
+        if ($i -lt 0) { $ok = $false; continue }
+        $p = $x[$i].IndexOf('13  Perfis AD')
+        $parte = { param($Linha) if ($Linha -and $Linha.Length -gt $p) { $Linha.Substring($p) } else { '' } }
+        if ((& $parte $x[$i + 1]) -notmatch '^\s{4}\[(BLOQUEADO|HABILITADA|SIMULADO)\]') { $ok = $false; continue }
+        $prox = if ($i + 2 -lt $x.Count) { & $parte $x[$i + 2] } else { '' }
+        if ($prox.Trim() -and $prox -notmatch '^\s?\d{1,2}  \S') { $ok = $false } } } }    $ok }
+Test-Caso -Id 'Q4.10' -Tipo Reproducao 'Consulta não realizada/acesso negado usa [SEM DADO]; [FALHA] fica para falha do equipamento/processo' {
+    $m = Get-ModeloPainel -Seguranca $Script:FxQ['AcessoNegado'].Seguranca -Administrador $false -AgoraSeg $Script:FxQ['AcessoNegado'].AgoraSeg
+    $falhaUefi = Get-ModeloPainel -Seguranca (New-FixturaSeguranca -TPM (New-FixturaTPM 'Conforme') -SecureBoot (New-FixturaSecureBoot 'Ativo') -CertificadosUEFI (New-FixturaUEFI -Status 'InProgress' -Erro 0x80070005)) -Administrador $true -AgoraSeg ($Script:FixturaColetaSeg + 60)
+    (@($m.Itens | Where-Object { $_.Marcador -eq '[SEM DADO]' }).Count -eq 3) -and (@($falhaUefi.Itens | Where-Object { $_.Chave -eq 'CertificadosUEFI' -and $_.Marcador -eq '[FALHA]' }).Count -eq 1) }
+Test-Caso -Id 'Q4.11' -Tipo Regressao 'Desconhecido nunca vira ausente, desativado nem OK (varredura de falhas e valores inventados)' {
+    $viol = 0
+    foreach ($tpm in @((New-FixturaTPM 'Falhou'), [pscustomobject]@{ ConsultaRealizada = $true; Resultado = 'Indeterminado'; Conforme = $false; Presente = $null }, [pscustomobject]@{ ConsultaRealizada = $null; Resultado = 'Xyz' })) {
+        foreach ($sb in @((New-FixturaSecureBoot 'SemPrivilegio'), (New-FixturaSecureBoot 'Falhou'), [pscustomobject]@{ ConsultaRealizada = $true; Resultado = 'Talvez'; Ativo = $null })) {
+            foreach ($ue in @([pscustomobject]@{ ConsultaRealizada = $false; Falhas = @('x'); Estado = $null }, [pscustomobject]@{ ConsultaRealizada = $true; Estado = [pscustomobject]@{ Resultado = 'Indeterminado'; Conforme = $false } }, [pscustomobject]@{ ConsultaRealizada = $true; Estado = [pscustomobject]@{ Resultado = 'Novo2027'; Conforme = $true } })) {
+                $m = Get-ModeloPainel -Seguranca ([pscustomobject]@{ TPM = $tpm; SecureBoot = $sb; CertificadosUEFI = $ue; ColetadoEmSeg = 1.0; ColetadoEmUtc = $T0; Completo = $false }) -Administrador $true -AgoraSeg 2
+                foreach ($i in @($m.Itens)) { if ($i.Nivel -eq 'Conforme' -or $i.Marcador -ne '[SEM DADO]' -or "$($i.Texto)" -match '(?i)ausente|desativad|ativado|atualizados|pronto') { $viol++ } } } } }
+    $viol -eq 0 }
+Test-Caso -Id 'Q4.12' -Tipo Reproducao 'Resultado antigo conforme usa [ANTERIOR] (nunca [OK]); resultado antigo com problema mantém o marcador e diz "(anterior)"' {
+    $mA = Get-ModeloPainel -Seguranca $Script:FxQ['CacheAntigo'].Seguranca -Hora $Script:FxQ['CacheAntigo'].Hora -Administrador $true -AgoraSeg $Script:FxQ['CacheAntigo'].AgoraSeg
+    $sbVelho = New-FixturaSeguranca -TPM (New-FixturaTPM 'Conforme') -SecureBoot (New-FixturaSecureBoot 'Desativado') -CertificadosUEFI (New-FixturaUEFI -Status 'Updated')
+    $mB = Get-ModeloPainel -Seguranca $sbVelho -Administrador $true -AgoraSeg ($Script:FixturaColetaSeg + 10800)
+    $sbi = @($mB.Itens | Where-Object Chave -eq 'SecureBoot')[0]
+    (@($mA.Itens | Where-Object { $_.Marcador -eq '[ANTERIOR]' }).Count -eq 3) -and (@($mA.Itens | Where-Object { $_.Marcador -eq '[OK]' }).Count -eq 0) -and
+    ($sbi.Marcador -eq '[AVISO]') -and ("$($sbi.Texto)" -match '\(anterior\)') }
+Test-Caso -Id 'Q4.13' -Tipo Reproducao 'Texto de leitura usa a cor PADRÃO do tema (legível em tema claro): nenhum segmento forçado em White/Gray' {
+    $x = @(); foreach ($n in $Script:FxQ.Keys) { $t = Get-TelaFx $n 100 30; foreach ($l in @($t.Linhas)) { foreach ($s in @($l)) { if ($s -and "$($s.T)".Trim() -and $s.C -in @('White', 'Gray')) { $x += $s } } } }
+    $x.Count -eq 0 }
+Test-Caso -Id 'Q4.14' -Tipo Regressao 'Redimensionamento: cada redesenho usa o tamanho atual (120x40 -> 80x24 -> 30x15 -> 100x30), sem consulta nova' {
+    Set-EstadoFixtura -Fixtura $Script:FxQ['TodosConformes']
+    $Script:Tams = New-Object System.Collections.Queue; foreach ($p in @(@(120, 40), @(80, 24), @(30, 15), @(100, 30))) { $Script:Tams.Enqueue($p) }
+    $Script:Telas = New-Object System.Collections.ArrayList
+    Set-Mock 'Get-DimensoesConsole' { $p = $Script:Tams.Dequeue(); [pscustomobject]@{ Largura = $p[0]; Altura = $p[1] } }
+    Set-Mock 'Clear-Host' { if ($Script:UltimaTela) { } }
+    Set-Mock 'Test-TPM' { Add-Chamada 'Coleta'; New-FixturaTPM }
+    Set-Mock 'Get-InventarioCertificadosUEFI' { Add-Chamada 'Coleta'; New-FixturaUEFI }
+    $Script:Resp = New-Object System.Collections.Queue; foreach ($x in '', '', '', '0') { $Script:Resp.Enqueue($x) }
+    Set-Mock 'Read-Host' { param($Prompt) [void]$Script:Telas.Add($Script:UltimaTela); $Script:Resp.Dequeue() }
+    $Script:Silencioso = $false
+    try { $null = & { Show-MenuTecnico } 6>&1 } finally { $Script:Silencioso = $true }
+    $larg = @(120, 80, 30, 100); $ok = ($Script:Telas.Count -eq 4)
+    for ($k = 0; $k -lt [Math]::Min(4, $Script:Telas.Count); $k++) { if (@(Get-Txt $Script:Telas[$k] | Where-Object { $_.Length -gt ($larg[$k] - 1) }).Count) { $ok = $false } }
+    Reset-Cenario
+    $ok -and ((Get-Chamadas 'Coleta') -eq 0) }
+Test-Caso -Id 'Q4.15' -Tipo Regressao 'Fundo claro do console: nenhuma cor abaixo de 4,5:1 (WCAG, paleta Campbell); fundo escuro e cor padrão inalterados; estado continua no marcador' {
+    if (-not (Test-FuncaoExiste 'Get-CorParaFundo')) { return $false }
+    # paleta Campbell (padrão do conhost) e razão de contraste WCAG 2.x
+    $pal = @{ Black = '0C0C0C'; DarkBlue = '0037DA'; DarkGreen = '13A10E'; DarkCyan = '3A96DD'; DarkRed = 'C50F1F'; DarkMagenta = '881798'; DarkYellow = 'C19C00'
+              Gray = 'CCCCCC'; DarkGray = '767676'; Blue = '3B78FF'; Green = '16C60C'; Cyan = '61D6D6'; Red = 'E74856'; Magenta = 'B4009E'; Yellow = 'F9F1A5'; White = 'F2F2F2' }
+    $lum = { param($h) $v = foreach ($i in 0..2) { $c = [Convert]::ToInt32($h.Substring($i * 2, 2), 16) / 255.0; if ($c -le 0.03928) { $c / 12.92 } else { [Math]::Pow(($c + 0.055) / 1.055, 2.4) } }; 0.2126 * $v[0] + 0.7152 * $v[1] + 0.0722 * $v[2] }
+    $razao = { param($a, $b) $x = & $lum $a; $y = & $lum $b; ([Math]::Max($x, $y) + 0.05) / ([Math]::Min($x, $y) + 0.05) }
+    $ok = $true
+    foreach ($f in @('White', 'Gray', 'Yellow')) {
+        foreach ($c in @('Green', 'Yellow', 'Red', 'Cyan', 'Blue', 'Magenta', 'White', 'Gray', 'DarkGray', 'DarkCyan', 'DarkYellow')) {
+            $r = Get-CorParaFundo -Cor $c -Fundo $f
+            if ($r -ne 'Padrao' -and (-not $pal.ContainsKey($r) -or (& $razao $pal[$r] $pal[$f]) -lt 4.5)) { $ok = $false; Write-Host ("      {0} sobre {1} -> {2} abaixo de 4,5:1" -f $c, $f, $r) -ForegroundColor Yellow }
+        }
+        if ((Get-CorParaFundo -Cor 'Padrao' -Fundo $f) -ne 'Padrao') { $ok = $false }
+    }
+    # casos conhecidos (Campbell): amarelo some no branco; falha continua vermelha onde DarkRed alcança 4,5:1; títulos em DarkBlue
+    if ((Get-CorParaFundo -Cor 'Yellow' -Fundo 'White') -ne 'Padrao' -or (Get-CorParaFundo -Cor 'Red' -Fundo 'White') -ne 'DarkRed' -or
+        (Get-CorParaFundo -Cor 'Red' -Fundo 'Yellow') -ne 'DarkRed' -or (Get-CorParaFundo -Cor 'Cyan' -Fundo 'White') -ne 'DarkBlue' -or (Get-CorParaFundo -Cor 'Green' -Fundo 'White') -ne 'Padrao') { $ok = $false }
+    foreach ($f in @('Black', 'DarkBlue', 'DarkMagenta', '')) { foreach ($c in @('Green', 'Yellow', 'Red', 'Cyan', 'Padrao')) { if ((Get-CorParaFundo -Cor $c -Fundo $f) -ne $c) { $ok = $false } } }
+    # a cor só reforça: todo nível com cor própria tem marcador textual não vazio
+    foreach ($k in @($Script:PainelCores.Keys)) { if ($k -notin @('Neutro', 'Estrutura') -and -not "$($Script:PainelMarcadores[$k])") { $ok = $false } }
+    $ok }
+Test-Caso -Id 'Q4.16' -Tipo Regressao 'Adaptador Write-Host: em fundo claro TODAS as telas trocam a cor ilegível (amarelo some); fundo escuro inalterado; texto e -NoNewline preservados' {
+    if (-not (Test-FuncaoExiste 'Get-FundoConsole')) { return $false }
+    $cap = { param($Bloco) @(& $Bloco 6>&1) | Where-Object { $_ -is [System.Management.Automation.InformationRecord] } | Select-Object -First 1 }
+    $antes = $env:NO_COLOR; $env:NO_COLOR = $null   # o ambiente de execução pode definir NO_COLOR (Q4.17 cobre esse caso)
+    try {
+        Set-Mock 'Get-FundoConsole' { 'White' }
+        $a = & $cap { Write-Host '  [AVISO] texto de confirmação' -ForegroundColor Yellow }
+        $b = & $cap { Write-Host 'SEM BACKUP' -ForegroundColor Red -NoNewline }
+        $c = & $cap { Write-Host 'sem cor' }
+        Set-Mock 'Get-FundoConsole' { 'Black' }
+        $d = & $cap { Write-Host 'aviso' -ForegroundColor Yellow }
+        Set-Mock 'Get-FundoConsole' { '' }
+        $e = & $cap { Write-Host 'sem console' -ForegroundColor Yellow }
+    } finally { $env:NO_COLOR = $antes }
+    # sem -ForegroundColor o registro traz a cor padrão do host: "cor padrão" = a mesma de um Write-Host sem cor
+    ("$($a.MessageData.ForegroundColor)" -eq "$($c.MessageData.ForegroundColor)") -and ("$($a.MessageData.ForegroundColor)" -ne 'Yellow') -and
+    ($a.MessageData.Message -eq '  [AVISO] texto de confirmação') -and
+    ("$($b.MessageData.ForegroundColor)" -eq 'DarkRed') -and ($b.MessageData.NoNewLine -eq $true) -and ($c.MessageData.Message -eq 'sem cor') -and
+    ("$($d.MessageData.ForegroundColor)" -eq 'Yellow') -and ("$($e.MessageData.ForegroundColor)" -eq 'Yellow') }
+Test-Caso -Id 'Q4.17' -Tipo Regressao 'NO_COLOR definido: nenhuma cor em nenhuma tela (fundo invisível ao script, ex.: Windows Terminal claro); vazio ou ausente: cores normais' {
+    if (-not (Test-FuncaoExiste 'Get-FundoConsole')) { return $false }
+    $cap = { param($Bloco) @(& $Bloco 6>&1) | Where-Object { $_ -is [System.Management.Automation.InformationRecord] } | Select-Object -First 1 }
+    Set-Mock 'Get-FundoConsole' { 'Black' }
+    $antes = $env:NO_COLOR
+    try {
+        $env:NO_COLOR = '1'
+        $a = & $cap { Write-Host '[FALHA] x' -ForegroundColor Red }; $b = & $cap { Write-Host 'base' }
+        $env:NO_COLOR = ''
+        $c = & $cap { Write-Host '[FALHA] x' -ForegroundColor Red }
+    } finally { $env:NO_COLOR = $antes }
+    ("$($a.MessageData.ForegroundColor)" -eq "$($b.MessageData.ForegroundColor)") -and ("$($a.MessageData.ForegroundColor)" -ne 'Red') -and
+    ($a.MessageData.Message -eq '[FALHA] x') -and ("$($c.MessageData.ForegroundColor)" -eq 'Red') }
+}
+
+# =============================================================================
+if (Test-Grupo 'Q5') {
+Write-Host ''; Write-Host '=== Q5 — HARNESS: LIMPEZA VALIDADA E DETECTOR DE IMPUREZA ===' -ForegroundColor Cyan
+Test-Caso -Id 'Q5.1' -Tipo Regressao 'Remoção recursiva só da pasta da sandbox: recusa raiz, perfil, pasta fora do temporário e nome fora do padrão' {
+    if (-not (Test-FuncaoExiste 'Test-CaminhoRemocaoSandbox')) { return $false }
+    $tmp = [IO.Path]::GetTempPath()
+    (Test-CaminhoRemocaoSandbox -Caminho $Script:H.TmpBase) -and
+    -not (Test-CaminhoRemocaoSandbox -Caminho 'C:\') -and -not (Test-CaminhoRemocaoSandbox -Caminho $env:USERPROFILE) -and
+    -not (Test-CaminhoRemocaoSandbox -Caminho $tmp) -and -not (Test-CaminhoRemocaoSandbox -Caminho (Join-Path $tmp 'qualquer_coisa')) -and
+    -not (Test-CaminhoRemocaoSandbox -Caminho 'relativo_12345678') -and -not (Test-CaminhoRemocaoSandbox -Caminho ($Script:H.TmpBase + '\..\..')) }
+Test-Caso -Id 'Q5.2' -Tipo Regressao 'Detector de impureza aponta .NET estático, comando qualificado por módulo, invocação dinâmica e .Invoke()' {
+    if (-not (Test-FuncaoExiste 'Get-ImpurezasFuncao')) { return $false }
+    $casos = [ordered]@{
+        'function F1 { [IO.File]::Delete("x") }' = $true
+        'function F2 { Microsoft.PowerShell.Management\Remove-Item -LiteralPath x }' = $true
+        'function F3 { param($x) & $x }' = $true
+        'function F4 { $b = { 1 }; $b.Invoke() }' = $true
+        'function F5 { $s = [scriptblock]::Create("1"); & $s }' = $true
+        'function F6 { Invoke-Expression "1" }' = $true
+        'function F7 { $Host.UI.RawUI.WindowSize }' = $true
+        'function F8 { $b = { param($a) $a + 1 }; & $b 2; [Math]::Max(1, 2); "a".PadRight(3) }' = $false
+    }
+    $ok = $true
+    foreach ($src in $casos.Keys) {
+        $tk = $null; $er = $null; $ast = [System.Management.Automation.Language.Parser]::ParseInput($src, [ref]$tk, [ref]$er)
+        $fn = $ast.Find({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true)
+        $imp = @(Get-ImpurezasFuncao -Funcao $fn -Permitidos @('ForEach-Object'))
+        if (($imp.Count -gt 0) -ne $casos[$src]) { $ok = $false; Write-Host ("      detector errou em: {0} -> {1}" -f $src, ($imp -join '; ')) -ForegroundColor Yellow }
+    }
+    $ok }
+}
+
+# =============================================================================
+Remove-SandboxTmp
+exit (Write-ResumoSuite -ArquivoResultado $ArquivoResultado)

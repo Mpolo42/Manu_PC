@@ -1,0 +1,149 @@
+﻿{
+    "Suite":  "TelaAleatoria",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51",
+    "DataUtc":  "2026-09-27T01:13:44.3227318Z",
+    "SO":  "Microsoft Windows NT 10.0.26300.0",
+    "Importacao":  "DotSource",
+    "PowerShell":  "5.1.26100.9549",
+    "Edicao":  "Desktop",
+    "Passou":  10,
+    "Falhou":  6,
+    "Total":  16,
+    "Sementes":  [
+                     26092027,
+                     20261003
+                 ],
+    "CombinacoesPorSemente":  800,
+    "Observacao":  "combinações sorteadas por semente; cada critério é um caso por semente — não são testes unitários independentes",
+    "Casos":  [
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T1@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "nenhuma linha passa da largura (tela principal e detalhes) (800 combinações, semente 26092027)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T2@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "opções 0–14 exatamente uma vez (800 combinações, semente 26092027)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T3@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "rótulos críticos inteiros (SEM BACKUP, REINÍCIO, [BLOQUEADO]) (800 combinações, semente 26092027)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T4@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "tela + prompt cabem (\u003e= 80x24) (800 combinações, semente 26092027)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T5@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "mensagem, legenda [ADM], [SIMULADO] e aviso de configuração nunca somem (800 combinações, semente 26092027)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T6@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "nenhuma exceção (800 combinações, semente 26092027)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T7@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "aviso de janela baixa coerente com o que cabe (800 combinações, semente 26092027)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T8@26092027",
+                      "Tipo":  "Contrato",
+                      "Nome":  "abaixo de 40 colunas: layout mínimo com aviso (800 combinações, semente 26092027)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T1@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "nenhuma linha passa da largura (tela principal e detalhes) (800 combinações, semente 20261003)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T2@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "opções 0–14 exatamente uma vez (800 combinações, semente 20261003)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T3@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "rótulos críticos inteiros (SEM BACKUP, REINÍCIO, [BLOQUEADO]) (800 combinações, semente 20261003)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T4@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "tela + prompt cabem (\u003e= 80x24) (800 combinações, semente 20261003)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T5@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "mensagem, legenda [ADM], [SIMULADO] e aviso de configuração nunca somem (800 combinações, semente 20261003)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T6@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "nenhuma exceção (800 combinações, semente 20261003)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T7@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "aviso de janela baixa coerente com o que cabe (800 combinações, semente 20261003)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "TelaAleatoria",
+                      "Id":  "T8@20261003",
+                      "Tipo":  "Contrato",
+                      "Nome":  "abaixo de 40 colunas: layout mínimo com aviso (800 combinações, semente 20261003)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  }
+              ]
+}

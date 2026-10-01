@@ -1,0 +1,28 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 80x25
+# Cenário fictício: CacheAntigo-80x25-coresauto | tema: Padrao | paleta: lida do console | menor contraste de texto: 11,27:1 (Cyan sobre Black)
+# ------------------------------------------------------------
+ Manutenção Windows 7.5                              v7.5.0 • Interface técnica
+ Windows 11 | PC-EXEMPLO | IP 192.168.0.10 | Administrador
+ Usuário (sessão e execução): PC-EXEMPLO\tecnico
+ Autoridade: PC-EXEMPLO (conta local) | Máquina: grupo de trabalho WORKGROUP
+ Segurança (ANTIGA, há 3 h):  TPM [ANTERIOR]  Secure Boot [ANTERIOR]
+ UEFI [ANTERIOR]
+ Políticas (só avaliação): Local >180 dias com backup · AD >9 meses SEM BACKUP
+ Local >365 dias SEM BACKUP
+  1  Manutenção rápida
+  2  Manutenção completa — sem exclusão
+  3  Limpar temporários
+  4  Limpar navegadores
+  5  Perfis inativos — políticas [BLOQUEADO] Só avalia (+4: ver 7)
+  6  Auditoria do sistema
+  7  Atualizar diagnóstico / detalhes
+  8  Sincronizar data e hora
+  9  Simular operação
+ 10  Configurações
+ 11  Verificar e reparar o Windows
+ 12  Atualizar certificados UEFI [BLOQUEADO] Desativado na configuração
+ 13  AD >9 meses — avaliar/remover [BLOQUEADO] Só avalia (+3: ver 7)
+ 14  Agendar reparo no próximo início
+  0  Sair
+ Opção inválida: 'x'. Digite um número de 0 a 14.
+ Escolha uma opção:

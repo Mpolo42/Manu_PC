@@ -1,0 +1,94 @@
+{
+  "_esquema": "Manutencao Windows Unificada v7.4.0-rc8 - todas as chaves abaixo sao efetivamente consumidas pelo codigo. Booleanos precisam ser true/false SEM aspas; numeros sem aspas; listas em colchetes. Chave desconhecida = ERRO no modo Corporativo (fail-closed) e AVISO nos demais. Os valores deste arquivo sao IGUAIS aos padroes internos (config ausente = mesmo comportamento).",
+
+  "DiasInatividade": 180,
+
+  "_limpeza": "7.4.0: LimparPrefetch voltou a FALSE por padrao (nao e recomendado como rotina; o Windows recria o cache e a primeira abertura de cada aplicativo fica mais lenta). Continua disponivel como opt-in.",
+  "LimparWindowsTemp": true,
+  "LimparPrefetch": false,
+  "LimparUserTemp": true,
+  "IdadeMinimaArquivoHoras": 0,
+  "ProfundidadeMaxima": 12,
+
+  "_navegadores": "Chrome, Edge e Firefox mantem chaves proprias (compatibilidade 7.1.x). Os demais entram pelo catalogo, somente CACHE - senhas, cookies, favoritos, historico, extensoes e sessoes nunca sao tocados. Valores aceitos: Brave, Opera, OperaGX, Vivaldi, Chromium, Yandex, Waterfox, LibreWolf, PaleMoon, TorBrowser, AvastSecure, AVGSecure.",
+  "LimparChrome": true,
+  "LimparEdge": true,
+  "LimparFirefox": true,
+  "LimparOutrosNavegadores": true,
+  "NavegadoresAdicionaisHabilitados": [
+    "Brave",
+    "Opera",
+    "OperaGX",
+    "Vivaldi",
+    "Chromium",
+    "Yandex",
+    "Waterfox",
+    "LibreWolf",
+    "PaleMoon",
+    "TorBrowser",
+    "AvastSecure",
+    "AVGSecure"
+  ],
+  "IgnorarNavegadoresEmUso": true,
+
+  "_portateis": "Navegadores portateis NUNCA sao descobertos por varredura. TorBrowser aparece em NavegadoresAdicionaisHabilitados, mas a trava REAL de ativacao e a raiz explicita: com as duas listas abaixo vazias, ele nao e procurado nem limpo. Prefira o formato estruturado NavegadoresPortateisConfigurados. RaizesNavegadoresPortateis continua aceito como formato legado.",
+  "NavegadoresPortateisConfigurados": [],
+  "RaizesNavegadoresPortateis": [],
+
+  "_avancado_dados_pessoais": "Somente Firefox. places.sqlite contem HISTORICO e FAVORITOS; cookies.sqlite encerra sessoes abertas. Senhas (logins.json/key4.db) NUNCA sao removidas. Exige confirmacao digitada, nao roda com o Firefox aberto, nunca em modo Corporativo e nunca faz parte de 'Tudo'.",
+  "LimparDadosPessoaisFirefox": false,
+
+  "_avancado_perfis": "ExcluirContasLocais e a TRAVA GLOBAL de TODAS as exclusoes (selecao assistida E politica automatica de 365 dias): com false, nenhuma conta/perfil e excluido em nenhum modo. Dominio/EntraID removem SOMENTE o perfil local e exigem as permissoes abaixo em QUALQUER politica. Administradores NAO possuem chave: sao sempre protegidos, inclusive por grupo aninhado.",
+  "ExcluirContasLocais": false,
+  "PermitirRemoverPerfilDominio": false,
+  "PermitirRemoverPerfilEntraID": false,
+  "ForcarEncerramentoProcessos": false,
+
+  "_backup": "rc8: a exclusao ASSISTIDA (opcao 5, inativos ha mais de DiasInatividade) SO remove com backup verificado: sem CriarBackupPerfil=true com DestinoBackup ela fica BLOQUEADA (nao ha chave que dispense). Se a integridade nao puder ser comprovada por manifesto, a exclusao e abortada. VerificarIntegridadeBackupPorHash adiciona comparacao SHA-256 arquivo a arquivo (mais lento). A politica de 365 dias (depreciada) NUNCA faz backup. A politica AD de 9 meses e SEM backup por padrao (PerfisInativosADSemBackup=true).",
+  "CriarBackupPerfil": false,
+  "DestinoBackup": "",
+  "VerificarIntegridadeBackupPorHash": false,
+
+  "_execucao_e_log": "PastaLogs vazio = Downloads (interativo) ou %ProgramData%\\Manutencao-Windows\\Logs (corporativo; criada com ACL protegida quando o processo e elevado). LimiteDetalhamentoLogMB desliga o detalhamento item a item ao ser atingido; NAO trunca nem rotaciona.",
+  "ModoSimulacao": false,
+  "PastaLogs": "",
+  "DetalharItensNoLog": true,
+  "GerarRelatorioJson": false,
+  "ExigirRelatorioJsonNoCorporativo": false,
+  "RetencaoLogsDias": 30,
+  "LimiteDetalhamentoLogMB": 10,
+
+  "_assinatura": "Opcional e corporativo. Com true, assinatura Authenticode invalida ou ausente encerra a execucao com codigo 9. Mantido false por padrao para nao quebrar o uso domestico/portatil.",
+  "ExigirAssinaturaValida": false,
+
+  "_horario": "Em maquinas de dominio a hierarquia de tempo do AD e respeitada. MarcarComoFonteConfiavel so e aceito em controlador de dominio. A hora e sincronizada no inicio de cada execucao operacional SEM reescrever peers; ServidoresNTP so e aplicado com ReconfigurarPeersNTP=true e nunca sobre GPO (politica ilegivel = tratada como GPO).",
+  "ServidoresNTP": "pool.ntp.org,0x8 time.windows.com,0x8",
+  "SincronizarHoraNoInicio": true,
+  "ReconfigurarPeersNTP": false,
+  "ConfigurarNTPEmDominio": false,
+  "MarcarComoFonteConfiavel": false,
+
+  "_evidencia_temporal": "7.4.0: toda exclusao POR IDADE exige evidencia temporal VIGENTE: sincronizacao realizada nesta execucao ou desvio medido (w32tm /stripchart, somente leitura) dentro do limite. Fonte configurada nao basta. Validade medida em tempo monotonico.",
+  "LimiteDesvioRelogioSegundos": 300,
+  "ValidadeEvidenciaTemporalMinutos": 60,
+
+  "_seguranca": "Verificacao inicial de TPM, Secure Boot e certificados UEFI (somente leitura). A ATUALIZACAO dos certificados e um modulo separado e OPT-IN (menu Tecnico 12 / tarefa AtualizarCertificadosUEFI), pelo procedimento oficial (AvailableUpdates=0x5944 + tarefa Secure-Boot-Update); nunca reinicia a maquina. Com BitLocker ativo, o modo Corporativo so solicita com AtestarRecuperacaoBitLockerExterna=true (o administrador declara que a senha de recuperacao esta custodiada fora da maquina).",
+  "VerificarSegurancaNoInicio": true,
+  "PermitirAtualizacaoCertificadosUEFI": false,
+  "AtestarRecuperacaoBitLockerExterna": false,
+
+  "_servicing": "Manutencao completa (interface Tecnica): CHKDSK /scan -> DISM RestoreHealth -> SFC -> DISM Analyze/StartComponentCleanup. Com LimparComponentesSomenteSeRecomendado=true a limpeza so roda se a analise recomendar.",
+  "ExecutarServicingNaManutencaoCompleta": true,
+  "LimparComponentesSomenteSeRecomendado": true,
+
+  "_politica_365": "DEPRECIADA desde a rc6: exclusao automatica SEM backup de inativos ha MAIS de 365 dias (inclui contas locais sem perfil). Saiu do menu; roda somente pela tarefa corporativa ExcluirInativos365, com ExcluirContasLocais=true E ExcluirInativos365SemBackup=true. Sera removida numa versao futura. NAO ativa a politica AD de 9 meses. A tarefa ExclusaoUsuarios foi descontinuada (codigo 7).",
+  "ExcluirInativos365SemBackup": false,
+
+  "_politica_ad_9_meses": "rc6: remove SOMENTE o perfil LOCAL (pasta + ProfileList) de conta de DOMINIO quando o uso local E o ultimo logon no AD sao anteriores a (agora validado - 9 meses de calendario). A conta no AD e PRESERVADA. Exige, cumulativamente: PermitirRemoverPerfisInativosAD=true, ExcluirContasLocais=true, PermitirRemoverPerfilDominio=true. rc8: SEM BACKUP por padrao (PerfisInativosADSemBackup=true); com PerfisInativosADSemBackup=false exige backup (CriarBackupPerfil=true com DestinoBackup). Contas privilegiadas no AD (adminCount=1) nunca sao removidas. Sem isso a opcao 13 apenas AVALIA e a tarefa RemoverPerfisInativosAD fica BLOQUEADA; a tarefa AvaliarInativosAD nunca remove. lastLogon e consultado em TODOS os DCs do dominio do SID (somente leitura); DC sem resposta, identidade ambigua ou data sem prova PRESERVAM o perfil. ExigirContaADDesabilitada acrescenta uma condicao (nunca substitui as de tempo).",
+  "PermitirRemoverPerfisInativosAD": false,
+  "PerfisInativosADSemBackup": true,
+  "ExigirContaADDesabilitada": false,
+  "TimeoutConsultaADSegundos": 15,
+  "MaxControladoresConsultaAD": 50,
+  "TempoMaximoAvaliacaoADMinutos": 30
+}

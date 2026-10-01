@@ -1,0 +1,164 @@
+{
+  "Pacote": "Manutencao-Windows-v7.2.2",
+  "Versao": "7.2.1",
+  "PowerShell": "7.6.6",
+  "Verificacoes": [
+    {
+      "Grupo": "PARSER",
+      "Nome": "Manutencao-Windows.ps1 (7.6.6)",
+      "Resultado": "FAIL",
+      "Detalhe": "L341: Unexpected token 'A\\\",\\\"B\\\"]). Recebido: $tipoRecebido.\"' in expression or statement."
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-Tests.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Manutencao-Windows.ps1 (5.1)",
+      "Resultado": "FAIL",
+      "Detalhe": "erros: 1"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-Tests.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Manutencao-Windows.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-Tests.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Manutencao-Windows.bat: ASCII puro e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "não-ASCII=0; LF soltos=0"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Fonte única $Script:Versao encontrada",
+      "Resultado": "PASS",
+      "Detalhe": "7.2.1"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": ".NOTES \"Versão\" = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Cabeçalho do .bat = $Script:Versao",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Ajuda do .bat = $Script:Versao",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "config.json _esquema = $Script:Versao",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Título do README = $Script:Versao",
+      "Resultado": "FAIL",
+      "Detalhe": "# Manutenção Windows Unificada — v7.2.2"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG-v7.2.1.md existe",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "IMPORTACAO",
+      "Nome": "Guarda de importação controlada presente e prefixo sem efeitos",
+      "Resultado": "FAIL",
+      "Detalhe": "IMPORTAÇÃO RECUSADA: erro de sintaxe no script sob teste (L341: Unexpected token 'A\\\",\\\"B\\\"]). Recebido: $tipoRecebido.\"' in expression or statement.)"
+    },
+    {
+      "Grupo": "CODIGO",
+      "Nome": "Script principal sem Invoke-Expression",
+      "Resultado": "PASS",
+      "Detalhe": "ocorrências: 0"
+    },
+    {
+      "Grupo": "LAUNCHER",
+      "Nome": "Não usa \"where\" para localizar o PowerShell",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "LAUNCHER",
+      "Nome": "Executável do PowerShell por caminho absoluto",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.0.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.1.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MUTACAO",
+      "Nome": "Tools\\pontos-de-mutacao.json existe",
+      "Resultado": "FAIL",
+      "Detalhe": "ausente"
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "SHA256SUMS.txt existe",
+      "Resultado": "FAIL",
+      "Detalhe": "ausente"
+    }
+  ],
+  "Falhas": 11
+}

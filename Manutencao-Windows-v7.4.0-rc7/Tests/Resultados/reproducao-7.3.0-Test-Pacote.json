@@ -1,0 +1,410 @@
+{
+  "Pacote": "Manutencao-Windows-v7.3.0",
+  "Versao": "7.3.0",
+  "PowerShell": "7.6.6",
+  "Verificacoes": [
+    {
+      "Grupo": "PARSER",
+      "Nome": "Manutencao-Windows.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesLogica.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-Tests.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Test-Launcher.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Manutencao-Windows.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesLogica.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-Tests.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Test-Launcher.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Manutencao-Windows.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-TestesLogica.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-Tests.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Test-Launcher.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Manutencao-Windows.bat: ASCII puro e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "não-ASCII=0; LF soltos=0"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Fonte única $Script:Versao encontrada",
+      "Resultado": "PASS",
+      "Detalhe": "7.3.0"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": ".NOTES \"Versão\" = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Cabeçalho do .bat = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Ajuda do .bat = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "config.json _esquema = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Título do README = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": "# Manutenção Windows Unificada — v7.3.0"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG-v7.3.0.md existe",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.3.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "IMPORTACAO",
+      "Nome": "Guarda de importação controlada presente e prefixo sem efeitos",
+      "Resultado": "FAIL",
+      "Detalhe": "LegadoAST"
+    },
+    {
+      "Grupo": "CODIGO",
+      "Nome": "Script principal sem Invoke-Expression",
+      "Resultado": "PASS",
+      "Detalhe": "ocorrências: 0"
+    },
+    {
+      "Grupo": "LAUNCHER",
+      "Nome": "Não usa \"where\" para localizar o PowerShell",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "LAUNCHER",
+      "Nome": "Executável do PowerShell por caminho absoluto",
+      "Resultado": "FAIL",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.0.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.1.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.2.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MUTACAO",
+      "Nome": "Tools\\pontos-de-mutacao.json existe",
+      "Resultado": "FAIL",
+      "Detalhe": "ausente"
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.3.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Config/config.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Logs/LEIAME.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Manutencao-Windows.bat",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Manutencao-Windows.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: README.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-TestesLogica.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-Tests.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/TESTES-MANUAIS.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Test-Launcher.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.2.0.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.2.1.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.2.2.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.3.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Manutencao-Windows.bat",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Manutencao-Windows.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: README.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Config/config.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Logs/LEIAME.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.2.0.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.2.1.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.2.2.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-TestesLogica.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-Tests.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Test-Launcher.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/TESTES-MANUAIS.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ],
+  "Falhas": 4
+}

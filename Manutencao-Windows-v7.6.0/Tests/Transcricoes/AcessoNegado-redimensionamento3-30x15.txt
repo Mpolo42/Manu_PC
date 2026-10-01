@@ -1,0 +1,18 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 30x15
+# Cenário fictício: AcessoNegado-redimensionamento3-30x15 | tema: Padrao | paleta: lida do console | menor contraste de texto: 11,27:1 (Cyan sobre Black)
+# ------------------------------------------------------------
+ Segurança (INCOMPLETA, há 3
+ min):
+ TPM [SEM DADO]
+ Secure Boot [SEM DADO]
+ UEFI [SEM DADO]
+  1  Manutenção rápida
+  2  Manutenção completa —
+     sem exclusão
+  3  Limpar temporários
+  4  Limpar navegadores
+  5  Gerenciar perfis
+ [Página 1/4] P = próxima
+   página; as opções 0–14
+   valem em qualquer página
+ Escolha uma opção:

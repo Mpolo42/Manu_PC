@@ -1,0 +1,3530 @@
+{
+  "Pacote": "Manutencao-Windows-v7.4.0-rc3 (cópia com Invoke-TestesQA-ps51.json adulterado: Passou=0, Falhou=0, Total=67, 1 caso FAIL; manifesto atualizado)",
+  "Versao": "7.4.0-rc3",
+  "PowerShell": "7.6.6",
+  "Verificacoes": [
+    {
+      "Grupo": "PARSER",
+      "Nome": "Manutencao-Windows.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Fixturas-Painel.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Harness.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-CapturaConsole.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-CapturaWindowsTerminal.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-SondaCenariosQA.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesLogica.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesPainel.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesQA.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesRegressao.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesTelaAleatoria.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-Tests.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Show-FixturasPainel.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Test-Launcher.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tools\\Compare-Contrato.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tools\\New-Pacote.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tools\\Test-Pacote.ps1 (7.6.6)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Manutencao-Windows.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Fixturas-Painel.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Harness.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-CapturaConsole.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-CapturaWindowsTerminal.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-SondaCenariosQA.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesLogica.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesPainel.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesQA.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesRegressao.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-TestesTelaAleatoria.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Invoke-Tests.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Show-FixturasPainel.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tests\\Test-Launcher.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tools\\Compare-Contrato.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tools\\New-Pacote.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "PARSER",
+      "Nome": "Tools\\Test-Pacote.ps1 (5.1)",
+      "Resultado": "PASS",
+      "Detalhe": "erros: 0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Manutencao-Windows.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Fixturas-Painel.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Harness.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-CapturaConsole.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-CapturaWindowsTerminal.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-SondaCenariosQA.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-TestesLogica.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-TestesPainel.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-TestesQA.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-TestesRegressao.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-TestesTelaAleatoria.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Invoke-Tests.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Show-FixturasPainel.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Test-Launcher.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Compare-Contrato.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "New-Pacote.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Test-Pacote.ps1: UTF-8 com BOM e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "BOM=True; LF soltos=0"
+    },
+    {
+      "Grupo": "ENCODING",
+      "Nome": "Manutencao-Windows.bat: ASCII puro e CRLF",
+      "Resultado": "PASS",
+      "Detalhe": "não-ASCII=0; LF soltos=0"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Fonte única $Script:Versao encontrada",
+      "Resultado": "PASS",
+      "Detalhe": "7.4.0-rc3"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": ".NOTES \"Versão\" = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Cabeçalho do .bat = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Ajuda do .bat = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "config.json _esquema = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "Título do README = $Script:Versao",
+      "Resultado": "PASS",
+      "Detalhe": "# Manutenção Windows Unificada — v7.4.0-rc3"
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG-v7.4.0-rc3.md existe",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.3.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.4.0-rc1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.4.0-rc2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "VERSAO",
+      "Nome": "CHANGELOG não é de versão futura: CHANGELOG-v7.4.0-rc3.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "IMPORTACAO",
+      "Nome": "Guarda de importação controlada presente e prefixo sem efeitos",
+      "Resultado": "PASS",
+      "Detalhe": "DotSource"
+    },
+    {
+      "Grupo": "CODIGO",
+      "Nome": "Script principal sem Invoke-Expression",
+      "Resultado": "PASS",
+      "Detalhe": "ocorrências: 0"
+    },
+    {
+      "Grupo": "LAUNCHER",
+      "Nome": "Não usa \"where\" para localizar o PowerShell",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "LAUNCHER",
+      "Nome": "Executável do PowerShell por caminho absoluto",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "CONFIG",
+      "Nome": "config.json válido, sem chave desconhecida (critério Corporativo)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "CONFIG",
+      "Nome": "config.json = padrões internos em todas as chaves",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "CONFIG",
+      "Nome": "Nenhuma chave destrutiva ligada por padrão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "CONFIG",
+      "Nome": "config.json declara todas as chaves do esquema (exceto alias legado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.0.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.1.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.2.2.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.3.0.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "BASELINE",
+      "Nome": "Nenhuma função de baseline-funcoes-v7.4.0-rc1.txt desapareceu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Lista de funções puras da tela declarada ($Script:FuncoesPurasTela)",
+      "Resultado": "PASS",
+      "Detalhe": "26 função(ões)"
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "New-SegmentoTela é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-TextoLinhaTela é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-CorNivel é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Format-IdadeTexto é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Split-TextoPainel é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "ConvertTo-MotivosCurtos é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "ConvertTo-TextoSimNao é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-ModeloPainel é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-ModeloCabecalho é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-ModeloMenuTecnico é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhaTela é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhasQuebradas é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhaFluida é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhasCabecalho é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhasPainel é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-CelulasItemMenu é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhasMenu é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Format-TelaPrincipal é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhasDetalhes é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Add-LinhasExplicacao é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-FontesDiagnostico é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-StatusAgregadoDiagnostico é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-FonteDoInventario é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-NomesFontesInventario é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "ConvertTo-DimensoesConsole é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-CorParaFundo é pura (sem Windows, $Host ou estado global)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Show-TelaPrincipal (redesenho) não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-ModeloPainelAtual (redesenho) não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Get-ModeloCabecalhoAtual (redesenho) não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Show-DetalhesDiagnostico (redesenho) não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Show-Cabecalho (redesenho) não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "PUREZA",
+      "Nome": "Show-ExplicacaoOpcao (redesenho) não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MUTACAO",
+      "Nome": "Nenhum ponto de mutação novo sem revisão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MUTACAO",
+      "Nome": "Inventário revisado sem pontos obsoletos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesRegressao-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesRegressao-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesLogica-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-TestesLogica-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-Tests-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Invoke-Tests-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Test-Launcher-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "resultado da suíte do gate presente: Test-Launcher-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "controle-negativo-cache-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "controle-negativo-cache-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "42CF5DAE3A2801AFC5819DD161B197164CC80945C947A42E5B0610D17BDAB654"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "controle-negativo-duas-colunas-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "controle-negativo-duas-colunas-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "5D96FC1988166B3A52886625275C18B2A968DB0B6E6AE4E3D1FDDC56B27C47FC"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "controle-negativo-pureza-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "controle-negativo-pureza-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "F0A43AF032131174D2CD990666097B31E852B43093AB3D719E5A0FA5F8DC8BF0"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesLogica-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesLogica-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesLogica-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "175/175"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesLogica-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesLogica-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesLogica-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "175/175"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesPainel-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesPainel-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesPainel-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "91/91"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesPainel-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesPainel-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesPainel-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "91/91"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesQA-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesQA-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesQA-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "0/67"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesQA-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesQA-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesQA-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "67/67"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesRegressao-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesRegressao-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesRegressao-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "120/120"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesRegressao-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesRegressao-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesRegressao-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "120/120"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesTelaAleatoria-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesTelaAleatoria-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesTelaAleatoria-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "16/16"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesTelaAleatoria-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesTelaAleatoria-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-TestesTelaAleatoria-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "16/16"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-Tests-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-Tests-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-Tests-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "374/374"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-Tests-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-Tests-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado A4FD5D96F4C536247C071522F15BEC8C8388E5007AC0E51C2F42D4A5587FB49C"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Invoke-Tests-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "374/374"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.2.2-Test-Pacote.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.2.2-Test-Pacote.json: evidência identifica o pacote e a versão testados",
+      "Resultado": "PASS",
+      "Detalhe": "Manutencao-Windows-v7.2.2 7.2.1"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Invoke-TestesRegressao-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Invoke-TestesRegressao-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "ADB162CE9B3C8B4E9C2FD93FB7FEE1A328CF0868D812498D83290BE2070A7D1A"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Invoke-TestesRegressao-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Invoke-TestesRegressao-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "ADB162CE9B3C8B4E9C2FD93FB7FEE1A328CF0868D812498D83290BE2070A7D1A"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Test-Launcher-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Test-Launcher-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "9793AA784415B95D9EE51F84824D2E2584906367D2CD1D1DA3A221D149F8DE13"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Test-Pacote.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-7.3.0-Test-Pacote.json: evidência identifica o pacote e a versão testados",
+      "Resultado": "PASS",
+      "Detalhe": "Manutencao-Windows-v7.3.0 7.3.0"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc1-Invoke-TestesPainel-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc1-Invoke-TestesPainel-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "0B1554854A2A979CCA044EBD824FB02D45657F059BDF2055CF70E90C0F113440"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc1-Invoke-TestesPainel-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc1-Invoke-TestesPainel-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "0B1554854A2A979CCA044EBD824FB02D45657F059BDF2055CF70E90C0F113440"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-SondaCenariosQA-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-SondaCenariosQA-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-SondaCenariosQA-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-SondaCenariosQA-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesQA-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesQA-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesQA-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesQA-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesTelaAleatoria-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesTelaAleatoria-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesTelaAleatoria-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-Invoke-TestesTelaAleatoria-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "516A825F8517CAC76257EC29FF691B490E901710D4575F974C2F084212768F61"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "516A825F8517CAC76257EC29FF691B490E901710D4575F974C2F084212768F61"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps51.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "516A825F8517CAC76257EC29FF691B490E901710D4575F974C2F084212768F61"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps7.json: evidência com SHA-256 do script testado",
+      "Resultado": "PASS",
+      "Detalhe": "516A825F8517CAC76257EC29FF691B490E901710D4575F974C2F084212768F61"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "sonda-rc3-Invoke-SondaCenariosQA-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "sonda-rc3-Invoke-SondaCenariosQA-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Test-Launcher-ps51.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Test-Launcher-ps51.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado 352FE7114CCBCDE675EBA2F4B9B4B11F81D785EC32B5293C472129336EF33AAA"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Test-Launcher-ps51.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "16/16"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Test-Launcher-ps7.json: JSON válido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Test-Launcher-ps7.json: hash do script testado = script atual",
+      "Resultado": "PASS",
+      "Detalhe": "registrado 352FE7114CCBCDE675EBA2F4B9B4B11F81D785EC32B5293C472129336EF33AAA"
+    },
+    {
+      "Grupo": "JSON",
+      "Nome": "Test-Launcher-ps7.json: zero falhas",
+      "Resultado": "PASS",
+      "Detalhe": "16/16"
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.3.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.4.0-rc1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.4.0-rc2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: CHANGELOG-v7.4.0-rc3.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Config/config.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Logs/LEIAME.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Manutencao-Windows.bat",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Manutencao-Windows.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: QA-MATRIZ-v7.4.0-rc3.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: README.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.2.0.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.2.1.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.2.2.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.3.0.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/baseline-funcoes-v7.4.0-rc1.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Fixturas-Painel.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Harness.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-CapturaConsole.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-CapturaWindowsTerminal.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-SondaCenariosQA.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-TestesLogica.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-TestesPainel.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-TestesQA.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-TestesRegressao.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-TestesTelaAleatoria.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Invoke-Tests.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/controle-negativo-cache-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/controle-negativo-duas-colunas-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/controle-negativo-pureza-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesLogica-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesLogica-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesRegressao-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesRegressao-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-Tests-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Invoke-Tests-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-7.2.2-Test-Pacote.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-7.3.0-Invoke-TestesRegressao-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-7.3.0-Invoke-TestesRegressao-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-7.3.0-Test-Launcher-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-7.3.0-Test-Pacote.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc1-Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc1-Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-Invoke-SondaCenariosQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-Invoke-SondaCenariosQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-Invoke-TestesQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-Invoke-TestesQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/sonda-rc3-Invoke-SondaCenariosQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/sonda-rc3-Invoke-SondaCenariosQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Test-Launcher-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Resultados/Test-Launcher-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Show-FixturasPainel.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Test-Launcher.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/TESTES-MANUAIS.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30-semcor-windowsterminal-onehalflight.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30-windowsterminal-onehalflight.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30-windowsterminal.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-redimensionamento1-120x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-redimensionamento2-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-redimensionamento3-30x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AcessoNegado-redimensionamento4-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AposOpcao12-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AposOpcao12-100x48-detalhes.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AposOpcao12-100x48.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AposOpcao12-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AposOpcao12-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/AposOpcao12-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAntigo-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAusente-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAusente-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAusente-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/CacheAusente-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/contraste-temas.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/contraste-windowsterminal-medido.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-100x48-detalhes.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-100x48.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/FalhaAtualizacao-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/galeria.html",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/GerenciadoPorPolitica-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/GerenciadoPorPolitica-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/GerenciadoPorPolitica-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/GerenciadoPorPolitica-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/AcessoNegado-100x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/AcessoNegado-120x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/AcessoNegado-80x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/AcessoNegado-semcor-windowsterminal-onehalflight.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/AcessoNegado-windowsterminal-onehalflight.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/AcessoNegado-windowsterminal.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-100x30-altocontrasteemulado.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-100x30-claro.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-100x30-legadovga.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-100x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-120x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-80x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/imagens/TodosConformes-windowsterminal.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/ModoSimulacao-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/ModoSimulacao-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/ModoSimulacao-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/ModoSimulacao-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/SecureBootDesativado-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/SecureBootDesativado-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/SecureBootDesativado-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/SecureBootDesativado-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x30-windowsterminal.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x48-detalhes.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-100x48.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TodosConformes-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TpmNaoPronto-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TpmNaoPronto-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TpmNaoPronto-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/TpmNaoPronto-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/UefiAguardandoReinicio-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/UefiAguardandoReinicio-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/UefiAguardandoReinicio-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tests/Transcricoes/UefiAguardandoReinicio-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tools/Compare-Contrato.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tools/New-Pacote.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tools/pontos-de-mutacao.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "hash confere: Tools/Test-Pacote.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.1.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.2.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.2.1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.2.2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.3.0.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.4.0-rc1.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.4.0-rc2.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: CHANGELOG-v7.4.0-rc3.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Manutencao-Windows.bat",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Manutencao-Windows.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: QA-MATRIZ-v7.4.0-rc3.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: README.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Config/config.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Logs/LEIAME.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.2.0.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.2.1.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.2.2.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.3.0.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/baseline-funcoes-v7.4.0-rc1.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Fixturas-Painel.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Harness.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-CapturaConsole.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-CapturaWindowsTerminal.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-SondaCenariosQA.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-TestesLogica.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-TestesPainel.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-TestesQA.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-TestesRegressao.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-TestesTelaAleatoria.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Invoke-Tests.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Show-FixturasPainel.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Test-Launcher.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/TESTES-MANUAIS.md",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/controle-negativo-cache-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/controle-negativo-duas-colunas-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/controle-negativo-pureza-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesLogica-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesLogica-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesRegressao-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesRegressao-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-Tests-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Invoke-Tests-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-7.2.2-Test-Pacote.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-7.3.0-Invoke-TestesRegressao-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-7.3.0-Invoke-TestesRegressao-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-7.3.0-Test-Launcher-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-7.3.0-Test-Pacote.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc1-Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc1-Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-Invoke-SondaCenariosQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-Invoke-SondaCenariosQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-Invoke-TestesQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-Invoke-TestesQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesPainel-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/reproducao-rc2-zip-anterior-Invoke-TestesTelaAleatoria-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/sonda-rc3-Invoke-SondaCenariosQA-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/sonda-rc3-Invoke-SondaCenariosQA-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Test-Launcher-ps51.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Resultados/Test-Launcher-ps7.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30-semcor-windowsterminal-onehalflight.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30-windowsterminal-onehalflight.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30-windowsterminal.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-redimensionamento1-120x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-redimensionamento2-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-redimensionamento3-30x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AcessoNegado-redimensionamento4-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AposOpcao12-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AposOpcao12-100x48-detalhes.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AposOpcao12-100x48.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AposOpcao12-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AposOpcao12-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/AposOpcao12-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAntigo-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAusente-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAusente-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAusente-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/CacheAusente-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/contraste-temas.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/contraste-windowsterminal-medido.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-100x48-detalhes.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-100x48.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/FalhaAtualizacao-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/galeria.html",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/GerenciadoPorPolitica-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/GerenciadoPorPolitica-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/GerenciadoPorPolitica-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/GerenciadoPorPolitica-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/ModoSimulacao-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/ModoSimulacao-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/ModoSimulacao-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/ModoSimulacao-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/SecureBootDesativado-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/SecureBootDesativado-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/SecureBootDesativado-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/SecureBootDesativado-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x30-altocontrasteemulado.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x30-claro.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x30-legadovga.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x30-windowsterminal.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x48-detalhes.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-100x48.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-30x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-39x40.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-40x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-79x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-80x15.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-80x20.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TodosConformes-99x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TpmNaoPronto-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TpmNaoPronto-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TpmNaoPronto-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/TpmNaoPronto-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/UefiAguardandoReinicio-100x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/UefiAguardandoReinicio-120x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/UefiAguardandoReinicio-80x24.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/UefiAguardandoReinicio-80x30.txt",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/AcessoNegado-100x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/AcessoNegado-120x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/AcessoNegado-80x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/AcessoNegado-semcor-windowsterminal-onehalflight.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/AcessoNegado-windowsterminal-onehalflight.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/AcessoNegado-windowsterminal.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-100x30-altocontrasteemulado.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-100x30-claro.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-100x30-legadovga.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-100x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-120x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-80x30.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tests/Transcricoes/imagens/TodosConformes-windowsterminal.png",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tools/Compare-Contrato.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tools/New-Pacote.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tools/pontos-de-mutacao.json",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Grupo": "MANIFESTO",
+      "Nome": "arquivo listado no manifesto: Tools/Test-Pacote.ps1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ],
+  "Falhas": 0
+}

@@ -1,0 +1,33 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 120x30
+# Cenário fictício: ExecucaoOutraConta-120x30 | tema: Padrao | paleta: lida do console | menor contraste de texto: 8,49:1 (Green sobre Black)
+# ------------------------------------------------------------
+ Manutenção Windows Unificada                                                                                v7.4.0-rc6
+ PC-EXEMPLO | Windows 11 | Técnico
+ Usuário da sessão: EMPRESA\maria
+ Executando como: EMPRESA\suporte.admin | Administrador
+ Domínio/autoridade: EMPRESA | Computador: AD empresa.exemplo | Consulta AD: não feita
+
+ Segurança do sistema  Consulta 26/09 14:05 (há 3 min; válida até 14:35)
+ [OK]       TPM               2.0, pronto para uso
+ [OK]       Secure Boot       Ativado
+ [OK]       Certificados UEFI Atualizados (CA 2023)
+ [INFO]     Disco C:          82,30 GB livres de 200,00 GB (41,2%)
+ [OK]       Data e hora       Sincronizado às 14:04 (a.ntp.exemplo)
+ 7 = nova consulta e detalhes (não altera certificados)
+
+ Manutenção e diagnóstico                                    Configuração e operações avançadas
+  1  Manutenção rápida                                       10  Configurações
+  2  Manutenção completa (sem exclusão)                      11  Verificar e reparar o Windows
+  3  Limpar temporários                                      12  Atualizar certificados UEFI
+  4  Limpar caches de navegadores                                [BLOQUEADO] desativado na configuração
+  5  Gerenciar perfis [exclusão travada]                     13  Perfis AD >9 meses: avaliar/remover
+  6  Auditoria (somente leitura)                                 [BLOQUEADO] trava global (+4)
+  7  Atualizar diagnóstico / detalhes                        14  Reparo do disco no próximo REINÍCIO
+  8  Sincronizar data e hora                                  0  Sair
+  9  Simular operação (WhatIf)
+
+ Log: Manutencao_Windows_2026-09-26_140500_EXEMPLO00001.log (caminho: opção 7)
+   Escolha uma opção:
+
+
+

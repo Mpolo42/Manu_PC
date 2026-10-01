@@ -1,0 +1,63 @@
+{
+  "Suite": "TelaAleatoria",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "516A825F8517CAC76257EC29FF691B490E901710D4575F974C2F084212768F61",
+  "DataUtc": "2026-09-26T20:44:02.9856824Z",
+  "SO": "Microsoft Windows NT 10.0.26300.0",
+  "Importacao": "DotSource",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "Passou": 5,
+  "Falhou": 1,
+  "Total": 6,
+  "Casos": [
+    {
+      "Suite": "TelaAleatoria",
+      "Id": "T1",
+      "Tipo": "Contrato",
+      "Nome": "nenhuma linha passa da largura (tela principal e detalhes) (400 combinações, semente 20260926)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "TelaAleatoria",
+      "Id": "T2",
+      "Tipo": "Contrato",
+      "Nome": "opções 0–14 exatamente uma vez (400 combinações, semente 20260926)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "TelaAleatoria",
+      "Id": "T3",
+      "Tipo": "Contrato",
+      "Nome": "rótulos críticos inteiros (SEM BACKUP, REINÍCIO, [BLOQUEADO]) (400 combinações, semente 20260926)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "TelaAleatoria",
+      "Id": "T4",
+      "Tipo": "Contrato",
+      "Nome": "tela + prompt cabem (>= 80x24) (400 combinações, semente 20260926)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "TelaAleatoria",
+      "Id": "T5",
+      "Tipo": "Contrato",
+      "Nome": "mensagem, legenda [ADM], [SIMULADO] e aviso de configuração nunca somem (400 combinações, semente 20260926)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "TelaAleatoria",
+      "Id": "T6",
+      "Tipo": "Contrato",
+      "Nome": "nenhuma exceção (400 combinações, semente 20260926)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

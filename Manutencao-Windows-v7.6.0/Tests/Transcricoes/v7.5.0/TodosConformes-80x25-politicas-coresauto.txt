@@ -1,0 +1,28 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 80x25
+# Cenário fictício: TodosConformes-80x25-politicas-coresauto | tema: Padrao | paleta: lida do console | menor contraste de texto: 11,27:1 (Cyan sobre Black)
+# ------------------------------------------------------------
+ Políticas de perfis
+ Modo: avaliação / exclusão bloqueada (trava global ativa + regra desligada)
+ Local >180 dias   Backup obrigatório                        [BLOQUEADA]
+ AD >9 meses       Sem backup                                [BLOQUEADA]
+ Local >365 dias   Sem backup · precedência sobre as demais  [BLOQUEADA]
+ Última avaliação: nenhuma nesta execução (opção 5)
+ ──────────────────────────────────────────────────────────────────────────────
+  1  Avaliar todas as políticas
+     [SOMENTE LEITURA] nada é removido nem copiado; consulta o AD (ESC cancela)
+  2  Remover — Local >180 dias (backup obrigatório)
+     [BLOQUEADO] só avalia: backup não configurado
+  3  Remover — AD >9 meses (SEM BACKUP)
+     [BLOQUEADO] só avalia: domínio não permitido
+  4  Remover — Local >365 dias (SEM BACKUP)
+     [BLOQUEADO] só avalia:
+  5  Remover — todas as autorizadas (plano misto)
+     [BLOQUEADO] só avalia: nenhuma regra autorizada
+  0  Voltar
+ Precedência: Local >365 dias > AD >9 meses > Local >180 dias. A opção
+   escolhida só filtra os alvos: a regra e o backup de cada perfil vêm da
+   decisão única. Atalho legado: opção 13 do menu principal = item 3.
+ Escolha (0 volta):
+
+
+

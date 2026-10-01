@@ -1,0 +1,905 @@
+{
+  "Versao": "7.5.0",
+  "Motor": "powershell",
+  "DataUtc": "2026-09-29T08:59:12.1064666Z",
+  "ScriptSha256": "14453718CB27F38629A24A91422C6A64AD6A9E61C8B88B69B3EF7583C876F1F1",
+  "Observacao": "Razão de contraste WCAG 2.x calculada com a paleta LIDA do console de captura, sobre as células com caractere visível. Temas emulados só na janela de captura.",
+  "Execucoes": [
+    {
+      "Rotulo": "tela principal 80x25 (Auto): todos os cenários",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -TemaCores Auto -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas 80x25 (Auto), habilitadas",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -Tela Politicas -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Selecao 80x25 (Auto), habilitadas",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Plano 80x25 (Auto), habilitadas",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -Tela Plano -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas 80x25 (Auto), padrão (bloqueadas)",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -Tela Politicas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "tela principal 100x30 (Auto): todos os cenários",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -TemaCores Auto -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas 100x30 (Auto), habilitadas",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tela Politicas -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Selecao 100x30 (Auto), habilitadas",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Plano 100x30 (Auto), habilitadas",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tela Plano -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas 100x30 (Auto), padrão (bloqueadas)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tela Politicas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "tela principal 120x40 (Auto): todos os cenários",
+      "Argumentos": "-Largura 120 -Altura 40 -Capturar -TemaCores Auto -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas 120x40 (Auto), habilitadas",
+      "Argumentos": "-Largura 120 -Altura 40 -Capturar -Tela Politicas -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Selecao 120x40 (Auto), habilitadas",
+      "Argumentos": "-Largura 120 -Altura 40 -Capturar -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Plano 120x40 (Auto), habilitadas",
+      "Argumentos": "-Largura 120 -Altura 40 -Capturar -Tela Plano -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas 120x40 (Auto), padrão (bloqueadas)",
+      "Argumentos": "-Largura 120 -Altura 40 -Capturar -Tela Politicas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Selecao 80x25 página 2 (Auto), habilitadas",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -Tela Selecao -Pagina 2 -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Plano 80x25 página 2 (Auto), habilitadas",
+      "Argumentos": "-Largura 80 -Altura 25 -Capturar -Tela Plano -Pagina 2 -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "fundo claro 100x30: adaptador anterior (sem mapa)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Fixturas TodosConformes,AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "fundo claro 100x30: Auto",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -TemaCores Auto -Fixturas TodosConformes,AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "fundo claro 100x30: Claro",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -TemaCores Claro -Fixturas TodosConformes,AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas fundo claro 100x30: adaptador anterior",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Tela Politicas -PoliticasHabilitadas -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Politicas fundo claro 100x30: Auto",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Tela Politicas -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Selecao fundo claro 100x30: adaptador anterior",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Tela Selecao -PoliticasHabilitadas -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Selecao fundo claro 100x30: Auto",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Plano fundo claro 100x30: adaptador anterior",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Tela Plano -PoliticasHabilitadas -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "Plano fundo claro 100x30: Auto",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Tema Claro -Tela Plano -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "modo Escuro 100x30",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -TemaCores Escuro -Fixturas TodosConformes,AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "NO_COLOR 100x30",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -SemCor -TemaCores Auto -Fixturas TodosConformes,AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "NO_COLOR 100x30: seleção",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -SemCor -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "redimensionamento real 120x40 -> 80x25 -> 100x30",
+      "Argumentos": "-Capturar -Sequencia 120x40,80x25,100x30 -TemaCores Auto -Fixturas AcessoNegado,IdentidadeLonga -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "redimensionamento real da seleção 120x40 -> 80x25",
+      "Argumentos": "-Capturar -Sequencia 120x40,80x25 -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\""
+    },
+    {
+      "Rotulo": "imagens 100x30 (Auto)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Imagem -TemaCores Auto -Fixturas TodosConformes,AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\\imagens\""
+    },
+    {
+      "Rotulo": "imagens 100x30 fundo claro (anterior x Auto)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Imagem -Tema Claro -Fixturas AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\\imagens\""
+    },
+    {
+      "Rotulo": "imagens 100x30 fundo claro (Auto)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Imagem -Tema Claro -TemaCores Auto -Fixturas AcessoNegado -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\\imagens\""
+    },
+    {
+      "Rotulo": "imagem Politicas 100x30 (Auto)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Imagem -Tela Politicas -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\\imagens\""
+    },
+    {
+      "Rotulo": "imagem Selecao 100x30 (Auto)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Imagem -Tela Selecao -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\\imagens\""
+    },
+    {
+      "Rotulo": "imagem Plano 100x30 (Auto)",
+      "Argumentos": "-Largura 100 -Altura 30 -Capturar -Imagem -Tela Plano -PoliticasHabilitadas -TemaCores Auto -Fixturas TodosConformes -SaidaDir \"C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.5.0\\Tests\\Transcricoes\\v7.5.0\\imagens\""
+    },
+    {
+      "Rotulo": "wt-onehalflight-anterior",
+      "Argumentos": "WT One Half Light "
+    },
+    {
+      "Rotulo": "wt-onehalflight-coresauto",
+      "Argumentos": "WT One Half Light -TemaCores Auto"
+    },
+    {
+      "Rotulo": "wt-onehalflight-coresclaro",
+      "Argumentos": "WT One Half Light -TemaCores Claro"
+    },
+    {
+      "Rotulo": "wt-onehalflight-selecao-anterior",
+      "Argumentos": "WT One Half Light -Tela Selecao -PoliticasHabilitadas"
+    },
+    {
+      "Rotulo": "wt-onehalflight-selecao-coresclaro",
+      "Argumentos": "WT One Half Light -Tela Selecao -PoliticasHabilitadas -TemaCores Claro"
+    },
+    {
+      "Rotulo": "wt-onehalflight-semcor",
+      "Argumentos": "WT One Half Light -TemaCores Auto"
+    },
+    {
+      "Rotulo": "wt-campbell-coresauto",
+      "Argumentos": "WT Campbell -TemaCores Auto"
+    },
+    {
+      "Rotulo": "wt-campbell-coresescuro",
+      "Argumentos": "WT Campbell -TemaCores Escuro"
+    }
+  ],
+  "Capturas": [
+    {
+      "Captura": "AcessoNegado-100x30-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresauto-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresauto-semcor",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresauto-wt-onehalflight-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresclaro-claro",
+      "Tema": "Claro",
+      "MenorRazao": 17.47,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresclaro-wt-onehalflight-coresclaro",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresescuro-wt-campbell-coresescuro",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-coresescuro",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-100x30-wt-onehalflight-anterior",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-redimensionamento1-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-redimensionamento2-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AcessoNegado-redimensionamento3-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AdIndisponivel-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AdIndisponivel-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AdIndisponivel-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AposOpcao12-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AposOpcao12-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "AposOpcao12-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "CacheAntigo-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "CacheAntigo-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "CacheAntigo-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "CacheAusente-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "CacheAusente-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "CacheAusente-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ContaLocalEmMaquinaAD-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ContaLocalEmMaquinaAD-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ContaLocalEmMaquinaAD-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "DominioDiferente-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "DominioDiferente-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "DominioDiferente-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ExecucaoOutraConta-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ExecucaoOutraConta-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ExecucaoOutraConta-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "FalhaAtualizacao-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "FalhaAtualizacao-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "FalhaAtualizacao-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "GerenciadoPorPolitica-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "GerenciadoPorPolitica-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "GerenciadoPorPolitica-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "IdentidadeLonga-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "IdentidadeLonga-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "IdentidadeLonga-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "IdentidadeLonga-redimensionamento1-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "IdentidadeLonga-redimensionamento2-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "IdentidadeLonga-redimensionamento3-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ModoSimulacao-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ModoSimulacao-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "ModoSimulacao-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "SecureBootDesativado-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "SecureBootDesativado-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "SecureBootDesativado-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "SessaoSistema-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "SessaoSistema-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "SessaoSistema-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresauto-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresauto-semcor-wt-onehalflight-semcor",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresauto-semcor",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresauto-wt-campbell-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresauto-wt-onehalflight-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresclaro-claro",
+      "Tema": "Claro",
+      "MenorRazao": 17.47,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresclaro-wt-onehalflight-coresclaro",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresescuro-wt-campbell-coresescuro",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-coresescuro",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-plano-p1-habilitadas-claro",
+      "Tema": "Claro",
+      "MenorRazao": 5.42,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-plano-p1-habilitadas-coresauto-claro",
+      "Tema": "Claro",
+      "MenorRazao": 5.42,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-plano-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 5.09,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-politicas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-politicas-habilitadas-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-politicas-habilitadas-coresauto-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-politicas-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-selecao-p1-habilitadas-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-selecao-p1-habilitadas-coresauto-claro",
+      "Tema": "Claro",
+      "MenorRazao": 7.33,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-selecao-p1-habilitadas-coresauto-semcor",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-selecao-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-selecao-p1-habilitadas-coresclaro-wt-onehalflight-selecao-coresclaro",
+      "Tema": "Padrao",
+      "MenorRazao": 12.18,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-selecao-p1-habilitadas-wt-onehalflight-selecao-anterior",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-100x30-wt-onehalflight-anterior",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-120x40-plano-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 5.09,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-120x40-politicas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-120x40-politicas-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-120x40-selecao-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-plano-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 5.09,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-plano-p2-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 5.09,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-politicas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-politicas-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-selecao-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-80x25-selecao-p2-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-redimensionamento1-120x40-selecao-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TodosConformes-redimensionamento2-80x25-selecao-p1-habilitadas-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 11.27,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TpmNaoPronto-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TpmNaoPronto-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "TpmNaoPronto-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "UefiAguardandoReinicio-100x30-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "UefiAguardandoReinicio-120x40-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    },
+    {
+      "Captura": "UefiAguardandoReinicio-80x25-coresauto",
+      "Tema": "Padrao",
+      "MenorRazao": 8.49,
+      "ParesAbaixoDe3": [],
+      "ParesAbaixoDe45": []
+    }
+  ]
+}

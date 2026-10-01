@@ -1,0 +1,30 @@
+{
+  "Suite": "SondaQA",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "C0709467F3FB428B6DE0B0252868BB9CE5F6DB442BAA727B1DF98F1AF0F86A51",
+  "Versao": "7.4.0-rc2",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "DataUtc": "2026-09-27T01:38:08.6532005Z",
+  "QA01": {
+    "Cenario": "sincronização há 10 s; relógio de parede +2 anos; medição indisponível",
+    "ConfiavelAntesDoSalto": true,
+    "ConfiavelDepoisDoSalto": true,
+    "AncoraUtc": "2028-09-26T12:00:20.0000000Z",
+    "AgoraUtc": "2028-09-26T12:00:20.0000000Z",
+    "Vigente": true,
+    "MedicoesDepoisDoSalto": 0,
+    "Motivo": "[SINCRONIZADO] sincronização realizada nesta execução"
+  },
+  "QA02": {
+    "Cenario": "só a fonte TPM (consultada)",
+    "Status": "CONCLUÍDO",
+    "Realizado": true,
+    "Motivo": "TPM, Secure Boot e certificados UEFI consultados (conformidade: ver cada item)"
+  },
+  "QA03": {
+    "Cenario": "só a fonte Servicos (consultada); Tarefas ausente",
+    "Motivos": [],
+    "QuantidadeMotivos": 0
+  }
+}

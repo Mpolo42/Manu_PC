@@ -1,0 +1,547 @@
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+    Infraestrutura comum das suítes de teste (carregar com dot-source).
+
+.DESCRIPTION
+    Três garantias, nesta ordem:
+
+    1. IMPORTAÇÃO CONTROLADA. O script sob teste é analisado pelo parser; com
+       erro de sintaxe nada é carregado. Em seguida:
+         - modo 'DotSource' (7.4.0+): o arquivo possui a guarda
+           `if ($MyInvocation.InvocationName -eq '.') { return }` e TODAS as
+           instruções anteriores a ela são definições de função ou atribuições
+           cujo lado direito só usa comandos da lista permitida. O arquivo é
+           então carregado de verdade, com dot-source, e para na guarda;
+         - modo 'LegadoAST' (versões sem a guarda, ex.: 7.3.0): só o PREFIXO de
+           definições/atribuições é avaliado, sob a mesma verificação; nada
+           depois da primeira instrução executável é carregado.
+       Qualquer outra forma é recusada — o harness nunca executa Invoke-Main.
+
+    2. SANDBOX. Depois da importação, cmdlets e funções com efeito no Windows
+       são sombreados por GUARDAS: uma chamada não simulada registra uma
+       violação e lança exceção. Operações de arquivo só passam dentro da pasta
+       temporária do teste. Leituras de Registro são bloqueadas. Assim uma
+       dependência esquecida FALHA o teste — nunca cai numa operação real.
+       Limite conhecido: chamadas .NET diretas não podem ser sombreadas; por
+       isso o script principal concentra as poucas que alteram disco em
+       funções próprias (ex.: Remove-VinculoSeguro), que também são guardadas.
+       rc3 — ISOLAMENTO DE TESTES, NÃO SANDBOX DE SEGURANÇA: as guardas pegam
+       dependências ESQUECIDAS em código revisado; não contêm código arbitrário
+       ou malicioso (.NET direto, processos filhos, P/Invoke passam). Rode só
+       código revisado; integração destrutiva só em VM descartável. A remoção
+       recursiva da pasta temporária exige caminho validado
+       (Test-CaminhoRemocaoSandbox).
+
+    3. CASO ESTRITO. Test-Caso exige exatamente um [bool] $true e reprova o
+       caso se QUALQUER violação da sandbox ocorrer durante ele, mesmo que o
+       código de produção tenha engolido a exceção num try/catch.
+
+    As suítes devem, no nível superior do próprio arquivo:
+        . (Join-Path $PSScriptRoot 'Harness.ps1')
+        $plano = Get-PlanoImportacao -Caminho $ScriptPath
+        if ($plano.Modo -eq 'DotSource') { . $plano.Caminho } else { . $plano.Bloco }
+        Initialize-Sandbox
+    (o dot-source precisa acontecer no escopo da suíte, não dentro de função).
+#>
+
+$Script:H = [ordered]@{
+    Passou       = 0
+    Falhou       = 0
+    Resultados   = New-Object System.Collections.ArrayList
+    Violacoes    = New-Object System.Collections.ArrayList
+    Originais    = @{}
+    Mockados     = @{}
+    TmpBase      = $null
+    Modo         = $null
+    Script       = $null
+    Detalhado    = $false
+    Suite        = ''
+    # rc6 — marcação de execução (Write-ResumoSuite -> Execucao). O gate não
+    # confia só nela: reconcilia os casos com Tests\contrato-suites.json.
+    GruposDisponiveis = @()
+    GruposSolicitados = @()
+}
+# Compatibilidade com as suítes antigas: lista de chamadas em texto.
+$Script:Chamadas = New-Object System.Collections.ArrayList
+$Script:Log      = New-Object System.Collections.ArrayList
+
+# ---------------------------------------------------------------------------
+# 1. Importação controlada
+# ---------------------------------------------------------------------------
+$Script:ComandosPermitidosNaCarga = @('Get-Date', 'Join-Path', 'Where-Object', 'Get-Location', 'Select-Object', 'New-Object', 'ForEach-Object')
+$Script:TextoGuardaImportacao = 'if ($MyInvocation.InvocationName -eq ''.'') { return }'
+
+function Get-PlanoImportacao {
+    param([Parameter(Mandatory = $true)][string]$Caminho)
+
+    if (-not (Test-Path -LiteralPath $Caminho)) { throw "Script sob teste não encontrado: $Caminho" }
+    $tokens = $null; $erros = $null
+    $ast = [System.Management.Automation.Language.Parser]::ParseFile($Caminho, [ref]$tokens, [ref]$erros)
+    if ($erros.Count -gt 0) {
+        $det = ($erros | Select-Object -First 5 | ForEach-Object { 'L{0}: {1}' -f $_.Extent.StartLineNumber, $_.Message }) -join ' | '
+        throw "IMPORTAÇÃO RECUSADA: erro de sintaxe no script sob teste ($det)"
+    }
+
+    $prefixo = New-Object System.Collections.ArrayList
+    $guardaEncontrada = $false
+    foreach ($s in $ast.EndBlock.Statements) {
+        if ($s -is [System.Management.Automation.Language.FunctionDefinitionAst]) { [void]$prefixo.Add($s); continue }
+        if ($s -is [System.Management.Automation.Language.AssignmentStatementAst]) {
+            $cmds = @($s.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true) |
+                      ForEach-Object { $_.GetCommandName() })
+            $proibidos = @($cmds | Where-Object { $_ -and ($Script:ComandosPermitidosNaCarga -notcontains $_) })
+            if ($proibidos.Count -gt 0) {
+                throw ("IMPORTAÇÃO RECUSADA: atribuição de nível superior na linha {0} executa comando(s) não permitido(s) na carga: {1}" -f $s.Extent.StartLineNumber, ($proibidos -join ', '))
+            }
+            [void]$prefixo.Add($s); continue
+        }
+        $texto = ($s.Extent.Text -replace '\s+', ' ').Trim()
+        if ($texto -eq $Script:TextoGuardaImportacao) { $guardaEncontrada = $true }
+        break   # primeira instrução executável: nada além dela é carregado
+    }
+    if ($prefixo.Count -eq 0) { throw 'IMPORTAÇÃO RECUSADA: nenhuma definição encontrada antes da primeira instrução executável.' }
+
+    $Script:H.Script = $Caminho
+    if ($guardaEncontrada) {
+        $Script:H.Modo = 'DotSource'
+        return [pscustomobject]@{ Modo = 'DotSource'; Caminho = $Caminho; Bloco = $null; Definicoes = $prefixo.Count }
+    }
+    # Modo legado: só o prefixo de definições, como um único bloco.
+    $sb = New-Object System.Text.StringBuilder
+    foreach ($s in $prefixo) { [void]$sb.AppendLine($s.Extent.Text) }
+    $Script:H.Modo = 'LegadoAST'
+    return [pscustomobject]@{ Modo = 'LegadoAST'; Caminho = $Caminho; Bloco = [scriptblock]::Create($sb.ToString()); Definicoes = $prefixo.Count }
+}
+
+# ---------------------------------------------------------------------------
+# 2. Sandbox
+# ---------------------------------------------------------------------------
+# Sempre bloqueados (efeito no sistema ou leitura de estado real do Windows).
+$Script:GuardasBloqueio = @(
+    'Remove-LocalUser', 'New-LocalUser', 'Set-LocalUser', 'Disable-LocalUser', 'Rename-LocalUser',
+    'Remove-CimInstance', 'Set-CimInstance', 'New-CimInstance', 'Invoke-CimMethod',
+    'Get-CimInstance', 'Get-CimAssociatedInstance', 'Get-WmiObject', 'Invoke-WmiMethod', 'Remove-WmiObject',
+    'Set-ItemProperty', 'New-ItemProperty', 'Remove-ItemProperty', 'Rename-ItemProperty', 'Clear-ItemProperty',
+    'Start-ScheduledTask', 'Register-ScheduledTask', 'Unregister-ScheduledTask', 'Set-ScheduledTask', 'Disable-ScheduledTask',
+    'Get-ScheduledTask', 'Get-LocalUser', 'Get-LocalGroupMember', 'Get-Service', 'Get-WinEvent', 'Get-EventLog',
+    'Stop-Process', 'Start-Process', 'Start-Service', 'Stop-Service', 'Restart-Service', 'Set-Service', 'Suspend-Service',
+    'Restart-Computer', 'Stop-Computer', 'Clear-Tpm', 'Initialize-Tpm', 'Get-Tpm',
+    'Suspend-BitLocker', 'Disable-BitLocker', 'Enable-BitLocker', 'Get-BitLockerVolume',
+    'Confirm-SecureBootUEFI', 'Get-SecureBootUEFI', 'Set-SecureBootUEFI',
+    'Set-Acl', 'Set-Date', 'Set-TimeZone', 'Read-Host', 'Get-AuthenticodeSignature'
+)
+# Operações de arquivo: só dentro da pasta temporária da suíte.
+$Script:GuardasCaminho = @{
+    'Remove-Item' = 'Microsoft.PowerShell.Management'; 'Set-Content' = 'Microsoft.PowerShell.Management'
+    'Add-Content' = 'Microsoft.PowerShell.Management'; 'New-Item' = 'Microsoft.PowerShell.Management'
+    'Move-Item' = 'Microsoft.PowerShell.Management'; 'Copy-Item' = 'Microsoft.PowerShell.Management'
+    'Rename-Item' = 'Microsoft.PowerShell.Management'; 'Clear-Content' = 'Microsoft.PowerShell.Management'
+    'Out-File' = 'Microsoft.PowerShell.Utility'
+}
+# Leituras: sistema de arquivos passa; Registro é bloqueado.
+$Script:GuardasLeitura = @{
+    'Get-ItemProperty' = 'Microsoft.PowerShell.Management'; 'Get-Item' = 'Microsoft.PowerShell.Management'
+    'Get-ChildItem' = 'Microsoft.PowerShell.Management'; 'Test-Path' = 'Microsoft.PowerShell.Management'
+}
+# Funções do script principal com efeito: guardadas por padrão.
+$Script:FuncoesComEfeito = @('Invoke-NativeCommand', 'Invoke-OperacaoLonga', 'Request-Elevacao',
+                             'Resolve-PrincipalParaSid', 'Read-CbsDesdeOffset', 'Measure-DesvioRelogio',
+                             'Set-AclPastaControlada', 'Remove-VinculoSeguro',
+                             # rc6 — adaptador LDAP de LEITURA (rede) e interação do operador
+                             'Initialize-AdaptadorLDAP', 'Get-TopologiaDominioAD', 'Read-ObjetoADPorSid', 'Read-LastLogonDC',
+                             'Invoke-ComTempoLimite', 'Test-CancelamentoSolicitado')
+
+function Register-Violacao {
+    param([string]$Nome, [string]$Detalhe)
+    [void]$Script:H.Violacoes.Add([pscustomobject]@{ Nome = $Nome; Detalhe = $Detalhe; Caso = $Script:H.CasoAtual })
+}
+
+function Get-CaminhosDeArgs {
+    param([object[]]$Lista)
+    $out = New-Object System.Collections.ArrayList
+    $nomeados = $false
+    for ($i = 0; $i -lt $Lista.Count; $i++) {
+        $a = $Lista[$i]
+        if ($a -is [string] -and $a -match '^-(LiteralPath|Path|Destination|FilePath|PSPath)(:)?$') {
+            $nomeados = $true
+            if ($i + 1 -lt $Lista.Count) { foreach ($v in @($Lista[$i + 1])) { if ($null -ne $v) { [void]$out.Add([string]$v) } } }
+            $i++
+        }
+    }
+    if (-not $nomeados) {
+        # primeiro argumento posicional (não precedido de nome de parâmetro)
+        for ($i = 0; $i -lt $Lista.Count; $i++) {
+            $a = $Lista[$i]
+            if ($a -is [string] -and $a.StartsWith('-')) { $i++; continue }
+            if ($null -ne $a) { [void]$out.Add([string]$a) }
+            break
+        }
+    }
+    return ,@($out)
+}
+
+function Get-ClasseCaminhoSandbox {
+    <# 'Provedor' (Function:, Env: ...), 'Registro', 'Arquivo' ou 'Outro'. #>
+    param([string]$Caminho)
+    if ($Caminho -match '^(?i)(function|variable|env|alias):') { return 'Provedor' }
+    if ($Caminho -match '^(?i)(hklm|hkcu|hkcr|hku|hkcc|registry|microsoft\.powershell\.core\\registry)[:\\]') { return 'Registro' }
+    if ($Caminho -match '^(?i)(cert|wsman):') { return 'Outro' }
+    return 'Arquivo'
+}
+
+function Test-CaminhoPermitidoSandbox {
+    param([string]$Caminho)
+    switch (Get-ClasseCaminhoSandbox $Caminho) {
+        'Provedor' { return $true }
+        'Registro' { return $false }
+        'Outro'    { return $false }
+    }
+    if (-not $Script:H.TmpBase) { return $false }
+    try { $full = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Caminho) } catch { return $false }
+    $base = $Script:H.TmpBase.TrimEnd('\')
+    return ($full -ieq $base) -or $full.StartsWith($base + '\', [StringComparison]::OrdinalIgnoreCase)
+}
+
+function New-GuardaBloqueio {
+    param([string]$Nome)
+    $sb = [scriptblock]::Create(@"
+`$det = (@(`$args) | ForEach-Object { "`$_" }) -join ' '
+Register-Violacao '$Nome' `$det
+throw "SANDBOX: chamada NÃO SIMULADA a '$Nome' (`$det). Simule-a no teste."
+"@)
+    Set-Item -Path "function:script:$Nome" -Value $sb
+}
+
+function New-GuardaCaminho {
+    param([string]$Nome, [string]$Modulo, [switch]$SomenteRegistro)
+    $modo = if ($SomenteRegistro) { 'leitura' } else { 'escrita' }
+    $sb = [scriptblock]::Create(@"
+`$caminhos = Get-CaminhosDeArgs -Lista @(`$args)
+if (`$caminhos.Count -eq 0 -and '$modo' -eq 'escrita') {
+    Register-Violacao '$Nome' 'sem caminho identificável'
+    throw "SANDBOX: '$Nome' sem caminho identificável — recusado."
+}
+foreach (`$c in `$caminhos) {
+    `$classe = Get-ClasseCaminhoSandbox `$c
+    if ('$modo' -eq 'leitura') {
+        if (`$classe -eq 'Registro' -or `$classe -eq 'Outro') {
+            Register-Violacao '$Nome' `$c
+            throw "SANDBOX: leitura NÃO SIMULADA de '`$c' por '$Nome'. Simule-a no teste."
+        }
+    } elseif (-not (Test-CaminhoPermitidoSandbox `$c)) {
+        Register-Violacao '$Nome' `$c
+        throw "SANDBOX: '$Nome' bloqueado fora da pasta temporária do teste: `$c"
+    }
+}
+`$cmd = Get-Command -Name '$Modulo\$Nome' -CommandType Cmdlet
+if (`$MyInvocation.ExpectingInput) { `$input | & `$cmd @args } else { & `$cmd @args }
+"@)
+    Set-Item -Path "function:script:$Nome" -Value $sb
+}
+
+function Initialize-Sandbox {
+    param([string]$Rotulo = 'mwtest')
+    if (-not $Script:H.TmpBase) {
+        $Script:H.TmpBase = Join-Path ([IO.Path]::GetTempPath()) ('{0}_{1}' -f $Rotulo, [guid]::NewGuid().ToString('N').Substring(0, 8))
+        Microsoft.PowerShell.Management\New-Item -ItemType Directory -Path $Script:H.TmpBase -Force | Out-Null
+    }
+    # Guarda as definições reais das funções com efeito (para Use-Original).
+    foreach ($f in $Script:FuncoesComEfeito) {
+        $item = Get-Item -LiteralPath "function:$f" -ErrorAction SilentlyContinue
+        if ($item) { $Script:H.Originais["real:$f"] = $item.ScriptBlock }
+    }
+    foreach ($n in $Script:GuardasBloqueio) { New-GuardaBloqueio -Nome $n }
+    foreach ($n in $Script:FuncoesComEfeito) { New-GuardaBloqueio -Nome $n }
+    foreach ($k in $Script:GuardasCaminho.Keys) { New-GuardaCaminho -Nome $k -Modulo $Script:GuardasCaminho[$k] }
+    foreach ($k in $Script:GuardasLeitura.Keys) { New-GuardaCaminho -Nome $k -Modulo $Script:GuardasLeitura[$k] -SomenteRegistro }
+
+    # Padrões determinísticos (independem da máquina que roda os testes).
+    Set-Item -Path 'function:script:Test-Administrator' -Value { return $false }
+    Set-Item -Path 'function:script:Clear-Host' -Value { }
+    Set-Item -Path 'function:script:Start-Sleep' -Value { Add-Chamada 'Start-Sleep' }
+    Set-Item -Path 'function:script:Write-Progress' -Value { }
+    Set-Item -Path 'function:script:Enter-BloqueioManutencao' -Value { Add-Chamada 'Enter-BloqueioManutencao'; return $true }
+    Set-Item -Path 'function:script:Exit-BloqueioManutencao' -Value { }
+    # rc4 — leituras de identidade (WTS/token): padrões FICTÍCIOS e determinísticos;
+    # cada leitura é registrada (Add-Chamada 'Identidade:*') para provar cache.
+    foreach ($f in @('Get-SessionIdProcessoAtual', 'Read-SessaoWts', 'Read-IdentidadeTokenAtual')) {
+        $item = Get-Item -LiteralPath "function:$f" -ErrorAction SilentlyContinue
+        if ($item) { $Script:H.Originais["real:$f"] = $item.ScriptBlock }
+    }
+    Set-Item -Path 'function:script:Get-SessionIdProcessoAtual' -Value { Add-Chamada 'Identidade:SessionId'; return 1 }
+    Set-Item -Path 'function:script:Read-SessaoWts' -Value { param([int]$SessionId) Add-Chamada ('Identidade:WTS:{0}' -f $SessionId)
+        [pscustomobject]@{ SessionId = $SessionId; Usuario = 'tester'; Dominio = 'PC-TESTE'; Estacao = 'Console'; EstadoConexao = 0; Protocolo = 0; Erro = $null } }
+    Set-Item -Path 'function:script:Read-IdentidadeTokenAtual' -Value { Add-Chamada 'Identidade:Token'
+        [pscustomobject]@{ Conta = 'PC-TESTE\tester'; Sid = 'S-1-5-21-9-9-9-1001'; EhSistema = $false; Representacao = $false; Erro = $null } }
+
+    # O estado "guardado" de cada nome é o que acabou de ser instalado.
+    foreach ($n in @($Script:GuardasBloqueio + $Script:FuncoesComEfeito + @($Script:GuardasCaminho.Keys) + @($Script:GuardasLeitura.Keys) +
+                     @('Test-Administrator', 'Clear-Host', 'Start-Sleep', 'Write-Progress', 'Enter-BloqueioManutencao', 'Exit-BloqueioManutencao',
+                       'Get-SessionIdProcessoAtual', 'Read-SessaoWts', 'Read-IdentidadeTokenAtual'))) {
+        $Script:H.Originais[$n] = (Get-Item -LiteralPath "function:$n").ScriptBlock
+    }
+}
+
+function Test-CaminhoRemocaoSandbox {
+    <#
+      rc3 — só autoriza REMOÇÃO RECURSIVA de uma pasta de sandbox: caminho
+      absoluto, sem "..", filha DIRETA da pasta temporária do usuário (nunca a
+      própria), nome "<rótulo>_<8 hex>" e que não seja link/junção.
+    #>
+    param([string]$Caminho)
+    if (-not $Caminho -or -not [IO.Path]::IsPathRooted($Caminho)) { return $false }
+    if ($Caminho -match '(^|[\\/])\.\.([\\/]|$)') { return $false }
+    $full = [IO.Path]::GetFullPath($Caminho).TrimEnd('\')
+    $tmp = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\')
+    $pai = [IO.Path]::GetDirectoryName($full)
+    if (-not $pai -or $pai.TrimEnd('\') -ine $tmp) { return $false }
+    if ([IO.Path]::GetFileName($full) -notmatch '^[a-z0-9]+_[0-9a-f]{8}$') { return $false }
+    if (Microsoft.PowerShell.Management\Test-Path -LiteralPath $full) {
+        $i = Microsoft.PowerShell.Management\Get-Item -LiteralPath $full -Force
+        if ($i.Attributes -band [IO.FileAttributes]::ReparsePoint) { return $false }
+    }
+    return $true
+}
+
+function Remove-SandboxTmp {
+    if ($Script:H.TmpBase -and (Microsoft.PowerShell.Management\Test-Path -LiteralPath $Script:H.TmpBase)) {
+        if (-not (Test-CaminhoRemocaoSandbox -Caminho $Script:H.TmpBase)) {
+            Write-Host ("SANDBOX: remoção recusada — caminho fora do padrão da sandbox: {0}" -f $Script:H.TmpBase) -ForegroundColor Red
+            [void]$Script:H.Violacoes.Add([pscustomobject]@{ Nome = 'Remove-SandboxTmp'; Detalhe = "caminho recusado: $($Script:H.TmpBase)"; Caso = $null })
+            return
+        }
+        Microsoft.PowerShell.Management\Remove-Item -LiteralPath $Script:H.TmpBase -Recurse -Force -ErrorAction SilentlyContinue
+    }
+}
+
+# rc3 — auxílio de REVISÃO de pureza (usado por Tools\Test-Pacote.ps1 e pelos
+# testes). Aprovar aqui NÃO prova ausência de efeito colateral: é uma lista
+# revisada do que as funções puras podem usar; qualquer coisa fora dela
+# (comando, .NET estático, método de instância, invocação dinâmica, variável
+# de host/estado global, tipo de Registro/WMI/processo/serviço) é apontada
+# para revisão humana.
+$Script:PurezaEstaticosPermitidos = @('math::*', 'system.math::*', 'string::*', 'system.string::*', 'regex::matches', 'regex::escape', 'regex::ismatch',
+    'datetime::parse', 'datetime::specifykind', 'io.path::getfilename', 'globalization.cultureinfo::invariantculture', 'double::maxvalue', 'int::maxvalue',
+    'datetimekind::utc', 'char::*',
+    # rc6 — conversões puras de carimbos do AD (FILETIME) e de números
+    'long::tryparse', 'long::maxvalue', 'globalization.numberstyles::integer', 'datetime::fromfiletimeutc', 'datetimekind::local')
+$Script:PurezaMetodosPermitidos = @('add', 'substring', 'padright', 'padleft', 'tostring', 'tolocaltime', 'touniversaltime', 'tolowerinvariant', 'toupperinvariant',
+    'trim', 'trimend', 'trimstart', 'contains', 'containskey', 'indexof', 'startswith', 'endswith', 'replace', 'split', 'addseconds', 'addminutes',
+    'addhours', 'adddays', 'addyears', 'insert', 'equals', 'addmonths')   # rc6 — limite de meses de CALENDÁRIO
+function Get-ImpurezasFuncao {
+    param([Parameter(Mandatory = $true)]$Funcao, [string[]]$Permitidos = @())
+    $L = 'System.Management.Automation.Language'
+    $ruim = New-Object System.Collections.ArrayList
+    # scriptblocks LITERAIS atribuídos na própria função podem ser invocados com &
+    $ehBlocoLiteral = { param($Dir)   # lado direito "{ ... }": CommandExpressionAst direto ou pipeline de um elemento
+        $ce = if ($Dir -is [System.Management.Automation.Language.CommandExpressionAst]) { $Dir }
+              elseif ($Dir -is [System.Management.Automation.Language.PipelineAst] -and $Dir.PipelineElements.Count -eq 1) { $Dir.PipelineElements[0] } else { $null }
+        return ($ce -is [System.Management.Automation.Language.CommandExpressionAst] -and $ce.Expression -is [System.Management.Automation.Language.ScriptBlockExpressionAst]) }
+    $locais = @($Funcao.FindAll({ param($n) $n -is [System.Management.Automation.Language.AssignmentStatementAst] }, $true) | Where-Object {
+        $_.Left -is [System.Management.Automation.Language.VariableExpressionAst] -and (& $ehBlocoLiteral $_.Right) } | ForEach-Object { $_.Left.VariablePath.UserPath.ToLowerInvariant() })
+    foreach ($c in $Funcao.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true)) {
+        $nm = $c.GetCommandName()
+        if (-not $nm) {
+            $e0 = $c.CommandElements[0]
+            if ($c.InvocationOperator -eq 'Ampersand' -and $e0 -is [System.Management.Automation.Language.VariableExpressionAst] -and ($locais -contains $e0.VariablePath.UserPath.ToLowerInvariant())) { continue }
+            [void]$ruim.Add("invocação dinâmica: $($c.Extent.Text)"); continue
+        }
+        if ($nm.Contains('\')) { [void]$ruim.Add("comando qualificado por módulo: $nm"); continue }
+        if ($Permitidos -notcontains $nm) { [void]$ruim.Add("comando: $nm") }
+    }
+    foreach ($m in $Funcao.FindAll({ param($n) $n -is [System.Management.Automation.Language.MemberExpressionAst] }, $true)) {
+        $membro = "$($m.Member)".Trim("'", '"').ToLowerInvariant()
+        if ($m.Static) {
+            $tipo = if ($m.Expression -is [System.Management.Automation.Language.TypeExpressionAst]) { $m.Expression.TypeName.FullName.ToLowerInvariant() } else { '?' }
+            if (($Script:PurezaEstaticosPermitidos -notcontains "${tipo}::$membro") -and ($Script:PurezaEstaticosPermitidos -notcontains "${tipo}::*")) { [void]$ruim.Add("estático .NET: [$tipo]::$membro") }
+        } elseif ($m -is [System.Management.Automation.Language.InvokeMemberExpressionAst]) {
+            if ($Script:PurezaMetodosPermitidos -notcontains $membro) { [void]$ruim.Add("método: .$membro()") }
+        }
+    }
+    foreach ($v in $Funcao.FindAll({ param($n) $n -is [System.Management.Automation.Language.VariableExpressionAst] }, $true)) {
+        if ("$($v.VariablePath.UserPath)" -match '^(?i)(host|executioncontext|pscmdlet|script:(Estado|Config|Ambiente|Modulos|ModulosDetalhe|Stats))$') { [void]$ruim.Add("variável: `$$($v.VariablePath.UserPath)") }
+    }
+    foreach ($t in $Funcao.FindAll({ param($n) $n -is [System.Management.Automation.Language.TypeExpressionAst] -or $n -is [System.Management.Automation.Language.TypeConstraintAst] }, $true)) {
+        if ($t.TypeName.FullName -match '(?i)Registry|ManagementObject|Diagnostics\.Process|ServiceController|Win32') { [void]$ruim.Add("tipo: [$($t.TypeName.FullName)]") }
+    }
+    return @($ruim | Select-Object -Unique)
+}
+
+function New-MedicaoDesvioTeste {
+    <#
+      rc4 — medição de desvio SIMULADA no contrato da rc4: N amostras, cada uma
+      vinculada ao relógio de parede (Get-RelogioParedeUtc) e ao monotônico
+      (Get-SegundosMonotonicos) SIMULADOS no instante da chamada. Sem avanço
+      de tempo entre as leituras, a cadeia é contínua. Para simular salto,
+      monte AmostrasDetalhe à mão.
+    #>
+    param([double]$Desvio = 0.0, [string]$Servidor = 'ntp.exemplo', [int]$N = 3)
+    $p = Get-RelogioParedeUtc; $m = Get-SegundosMonotonicos
+    $det = @(for ($k = 1; $k -le $N; $k++) { [pscustomobject]@{ Indice = $k; DesvioSeg = $Desvio; ParedeAntesUtc = $p; MonoAntes = [double]$m; ParedeDepoisUtc = $p; MonoDepois = [double]$m } })
+    return [pscustomobject]@{ Medido = $true; DesvioSegundos = $Desvio; Servidor = $Servidor; Amostras = $N; AmostrasDetalhe = $det; Erro = $null }
+}
+function Set-EvidenciaTemporalTeste {
+    <#
+      rc3 — para casos que NÃO testam o relógio: evidência temporal vigente e
+      COERENTE (âncora validada = -Utc, desta execução, sem expiração) com
+      relógio monotônico fixo, de modo que "agora" = -Utc exatamente.
+      Desde a rc3, evidência "aceita" sem âncora coerente não é vigente
+      (fail-closed); as suítes antigas marcavam só os indicadores de estado.
+    #>
+    param([Parameter(Mandatory = $true)][datetime]$Utc, [double]$Seg = 1000.0)
+    $Script:TesteMonotonicoFixo = $Seg
+    Set-Mock 'Get-SegundosMonotonicos' { return $Script:TesteMonotonicoFixo }
+    $Script:ReferenciaTempo = [pscustomobject]@{ Utc = $Utc; Seg = $Seg; Origem = 'Teste'; RunId = $Script:Estado.RunId; ValidoAteSeg = [double]::MaxValue; DesvioSeg = $null; Servidor = $null }
+    $Script:Estado.ReferenciaTemporalConfiavel = $true; $Script:Estado.MotivoReferenciaTemporal = '[TESTE] evidência temporal simulada'
+    $Script:Estado.ReferenciaTemporalValidaAteSeg = [double]::MaxValue
+}
+
+# ---------------------------------------------------------------------------
+# Mocks
+# ---------------------------------------------------------------------------
+function Set-Mock {
+    <# Substitui um comando/função por um corpo simulado (escopo da suíte). #>
+    param([Parameter(Mandatory = $true)][string]$Nome, [Parameter(Mandatory = $true)][scriptblock]$Corpo)
+    if (-not $Script:H.Originais.ContainsKey($Nome)) {
+        $item = Get-Item -LiteralPath "function:$Nome" -ErrorAction SilentlyContinue
+        $Script:H.Originais[$Nome] = if ($item) { $item.ScriptBlock } else { $null }
+    }
+    Set-Item -Path "function:script:$Nome" -Value $Corpo
+    $Script:H.Mockados[$Nome] = $true
+}
+
+function Reset-Mock {
+    <# Restaura a guarda (ou a definição anterior). Nunca apaga a função real. #>
+    param([Parameter(Mandatory = $true)][string]$Nome)
+    if ($Script:H.Originais.ContainsKey($Nome) -and $null -ne $Script:H.Originais[$Nome]) {
+        Set-Item -Path "function:script:$Nome" -Value $Script:H.Originais[$Nome]
+    } elseif ($Script:H.Originais.ContainsKey($Nome)) {
+        Microsoft.PowerShell.Management\Remove-Item -LiteralPath "function:$Nome" -ErrorAction SilentlyContinue
+    }
+    [void]$Script:H.Mockados.Remove($Nome)
+}
+
+function Reset-TodosMocks { foreach ($n in @($Script:H.Mockados.Keys)) { Reset-Mock $n } }
+
+function Use-Original {
+    <# Reinstala a definição REAL de uma função com efeito do script (uso consciente). #>
+    param([Parameter(Mandatory = $true)][string]$Nome)
+    $sb = $Script:H.Originais["real:$Nome"]
+    if (-not $sb) { throw "Use-Original: '$Nome' não tem definição real registrada." }
+    Set-Mock -Nome $Nome -Corpo $sb
+}
+
+function New-JunctionSandbox {
+    <#
+      Cria uma junction de TESTE com o cmd.exe do sistema, somente quando o
+      vínculo e o destino estão dentro da pasta da sandbox (não exige
+      elevação). Retorna $true se o vínculo existir depois.
+    #>
+    param([Parameter(Mandatory = $true)][string]$Link, [Parameter(Mandatory = $true)][string]$Destino)
+    foreach ($c in @($Link, $Destino)) {
+        if (-not (Test-CaminhoPermitidoSandbox $c)) { throw "New-JunctionSandbox: caminho fora da sandbox: $c" }
+    }
+    $cmd = Join-Path $env:SystemRoot 'System32\cmd.exe'
+    $null = & $cmd /d /c mklink /J "$Link" "$Destino" 2>&1
+    return [bool](Microsoft.PowerShell.Management\Test-Path -LiteralPath $Link)
+}
+
+function Add-Chamada { param([string]$Texto) [void]$Script:Chamadas.Add($Texto) }
+function Get-Chamadas { param([string]$Padrao = '*') return @($Script:Chamadas | Where-Object { $_ -like $Padrao }).Count }
+function Clear-Chamadas { $Script:Chamadas.Clear() }
+
+# ---------------------------------------------------------------------------
+# 3. Caso estrito
+# ---------------------------------------------------------------------------
+function Test-Caso {
+    param(
+        [Parameter(Mandatory = $true)][string]$Nome,
+        [Parameter(Mandatory = $true)][scriptblock]$Bloco,
+        [string]$Id = '',
+        [ValidateSet('Unitario', 'Reproducao', 'Positivo', 'Regressao', 'Contrato')][string]$Tipo = 'Unitario',
+        # Autoteste da sandbox: o caso PRECISA provocar ao menos uma violação;
+        # as violações esperadas são descartadas depois.
+        [switch]$EsperaViolacao
+    )
+    $Script:H.CasoAtual = $Nome
+    $antes = $Script:H.Violacoes.Count
+    $status = 'FAIL'; $detalhe = ''
+    try {
+        $r = @(& $Bloco)
+        if ($r.Count -ne 1 -or $r[0] -isnot [bool]) {
+            $desc = ($r | ForEach-Object { if ($null -eq $_) { '<null>' } else { $_.GetType().Name } }) -join ','
+            $detalhe = "resultado não é um booleano único ($($r.Count) item(ns): $desc)"
+        } elseif ($r[0]) { $status = 'PASS' } else { $detalhe = 'condição falsa' }
+    } catch { $detalhe = "exceção: $($_.Exception.Message)" }
+
+    $novas = @($Script:H.Violacoes | Select-Object -Skip $antes)
+    if ($EsperaViolacao) {
+        if ($novas.Count -eq 0) { $status = 'FAIL'; $detalhe = 'nenhuma violação da sandbox ocorreu (esperada)' + $(if ($detalhe) { " | $detalhe" } else { '' }) }
+        while ($Script:H.Violacoes.Count -gt $antes) { $Script:H.Violacoes.RemoveAt($Script:H.Violacoes.Count - 1) }
+        $novas = @()
+    }
+    if ($novas.Count -gt 0) {
+        $status = 'FAIL'
+        $detalhe = ('dependência NÃO simulada: {0}' -f (($novas | Select-Object -First 3 | ForEach-Object { "$($_.Nome)($($_.Detalhe))" }) -join '; ')) + $(if ($detalhe) { " | $detalhe" } else { '' })
+    }
+    if ($status -eq 'PASS') { $Script:H.Passou++ } else { $Script:H.Falhou++ }
+    [void]$Script:H.Resultados.Add([pscustomobject]@{ Suite = $Script:H.Suite; Id = $Id; Tipo = $Tipo; Nome = $Nome; Resultado = $status; Detalhe = $detalhe })
+    $pref = if ($Id) { "[$Id] " } else { '' }
+    if ($status -eq 'PASS') { if ($Script:H.Detalhado) { Write-Host "PASS  $pref$Nome" -ForegroundColor Green } }
+    else { Write-Host ("FAIL  {0}{1} — {2}" -f $pref, $Nome, $detalhe) -ForegroundColor Red }
+    $Script:H.CasoAtual = $null
+}
+
+function Set-ExecucaoSuite {
+    <#
+      rc6 — declara os grupos da suíte e os que esta execução pediu (-Grupos).
+      Execução com grupos a menos é PARCIAL (Execucao.Completa=false) e não
+      aprova o release. Suítes sem grupos não precisam chamar.
+    #>
+    param([string[]]$Disponiveis = @(), [string[]]$Solicitados = @())
+    $Script:H.GruposDisponiveis = @($Disponiveis)
+    $Script:H.GruposSolicitados = @($Solicitados)
+}
+
+function Write-ResumoSuite {
+    <# Imprime o resumo e grava os resultados em JSON (opcional). Retorna o código de saída. rc3: -Extra acrescenta metadados (ex.: sementes). #>
+    param([string]$ArquivoResultado, [hashtable]$Extra = @{})
+    # Violação FORA de um caso (código de preparação da suíte) também reprova:
+    # uma dependência real escondida no setup não pode passar em silêncio.
+    $fora = @($Script:H.Violacoes | Where-Object { -not $_.Caso })
+    foreach ($v in $fora) {
+        $Script:H.Falhou++
+        [void]$Script:H.Resultados.Add([pscustomobject]@{ Suite = $Script:H.Suite; Id = ''; Tipo = 'Contrato'; Nome = 'Violação da sandbox fora de caso'; Resultado = 'FAIL'; Detalhe = "$($v.Nome)($($v.Detalhe))" })
+        Write-Host ("FAIL  Violação da sandbox FORA de caso — {0}({1})" -f $v.Nome, $v.Detalhe) -ForegroundColor Red
+    }
+    $total = $Script:H.Passou + $Script:H.Falhou
+    Write-Host ''
+    Write-Host ('RESULTADO [{0}]: {1} PASS | {2} FAIL | total {3} | importação: {4} | PowerShell {5} ({6})' -f `
+        $Script:H.Suite, $Script:H.Passou, $Script:H.Falhou, $total, $Script:H.Modo, $PSVersionTable.PSVersion,
+        $(if ($PSVersionTable.PSEdition) { $PSVersionTable.PSEdition } else { 'Desktop' })) -ForegroundColor $(if ($Script:H.Falhou -eq 0) { 'Green' } else { 'Red' })
+    if ($Script:H.Violacoes.Count -gt 0) {
+        Write-Host ("Violações da sandbox registradas: {0} (cada uma reprovou o caso em que ocorreu)" -f $Script:H.Violacoes.Count) -ForegroundColor Yellow
+    }
+    if ($ArquivoResultado) {
+        # Só o NOME do arquivo testado e o SHA-256 (sem caminho local nem usuário).
+        $hashScript = $null
+        if ($Script:H.Script -and (Microsoft.PowerShell.Management\Test-Path -LiteralPath $Script:H.Script)) { $hashScript = (Get-FileHash -LiteralPath $Script:H.Script -Algorithm SHA256).Hash }
+        $obj = [ordered]@{
+            Suite = $Script:H.Suite; Script = $(if ($Script:H.Script) { Split-Path $Script:H.Script -Leaf } else { $null }); ScriptSha256 = $hashScript
+            DataUtc = [DateTime]::UtcNow.ToString('o'); SO = [Environment]::OSVersion.VersionString; Importacao = $Script:H.Modo
+            PowerShell = "$($PSVersionTable.PSVersion)"; Edicao = $(if ($PSVersionTable.PSEdition) { $PSVersionTable.PSEdition } else { 'Desktop' })
+            Passou = $Script:H.Passou; Falhou = $Script:H.Falhou; Total = $total
+        }
+        foreach ($k in @($Extra.Keys)) { $obj[$k] = $Extra[$k] }
+        $disp = @($Script:H.GruposDisponiveis); $solic = @($Script:H.GruposSolicitados)
+        $obj.Execucao = [ordered]@{
+            Completa = [bool](@($disp | Where-Object { $solic -cnotcontains $_ }).Count -eq 0)
+            GruposDisponiveis = $disp; GruposSolicitados = $solic
+        }
+        $obj.Casos = @($Script:H.Resultados)
+        $obj | ConvertTo-Json -Depth 5 | Microsoft.PowerShell.Management\Set-Content -LiteralPath $ArquivoResultado -Encoding UTF8
+    }
+    if ($Script:H.Falhou -gt 0) { return 1 }
+    return 0
+}

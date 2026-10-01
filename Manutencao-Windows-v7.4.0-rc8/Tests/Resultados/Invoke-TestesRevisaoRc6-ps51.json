@@ -1,0 +1,692 @@
+﻿{
+    "Suite":  "RevisaoRc6",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "9C3402EA840819DF23F2A0D515DD41A16C7185B2A3F1E5BF28059B053CD3A586",
+    "DataUtc":  "2026-09-29T00:41:57.4562531Z",
+    "SO":  "Microsoft Windows NT 10.0.26300.0",
+    "Importacao":  "DotSource",
+    "PowerShell":  "5.1.26100.9549",
+    "Edicao":  "Desktop",
+    "Passou":  82,
+    "Falhou":  0,
+    "Total":  82,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "W1",
+                                               "W2",
+                                               "W3",
+                                               "W4",
+                                               "W5",
+                                               "W6",
+                                               "W7"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "W1",
+                                               "W2",
+                                               "W3",
+                                               "W4",
+                                               "W5",
+                                               "W6",
+                                               "W7"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W1.1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Limite = agora − 9 meses de calendário: fim de mês, fevereiro e ano bissexto",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W1.2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Nove meses NÃO são 270 dias: uso local há 272 dias (anterior a 270 d, posterior ao limite de 9 meses) é preservado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W1.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Uso local: um instante antes do limite =\u003e anterior; exatamente no limite ou depois =\u003e preserva (comparação estrita)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W1.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Logon AD: maior lastLogon um instante antes do limite =\u003e InativoConfirmado; exatamente no limite ou depois =\u003e AtivoRecente",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W1.5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Datas futuras e sem fonte: uso local futuro, sem fonte confiável e lastLogon no futuro impedem a elegibilidade",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W1.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Relógio sem prova: sem referência temporal vigente o limite não é calculado e o perfil é bloqueado por [RELOGIO]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Local antigo + AD antigo, tudo autorizado =\u003e candidato sem motivos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Local antigo + AD RECENTE =\u003e preservado [AD_RECENTE]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Local RECENTE + AD antigo =\u003e preservado [LOCAL_RECENTE]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Conta AD DESABILITADA com logon recente =\u003e preservada (desabilitada não é sinônimo de inativa); Enabled registrado à parte",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "ExigirContaADDesabilitada ACRESCENTA condição: habilitada =\u003e [AD_HABILITADA]; desabilitada e inativa =\u003e candidato",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "ExigirContaADDesabilitada NUNCA substitui as verificações de tempo: desabilitada com uso local recente continua preservada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W2.7",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Sem evidência AD =\u003e [AD_NAO_CONSULTADO] (nunca elegível só pelo uso local)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Maior lastLogon em DC diferente do PDC/primeiro: vale o MAIOR (dc3) e decide",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "lastLogonTimestamp (replicado) antigo e lastLogon recente num DC =\u003e AtivoRecente",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "lastLogonTimestamp recente basta para PRESERVAR mesmo com lastLogon antigo em todos os DCs",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "DC indisponível, tempo esgotado ou acesso negado =\u003e cobertura INCOMPLETA (Desconhecido), nunca inativo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "DNS/descoberta falhando e domínio/trust não resolvido =\u003e Falha; descoberta incompleta =\u003e Desconhecido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Adaptador LDAP ausente =\u003e Falha com diagnóstico claro (RSAT não exigido; nada instalado)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.7",
+                      "Tipo":  "Regressao",
+                      "Nome":  "RODC relevante: logon recente só no RODC =\u003e AtivoRecente; RODC sem resposta =\u003e incompleta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.8",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Zero/nulo e \"nunca\" (0x7FFFFFFFFFFFFFFF) em todos os DCs =\u003e AD_SEM_LOGON (ausência de prova, não inatividade)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.9",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Objeto ausente, SID divergente num DC, SIDHistory e homônimos (2 objetos) =\u003e Desconhecido, perfil preservado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.10",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Conta RENOMEADA (sAMAccountName diferente da pasta) continua identificada pelo SID: decisão igual",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.11",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Escopo: perfis local, órfão e Entra ID ficam FORA da política AD ([ESCOPO])",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.12",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Cancelamento pelo operador =\u003e Desconhecido [AD_CANCELADO]; data ilegível =\u003e [AD_DATA_INVALIDA]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.13",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Linha de base: identidade exata, 3/3 DCs, carimbos anteriores ao limite =\u003e InativoConfirmado, cobertura completa",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W3.14",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Status agregado da consulta AD: não consultada, completa, parcial, indisponível e falha (nunca inferido)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Topologia descoberta UMA vez por rodada (cache por domínio do SID, com origem e idade); sem cache =\u003e nova descoberta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Busca do objeto: PDC primeiro; se falhar, UM outro DC (sem repetição ilimitada)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "MaxControladoresConsultaAD menor que o nº de DCs =\u003e DCs além do limite não consultados =\u003e cobertura incompleta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Tempo-limite num DC =\u003e incompleta; cancelamento (ESC) =\u003e nenhum DC depois dele é consultado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.5",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Tempo-limite REAL do runspace: bloco que dorme 20 s volta em poucos segundos como não concluído; bloco rápido devolve o resultado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.6",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Adaptador LDAP do próprio .NET carrega nas duas edições sem instalar nada (sem consulta de rede)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W4.7",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Parser: o adaptador só LÊ (nenhuma escrita LDAP, Remove-AD*/Disable-AD*/Set-AD*), usa assinatura+selagem e não desativa validação",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Menu com remoção desligada: só AVALIA; AD consultado só para o candidato local; zero mutações; contadores distintos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Autorizado (Corporativo, com backup): remove SÓ o perfil aprovado (Remove-CimInstance 1x); nunca conta local, processo ou comando nativo; pós-condição confirmada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "WhatIf (simulação): percorre a decisão e as revalidações, mas ZERO mutações e nenhum backup real",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Atividade que SURGE entre o levantamento e a revalidação (logon novo num DC) interrompe o alvo: zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "DC que deixa de responder na revalidação interrompe o alvo (ausência de atividade não comprovada)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Mudança DURANTE o backup (logon registrado): revalidação pós-backup aborta; zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.7",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Evidência temporal vencida na revalidação: aborta [RELOGIO]; zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.8",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Sessão RDP desconectada, perfil carregado, administrador aninhado não expandido e dependência não resolvida: bloqueados ANTES da consulta AD",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.9",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Caminho fora da raiz de perfis (reparse/caminho inválido) =\u003e [CAMINHO], sem consulta AD e sem mutação",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.10",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Bypass: executor chamado DIRETAMENTE com a política AD e a chave desligada (estado global \"Manual\") =\u003e aborta; tipo Local =\u003e [ESCOPO]; zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.11",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Configuração ANTIGA (365 ligada + trava global + domínio) não ativa a política AD: menu só avalia, Corporativo BLOQUEADO, zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.12",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Backup: sem CriarBackupPerfil e sem PerfisInativosADSemBackup =\u003e [BACKUP] bloqueia; com a chave explícita, sem backup e rotulado SEM BACKUP",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.13",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Processos do SID: a política NUNCA encerra processos (aborta o alvo)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.14",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Idempotente: segunda execução depois da remoção não encontra o alvo e não muta nada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.15",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Menu (13), CLI (tarefas) e manutenção completa concordam: 13 chama a política AD; AvaliarInativosAD só avalia; a 365 não é chamada pelo menu",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.16",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Relatório por alvo: SID, domínio, caminho, limite, último uso local, maior logon AD, DCs, Enabled, decisão, backup, ação e pós-condição; serializa em JSON",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.17",
+                      "Tipo":  "Regressao",
+                      "Nome":  "AD inacessível para o candidato: Desconhecido (nunca \"inativo\"), status da consulta Indisponível, zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.18",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Relógio sem prova na avaliação: nenhum limite calculado, nenhuma consulta AD, nenhum candidato",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W5.19",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Pasta do perfil é JUNCTION para fora da raiz de perfis: a verificação REAL de cadeia de reparse aborta antes da remoção; zero mutações",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Contexto a 120 colunas: sessão, domínio/autoridade, computador no AD (DNS coletado) e consulta AD, em linhas distintas da identidade",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Conta LOCAL em máquina do AD: autoridade local explícita; consulta AD completa não altera a identidade",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "AD offline (logon em cache): identidade continua válida e a consulta AD aparece separada como indisponível",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "SYSTEM na sessão 0: \"sem sessão interativa\"; nenhum usuário de outra sessão; execução NT AUTHORITY\\SYSTEM",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Domínio da conta diferente do da máquina: PARCEIRO (sessão) x AD empresa.exemplo (máquina); consulta parcial marcada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Nunca inventa FQDN: máquina no AD sem DNS coletado =\u003e \"(DNS não informado)\"; ingresso não verificado =\u003e dito assim",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.7",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Todos os cenários x 80x25 / 100x30 / 120x40: sem passar da largura, opções 0–14, identidade presente; o que não cabe é paginado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.8",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Paginação em janela baixa: cabeçalho/identidade e alertas FIXOS em cada página, toda opção 0–14 em alguma página, cada página cabe",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.9",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Navegação: \"P\" avança a página no menu sem despachar opção; números valem em qualquer página",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.10",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Redesenho não consulta WTS, AD, TPM nem rede (guardas do adaptador AD intactas)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.11",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Silencioso: só o menu (sem cabeçalho, identidade nem contexto AD); opção 13 com o rótulo novo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.12",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Opção 13 descreve a política NOVA: rótulo, nota de bloqueio com motivos e explicação sobre conta AD preservada; nunca \"SEM BACKUP\" por padrão",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.13",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Nomes longos e Unicode a 80 colunas: contas inteiras (quebradas, nunca cortadas) e contexto completo nos detalhes",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.14",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Cor nunca é a única informação: amarelo/vermelho sempre com marcador ou texto equivalente; ciano só em títulos e na ação de consulta (7)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.15",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Abreviação do menu (\"1º motivo (+N)\") tem o valor COMPLETO nos detalhes da opção 7, com as chaves de configuração",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W6.16",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Saída redirecionada (Clear-Host lança \"identificador inválido\"): a tela principal é desenhada mesmo assim, com o contexto",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.1",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Controle positivo: relatório completo (27 casos, Execucao completa, DataUtc ISO UTC) passa com o contrato",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Suíte reduzida a 1 PASS com contadores coerentes (sonda do QA da rc5) =\u003e REPROVADA pelo contrato (26 ausentes)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "DataUtc = \"isto-nao-e-data\" =\u003e reprovado (sem contrato também)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "DataUtc inexistente (30/02), sem fuso (sem Z) e com deslocamento (-03:00) =\u003e reprovados; com Z =\u003e aceito",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "\"Casos\" como objeto único (não lista) =\u003e reprovado; lista de UM caso legítima =\u003e aceita",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Execução filtrada (Completa=false) ou sem marcação Execucao =\u003e reprovada no gate",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.7",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Não confia só em \"Completa=true\": caso extra, caso trocado e duplicado (por nome) são reprovados pelo contrato",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.8",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Parâmetros fixos da execução (Extras, ex.: sementes da tela aleatória) conferidos contra o contrato",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.9",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Negativos antigos continuam reprovados junto com o contrato: FAIL oculto, contador nulo, edição e hash incorretos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.10",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Pasta do gate SEM contrato =\u003e todo relatório do gate reprova (fail-closed)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.11",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Harness grava Execucao (Completa + grupos); Test-Pacote confere o contrato (existência, versão, SHA-256 das suítes, IDs literais); CLI do gate usa o contrato por padrão",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.12",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Update-ContratoSuites (processo real) grava um contrato JSON LEGÍVEL num pacote fictício: 10 suítes, casos, SHA-256 dos arquivos e versão",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc6",
+                      "Id":  "W7.13",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Parser: quem dot-sourcia o validador não atribui variável com o nome de um parâmetro dele (tipado [string]; nomes sem distinção de caixa)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

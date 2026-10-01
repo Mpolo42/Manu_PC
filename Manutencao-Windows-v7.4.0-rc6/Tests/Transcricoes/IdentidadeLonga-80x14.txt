@@ -1,0 +1,17 @@
+﻿# Captura do BUFFER REAL do console (ConsoleHost, PowerShell 5.1.26100.9549) — 80x14
+# Cenário fictício: IdentidadeLonga-80x14 | tema: Padrao | paleta: lida do console | menor contraste de texto: 8,49:1 (Green sobre Black)
+# ------------------------------------------------------------
+ Manutenção Windows Unificada v7.4.0-rc6 | PC-EXEMPLO
+ Usuário da sessão: CONTOSO-CORPORATE-EMEA\maria.conceição.albuquerque.silva
+ Executando como: CONTOSO-CORPORATE-EMEA\suporte.nível3.estações.regionais
+   Sem elevação
+ Computador: AD corp.contoso-corporate-emea.exemplo | Consulta AD: não feita
+ Segurança (há 3 min):  TPM [OK]  Secure Boot [OK]  UEFI [OK]
+  1  Manutenção rápida
+  2  Manutenção completa (sem exclusão)
+  3  Limpar temporários
+  4  Limpar caches de navegadores
+  5  Gerenciar perfis [exclusão travada] [ADM]
+  6  Auditoria (somente leitura)
+ [Página 1/3] P = próxima página; as opções 0–14 valem em qualquer página
+   Escolha uma opção:

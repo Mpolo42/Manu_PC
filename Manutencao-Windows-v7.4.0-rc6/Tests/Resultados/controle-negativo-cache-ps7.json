@@ -1,0 +1,127 @@
+{
+  "Suite": "Painel",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "42CF5DAE3A2801AFC5819DD161B197164CC80945C947A42E5B0610D17BDAB654",
+  "DataUtc": "2026-09-26T20:11:31.2064474Z",
+  "SO": "Microsoft Windows NT 10.0.26300.0",
+  "Importacao": "DotSource",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "Passou": 7,
+  "Falhou": 7,
+  "Total": 14,
+  "Casos": [
+    {
+      "Suite": "Painel",
+      "Id": "M1",
+      "Tipo": "Regressao",
+      "Nome": "Redesenhar o menu 5 vezes: ZERO consultas de diagnóstico ao Windows",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M2",
+      "Tipo": "Regressao",
+      "Nome": "Painel desenhado a partir do cache em cada tela (título da seção presente 5 vezes)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M3",
+      "Tipo": "Regressao",
+      "Nome": "Opção inválida mostra mensagem curta (e ENTER vazio não)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M4",
+      "Tipo": "Regressao",
+      "Nome": "Opção 7: exatamente UMA rodada de coleta (TPM, Secure Boot, UEFI, disco = 1 cada)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M5",
+      "Tipo": "Regressao",
+      "Nome": "Opção 7 atualiza os metadados (rodada +1, coleta nova) e o painel deixa de ser ANTIGO",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M6",
+      "Tipo": "Contrato",
+      "Nome": "Opção 7 nunca aciona atualização de certificados nem escrita",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M7",
+      "Tipo": "Regressao",
+      "Nome": "Opção 7 mostra detalhes com o caminho COMPLETO do log",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M8",
+      "Tipo": "Positivo",
+      "Nome": "VerificarSegurancaNoInicio=false é respeitado: zero coletas na preparação",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M9",
+      "Tipo": "Regressao",
+      "Nome": "Painel mostra \"Não consultado — opção 7\" e o motivo (verificação inicial desativada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M10",
+      "Tipo": "Regressao",
+      "Nome": "Opção 12 com solicitação registrada: SolicitacaoUEFI.Registrada e item UEFI pendente de confirmação",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M11",
+      "Tipo": "Contrato",
+      "Nome": "Solicitação registrada NÃO é atualização concluída: o painel nunca mostra OK para UEFI depois da 12",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M12",
+      "Tipo": "Positivo",
+      "Nome": "Opção 12 bloqueada pela configuração: nada escrito, painel inalterado (cache continua válido)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M13",
+      "Tipo": "Contrato",
+      "Nome": "Opções 1–14 chamam o mesmo executor da rc1 (uma vez cada) e 0 sai",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Painel",
+      "Id": "M14",
+      "Tipo": "Contrato",
+      "Nome": "Parser: a cláusula \"7\" do menu técnico não referencia Invoke-AtualizacaoCertificadosUEFI",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

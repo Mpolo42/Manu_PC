@@ -1,0 +1,373 @@
+﻿#Requires -Version 5.1
+<#
+.SYNOPSIS
+    Suíte da rc8: backup por política (decisões do solicitante), proteção de
+    contas administrativas/privilegiadas, IP na tela e remoção de pasta E chave
+    ProfileList. Portátil: somente mocks, espiões e dados FICTÍCIOS.
+
+.DESCRIPTION
+    Grupos:
+      Z1  backup: exclusão assistida (inativos há mais de DiasInatividade=180)
+          SÓ com backup verificado; política AD de 9 meses SEM backup por
+          padrão (PerfisInativosADSemBackup=true; false exige backup); política
+          de 365 dias inalterada (sem backup);
+      Z2  administradores e privilegiados NUNCA removidos: grupos locais
+          privilegiados (Administradores, Power Users, Operadores de contas/
+          servidor/impressão/backup, Hyper-V), direto ou aninhado; contas de
+          domínio com adminCount=1 no AD em TODAS as políticas; privilégio não
+          verificável => perfil preservado; consulta só para quem nada mais
+          bloqueia; revalidação refaz a consulta;
+      Z3  IP da máquina: campo do cabeçalho, lista completa nos detalhes,
+          coleta local (sem rede) na inicialização e na opção 7 — nunca ao
+          redesenhar;
+      Z4  remoção: Win32_UserProfile.Delete (pasta + ProfileList), limpeza da
+          chave residual SÓ quando confere e a pasta sumiu, e sucesso só com
+          pasta, chave e registro do perfil ausentes.
+    Tipos: Reproducao (falha na 7.4.0-rc7), Regressao (contrato novo da rc8),
+    Positivo (guarda), Contrato (estrutura verificada pelo parser).
+
+.EXAMPLE
+    .\Invoke-TestesRevisaoRc8.ps1
+    .\Invoke-TestesRevisaoRc8.ps1 -ScriptPath <rc7>\Manutencao-Windows.ps1
+#>
+param(
+    [string]$ScriptPath = (Join-Path (Split-Path -Parent $PSScriptRoot) 'Manutencao-Windows.ps1'),
+    [string]$ArquivoResultado,
+    [string[]]$Grupos = @('Z1', 'Z2', 'Z3', 'Z4'),
+    [switch]$Detalhado
+)
+$Grupos = @($Grupos | ForEach-Object { "$_" -split '[,;\s]+' } | Where-Object { $_ })
+$raizTestes = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+. (Join-Path $raizTestes 'Harness.ps1')
+$Script:H.Suite = 'RevisaoRc8'; $Script:H.Detalhado = [bool]$Detalhado
+Set-ExecucaoSuite -Disponiveis @('Z1', 'Z2', 'Z3', 'Z4') -Solicitados $Grupos
+$plano = Get-PlanoImportacao -Caminho $ScriptPath
+if ($plano.Modo -eq 'DotSource') { . $plano.Caminho } else { . $plano.Bloco }
+Initialize-Sandbox -Rotulo 'mwrc8'
+. (Join-Path $raizTestes 'Fixturas-Painel.ps1')
+Write-Host ("Script: {0} | importação: {1} | PowerShell {2}" -f (Split-Path $ScriptPath -Leaf), $plano.Modo, $PSVersionTable.PSVersion) -ForegroundColor Gray
+
+$Interface = 'Tecnico'; $NaoPausar = $true; $Silencioso = $true; $Elevado = $false
+$Tarefas = @(); $Simular = $false; $RelatorioJson = $false; $LogPath = $null; $ConfigPath = $null
+Set-Item -Path 'function:script:Write-Log' -Value { param([string]$Mensagem, [string]$Nivel = 'INFO', [switch]$SemConsole) [void]$Script:Log.Add("[$Nivel] $Mensagem") }
+Set-Item -Path 'function:script:Write-Titulo' -Value { param([string]$Texto) }
+$Script:H.Originais['Write-Log'] = ${function:Write-Log}; $Script:H.Originais['Write-Titulo'] = ${function:Write-Titulo}
+function Test-Grupo { param([string]$G) return ($Grupos -contains $G) }
+function Test-FuncaoExiste { param([string]$Nome) return [bool](Get-Command -Name $Nome -CommandType Function -ErrorAction SilentlyContinue) }
+$Script:TemRc8 = (Test-FuncaoExiste 'Get-PrivilegioContaAD') -and (Test-FuncaoExiste 'ConvertTo-CampoIP')
+
+$Script:RaizPerfis = Join-Path $Script:H.TmpBase 'Users'
+Microsoft.PowerShell.Management\New-Item -ItemType Directory -Path $Script:RaizPerfis -Force | Out-Null
+$T0 = [datetime]::SpecifyKind([datetime]'2026-09-28T12:00:00', [DateTimeKind]::Utc)
+$SID_D = 'S-1-5-21-7-7-7-1100'; $SID_L = 'S-1-5-21-1-1-1-1005'
+$ADM_OK = [pscustomobject]@{ Sids = @(); SidsGrupos = @(); Confiavel = $true; AninhadosCompletos = $true }
+function New-DepsZ { [pscustomobject]@{ PorSid = @{}; NaoResolvidos = @(); Completo = $true; Mapa = @{}
+    Fontes = [ordered]@{ Servicos = [pscustomobject]@{ Nome = 'Servicos'; Disponivel = $true; Consultada = $true; Itens = 0; Erro = $null }
+                         Tarefas  = [pscustomobject]@{ Nome = 'Tarefas';  Disponivel = $true; Consultada = $true; Itens = 0; Erro = $null } } } }
+$Script:RotasCim = @{}
+function Set-RotaCim { param([string]$Chave, [scriptblock]$Corpo) $Script:RotasCim[$Chave] = $Corpo }
+$Script:MockCim = {
+    [CmdletBinding()] param([string]$ClassName, [string]$Filter, [string]$Namespace, [string]$Query)
+    $chave = if ($Query) { 'QUERY' } else { $ClassName }
+    if ($Script:RotasCim.ContainsKey($chave)) { return (& $Script:RotasCim[$chave] $Filter $Namespace $Query) }
+    Register-Violacao 'Get-CimInstance' "classe não roteada: $chave"; throw "Get-CimInstance não roteado no teste: $chave"
+}
+$Script:StatsIniciais = @{}; foreach ($k in @($Script:Stats.Keys)) { $Script:StatsIniciais[$k] = $Script:Stats[$k] }
+function Reset-Cenario {
+    Reset-TodosMocks; Clear-Chamadas; $Script:Log.Clear(); $Script:RotasCim = @{}
+    foreach ($k in @($Script:StatsIniciais.Keys)) { $Script:Stats[$k] = $Script:StatsIniciais[$k] }
+    $Script:Modulos.Clear(); $Script:ModulosDetalhe.Clear()
+    $Script:Config = Get-DefaultConfig
+    $Script:Estado.RunId = 'TESTE0000008'; $Script:Estado.ModoEfetivo = 'Interativo'; $Script:Estado.Simulacao = $false
+    $Script:Estado.DestrutivoBloqueado = $false; $Script:Estado.Cancelado = $false; $Script:Estado.PoliticaAtiva = 'Manual'
+    $Script:ContasLocaisCompleto = $true
+    $Script:RelogioFixoUtc = $T0; Set-EvidenciaTemporalTeste -Utc $T0
+    $Script:Ambiente = [pscustomobject]@{ Computador = 'PC-TESTE'; Administrador = $true; UsuarioSID = 'S-1-5-21-9-9-9-1001'; PartOfDomain = $true; DominioDNS = 'empresa.exemplo'
+                                          IngressoVerificado = $true; Sessoes = @(); SessoesCompleto = $true; SessoesResumo = 'nenhuma detectada' }
+}
+function Set-Autorizado { param([bool]$Backup = $true)
+    $Script:Config.ExcluirContasLocais = $true; $Script:Config.PermitirRemoverPerfilDominio = $true; $Script:Config.PermitirRemoverPerfisInativosAD = $true
+    $Script:Config.ExcluirInativos365SemBackup = $true
+    $Script:Config.CriarBackupPerfil = $Backup; $Script:Config.DestinoBackup = $(if ($Backup) { Join-Path $Script:H.TmpBase 'backup' } else { '' }) }
+function Get-Cod { param([string]$Sid = $SID_L, [string]$Politica = 'Manual', $Admins = $ADM_OK, [hashtable]$Contas = @{ $SID_L = [pscustomobject]@{ Nome = 'joao'; Desabilitada = $false; Bloqueada = $false; LastLogon = $null } }, $PrivilegioAD = $null, $EvidenciaAD = $null, $Limite = $null)
+    $p = [pscustomobject]@{ SID = $Sid; LocalPath = (Join-Path $Script:RaizPerfis 'perfil'); Special = $false; Loaded = $false }
+    $uso = [pscustomobject]@{ TemFonteConfiavel = $true; DataConservadora = $T0.AddDays(-400); FonteConfiavel = 'teste'; DiasInatividadeExato = 400; DiasInatividade = 400 }
+    $a = @{ Perfil = $p; Admins = $Admins; ContasLocais = $Contas; MachineSid = 'S-1-5-21-1-1-1'; Uso = $uso; Dias = $(if ($Politica -eq 'Inativos365') { 365 } else { 180 }); Politica = $Politica; Dependencias = (New-DepsZ) }
+    if ((Get-Command Test-ProtectedUser).Parameters.ContainsKey('PrivilegioAD')) { $a.PrivilegioAD = $PrivilegioAD }
+    if ($Politica -eq 'Inativos9MesesAD') { $a.EvidenciaAD = $EvidenciaAD; $a.LimiteUtc = $Limite }
+    @(Get-CodigosMotivo @(Test-ProtectedUser @a)) }
+$SEMPRIV = [pscustomobject]@{ Privilegiada = $false; Motivo = 'adminCount ausente/0' }
+
+# ---- executor com espiões (mutação contada; nenhuma operação real) ----
+function Invoke-ExecutorZ {
+    param([string]$Politica, [string]$Tipo = 'Domínio', [bool]$ChaveResta = $false, [bool]$RevalidacaoReal = $false)
+    $Script:PerfilZ = [pscustomobject]@{ SID = $SID_D; LocalPath = (Join-Path $Script:RaizPerfis 'maria.EMPRESA'); Special = $false; Loaded = $false; LastUseTime = $T0.AddDays(-400) }
+    $Script:PerfisZ = New-Object System.Collections.ArrayList; [void]$Script:PerfisZ.Add($Script:PerfilZ)
+    $Script:ChaveRestaZ = $ChaveResta
+    if (-not $RevalidacaoReal) {
+        Set-Mock 'Invoke-RevalidacaoImediata' { param($Usuario, [int]$Dias) Add-Chamada 'Revalidacao'
+            [pscustomobject]@{ Perfil = $Script:PerfilZ; Processos = @(); Uso = $null; Tipo = $Usuario.Tipo; ContasLocais = @{}; EvidenciaAD = $null; LimiteUtc = $null } }
+    }
+    Set-Mock 'Backup-UserProfile' { param($Usuario) Add-Chamada 'Backup'; if ($Script:Config.CriarBackupPerfil) { $Script:Stats.BackupsCriados++ }; $true }
+    Set-RotaCim 'Win32_UserProfile' { param($f) @($Script:PerfisZ | Where-Object { "$f" -match [regex]::Escape($_.SID) }) }
+    Set-RotaCim 'Win32_UserAccount' { param($f) @() }
+    Set-Mock 'Get-CimInstance' $Script:MockCim
+    Set-Mock 'Remove-CimInstance' { [CmdletBinding()] param($InputObject) Add-Chamada 'MUT:Remove-CimInstance'; $Script:PerfisZ.Clear() }
+    Set-Mock 'Remove-LocalUser' { [CmdletBinding()] param($SID, $Name) Add-Chamada 'MUT:Remove-LocalUser' }
+    Set-Mock 'Remove-OrphanProfileRegistry' { param($Usuario) Add-Chamada 'ProfileList'; $true }
+    Set-Mock 'Test-Path' { param([string]$LiteralPath, [string]$Path) $c = if ($LiteralPath) { $LiteralPath } else { $Path }; if ($c -match 'ProfileList') { return $Script:ChaveRestaZ }; return $false }
+    Set-Mock 'Test-Administrator' { $true }
+    $u = [pscustomobject]@{ Nome = 'maria.EMPRESA'; SID = $SID_D; Perfil = $Script:PerfilZ.LocalPath; Tipo = $Tipo; ContaLocal = ($Tipo -eq 'Local') }
+    return (& { Remove-UserProfileControlled -Usuario $u -Dias 180 -Politica $Politica } 6> $null)
+}
+function Get-LogZ { return (@($Script:Log) -join "`n") }
+
+# =============================================================================
+if (Test-Grupo 'Z1') {
+Write-Host ''; Write-Host '=== Z1 — BACKUP POR POLÍTICA ===' -ForegroundColor Cyan
+
+Test-Caso -Id 'Z1.1' -Tipo Reproducao 'Exclusão assistida (>180 dias) sem backup configurado => [BACKUP] na autorização e na decisão; com backup => liberada' {
+    Reset-Cenario; Set-Autorizado -Backup $false
+    $sem = @((Get-DecisaoAutorizacaoExclusao -Politica 'Manual' -Tipo 'Local').Motivos)
+    $cSem = Get-Cod -Politica 'Manual'
+    Set-Autorizado -Backup $true
+    $com = @((Get-DecisaoAutorizacaoExclusao -Politica 'Manual' -Tipo 'Local').Motivos)
+    (@($sem | Where-Object { $_ -match '^\[BACKUP\]' }).Count -eq 1) -and ($cSem -contains 'BACKUP') -and ($com.Count -eq 0) -and (@(Get-Cod -Politica 'Manual').Count -eq 0) }
+Test-Caso -Id 'Z1.2' -Tipo Reproducao 'Opção 5 sem backup: levantamento exibido, NENHUM perfil selecionável, status BLOQUEADO, zero remoções' {
+    Reset-Cenario; Set-Autorizado -Backup $false
+    Set-Mock 'Get-InactiveUsers' { param($Dias) Add-Chamada 'Levantamento'; @([pscustomobject]@{ Nome = 'joao'; SID = $SID_L; Perfil = 'x'; Tipo = 'Local'; Elegivel = $false; Motivos = @('[BACKUP] x'); Motivo = '[BACKUP] x' }) }
+    Set-Mock 'Show-UserTable' { param($Usuarios, [switch]$Detalhado) Add-Chamada 'Tabela' }
+    Set-Mock 'Show-UserSelection' { param($Usuarios) Add-Chamada 'Selecao'; @() }
+    Set-Mock 'Remove-UserProfileControlled' { param($Usuario, $Dias, $Politica) Add-Chamada 'Remover' ; $true }
+    & { Invoke-GestaoUsuarios } *> $null
+    ((Get-Chamadas 'Selecao') -eq 0) -and ((Get-Chamadas 'Remover') -eq 0) -and ((Get-Chamadas 'Tabela') -eq 1) -and ("$($Script:Modulos['Perfis de usuário'])" -eq 'BLOQUEADO') -and ((Get-LogZ) -match 'Exclusão assistida exige backup') }
+Test-Caso -Id 'Z1.3' -Tipo Reproducao 'Executor (defesa em profundidade): política Manual chamada direto sem backup => ABORTADO [BACKUP] antes de qualquer mutação' {
+    Reset-Cenario; Set-Autorizado -Backup $false
+    $r = Invoke-ExecutorZ -Politica 'Manual' -Tipo 'Domínio'
+    ($r -eq $false) -and ((Get-Chamadas 'MUT:*') -eq 0) -and ((Get-Chamadas 'Backup') -eq 0) -and ((Get-LogZ) -match 'ABORTADO \[BACKUP\]: a política Manual exige backup') }
+Test-Caso -Id 'Z1.4' -Tipo Positivo 'Executor Manual com backup: backup ANTES da remoção, revalidação depois do backup; só o perfil removido (nunca conta de domínio)' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $r = Invoke-ExecutorZ -Politica 'Manual' -Tipo 'Domínio'
+    $seq = @($Script:Chamadas | Where-Object { $_ -in @('Revalidacao', 'Backup', 'MUT:Remove-CimInstance') })
+    ($r -eq $true) -and (($seq -join ',') -eq 'Revalidacao,Backup,Revalidacao,Revalidacao,MUT:Remove-CimInstance') -and ((Get-Chamadas 'MUT:Remove-LocalUser') -eq 0) }
+Test-Caso -Id 'Z1.5' -Tipo Reproducao 'Política AD (9 meses) com a configuração PADRÃO de backup: remove SEM backup mesmo com CriarBackupPerfil=true (ligado para a opção 5)' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $r = Invoke-ExecutorZ -Politica 'Inativos9MesesAD' -Tipo 'Domínio'
+    ((Get-DefaultConfig).PerfisInativosADSemBackup -eq $true) -and ($r -eq $true) -and ((Get-Chamadas 'Backup') -eq 0) -and ((Get-Chamadas 'MUT:Remove-CimInstance') -eq 1) -and
+    ((Get-LogZ) -match 'Inativos9MesesAD: SEM BACKUP') -and (@((Get-DecisaoAutorizacaoExclusao -Politica 'Inativos9MesesAD' -Tipo 'Domínio').Motivos).Count -eq 0) }
+Test-Caso -Id 'Z1.6' -Tipo Regressao 'Política AD com PerfisInativosADSemBackup=false: sem CriarBackupPerfil => [BACKUP]; com backup => backup verificado antes da remoção' {
+    Reset-Cenario; Set-Autorizado -Backup $false; $Script:Config.PerfisInativosADSemBackup = $false
+    $bloq = @((Get-DecisaoAutorizacaoExclusao -Politica 'Inativos9MesesAD' -Tipo 'Domínio').Motivos | Where-Object { $_ -match '^\[BACKUP\]' }).Count -eq 1
+    $r1 = Invoke-ExecutorZ -Politica 'Inativos9MesesAD'
+    $mut1 = Get-Chamadas 'MUT:*'
+    Reset-Cenario; Set-Autorizado -Backup $true; $Script:Config.PerfisInativosADSemBackup = $false
+    $r2 = Invoke-ExecutorZ -Politica 'Inativos9MesesAD'
+    $bloq -and ($r1 -eq $false) -and ($mut1 -eq 0) -and ($r2 -eq $true) -and ((Get-Chamadas 'Backup') -eq 1) }
+Test-Caso -Id 'Z1.7' -Tipo Positivo 'Política de 365 dias inalterada: remove SEM backup (mesmo com CriarBackupPerfil=true)' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $r = Invoke-ExecutorZ -Politica 'Inativos365' -Tipo 'Domínio'
+    ($r -eq $true) -and ((Get-Chamadas 'Backup') -eq 0) -and ((Get-LogZ) -match 'Inativos365: BackupRealizado=false') }
+Test-Caso -Id 'Z1.8' -Tipo Regressao 'Padrões e avisos: PerfisInativosADSemBackup=true, PermitirRemoverPerfisInativosAD=false, CriarBackupPerfil=false; trava global ligada sem backup gera aviso da opção 5' {
+    Reset-Cenario
+    $d = Get-DefaultConfig
+    $c = Get-DefaultConfig; $c.ExcluirContasLocais = $true
+    $av = @((Test-ConfigCoerencia -Config $c).Avisos) -join ' '
+    ($d.PerfisInativosADSemBackup -eq $true) -and ($d.PermitirRemoverPerfisInativosAD -eq $false) -and ($d.CriarBackupPerfil -eq $false) -and ($d.ExcluirContasLocais -eq $false) -and
+    ($av -match 'exclusão assistida \(opção 5\) fica BLOQUEADA') }
+Test-Caso -Id 'Z1.9' -Tipo Regressao 'Menu: 5 bloqueada sem backup e liberada com backup; 13 habilitada mostra "SEM BACKUP" por padrão' {
+    Reset-Cenario; Set-Autorizado -Backup $false
+    $m1 = Get-ModeloMenuAtual
+    Set-Autorizado -Backup $true
+    $m2 = Get-ModeloMenuAtual
+    $i = { param($m, $n) @($m.Grupos | ForEach-Object { $_.Itens }) | Where-Object Numero -eq $n }
+    ((& $i $m1 '5').Texto -match 'exclusão bloqueada') -and ((& $i $m2 '5').Texto -eq 'Gerenciar perfis inativos (assistido)') -and ((& $i $m2 '13').Nota.Texto -match 'SEM BACKUP') }
+}
+
+# =============================================================================
+if (Test-Grupo 'Z2') {
+Write-Host ''; Write-Host '=== Z2 — ADMINISTRADORES E PRIVILEGIADOS NUNCA REMOVIDOS ===' -ForegroundColor Cyan
+function Set-GruposZ { param([hashtable]$Grupos, [hashtable]$Membros, [string[]]$Falham = @())
+    $Script:GruposZ = $Grupos; $Script:MembrosZ = $Membros; $Script:FalhamZ = $Falham
+    Set-RotaCim 'Win32_Group' { param($f) if ("$f" -match "SID='([^']+)'") { $s = $Matches[1]; if ($Script:FalhamZ -contains $s) { throw 'Acesso negado (simulado)' }; if ($Script:GruposZ.ContainsKey($s)) { return $Script:GruposZ[$s] } }; return $null }
+    Set-Mock 'Get-CimInstance' $Script:MockCim
+    Set-Mock 'Get-MembrosDeGrupo' { param($Grupo) @($Script:MembrosZ["$($Grupo.SID)"]) } }
+function New-GrupoZ { param([string]$Sid, [string]$Nome) [pscustomobject]@{ SID = $Sid; Name = $Nome; Domain = 'PC-TESTE'; __CLASS = 'Win32_Group' } }
+function New-ContaZ { param([string]$Sid, [string]$Nome) [pscustomobject]@{ SID = $Sid; Name = $Nome; Domain = 'PC-TESTE'; __CLASS = 'Win32_UserAccount' } }
+
+Test-Caso -Id 'Z2.1' -Tipo Reproducao 'Membro de "Operadores de backup" (S-1-5-32-551) e de "Hyper-V Administradores" (578), mesmo fora de Administradores, é protegido [ADMIN]' {
+    Reset-Cenario
+    Set-GruposZ -Grupos @{ 'S-1-5-32-544' = (New-GrupoZ 'S-1-5-32-544' 'Administradores'); 'S-1-5-32-551' = (New-GrupoZ 'S-1-5-32-551' 'Operadores de backup'); 'S-1-5-32-578' = (New-GrupoZ 'S-1-5-32-578' 'Administradores do Hyper-V') } `
+                -Membros @{ 'S-1-5-32-544' = @((New-ContaZ 'S-1-5-21-1-1-1-500' 'Administrador')); 'S-1-5-32-551' = @((New-ContaZ $SID_L 'joao')); 'S-1-5-32-578' = @((New-ContaZ 'S-1-5-21-1-1-1-1007' 'ana')) }
+    $a = Get-SidsAdministradores
+    Set-Autorizado -Backup $true
+    ($a.Sids -contains $SID_L) -and ($a.Sids -contains 'S-1-5-21-1-1-1-1007') -and $a.Confiavel -and $a.AninhadosCompletos -and ((Get-Cod -Admins $a) -contains 'ADMIN') }
+Test-Caso -Id 'Z2.2' -Tipo Positivo 'Grupo privilegiado inexistente nesta edição (ex.: Operadores de contas só em DC) é ignorado; enumeração continua confiável' {
+    Reset-Cenario
+    Set-GruposZ -Grupos @{ 'S-1-5-32-544' = (New-GrupoZ 'S-1-5-32-544' 'Administradores') } -Membros @{ 'S-1-5-32-544' = @() }
+    $a = Get-SidsAdministradores
+    $a.Confiavel -and $a.AninhadosCompletos -and (@($a.Sids).Count -eq 0) }
+Test-Caso -Id 'Z2.3' -Tipo Reproducao 'Grupo privilegiado existente mas ilegível (acesso negado) => administrador INDETERMINADO: nenhum perfil elegível [ADMIN_INDET]' {
+    Reset-Cenario
+    Set-GruposZ -Grupos @{ 'S-1-5-32-544' = (New-GrupoZ 'S-1-5-32-544' 'Administradores') } -Membros @{ 'S-1-5-32-544' = @() } -Falham @('S-1-5-32-551')
+    $a = Get-SidsAdministradores
+    Set-Autorizado -Backup $true
+    (-not $a.AninhadosCompletos) -and ((Get-Cod -Admins $a) -contains 'ADMIN_INDET') }
+Test-Caso -Id 'Z2.4' -Tipo Positivo 'Administrador local é protegido em TODAS as políticas (Manual, 365 e AD), com tudo o mais autorizado' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $adm = [pscustomobject]@{ Sids = @($SID_L, $SID_D); SidsGrupos = @(); Confiavel = $true; AninhadosCompletos = $true }
+    $ev = [pscustomobject]@{ Avaliacao = [pscustomobject]@{ Estado = 'InativoConfirmado'; Codigo = 'AD_INATIVO'; Motivo = 'x'; LimiteUtc = $T0.AddMonths(-9); Habilitada = $true; Privilegiada = $false } }
+    ((Get-Cod -Politica 'Manual' -Admins $adm) -contains 'ADMIN') -and ((Get-Cod -Politica 'Inativos365' -Admins $adm) -contains 'ADMIN') -and
+    ((Get-Cod -Sid $SID_D -Contas @{} -Politica 'Inativos9MesesAD' -Admins $adm -EvidenciaAD $ev -Limite $T0.AddMonths(-9)) -contains 'ADMIN') }
+Test-Caso -Id 'Z2.5' -Tipo Reproducao 'Política AD: conta com adminCount=1 no AD (grupo protegido do domínio) => [AD_PRIVILEGIADA] mesmo inativa há mais de 9 meses' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $lim = $T0.AddMonths(-9)
+    $topo = [pscustomobject]@{ Encontrado = $true; DominioSid = 'S-1-5-21-7-7-7'; DominioDns = 'empresa.exemplo'; Pdc = 'dc1'; DCs = @([pscustomobject]@{ Nome = 'dc1'; Site = 'S'; RODC = $false }); Completo = $true; Origem = 'floresta'; Erros = @() }
+    $obj = [pscustomobject]@{ Dn = 'CN=adm'; Sam = 'adm.dominio'; Guid = 'g'; SidObjeto = $SID_D; SidHistorico = @(); Uac = '512'; LastLogonTimestamp = $null; Classes = @('user'); AdminCount = '1' }
+    $busca = [pscustomobject]@{ Servidor = 'dc1'; Sucesso = $true; Objetos = @($obj); Erro = $null }
+    $lei = @([pscustomobject]@{ Servidor = 'dc1'; Sucesso = $true; LastLogon = ($lim.AddDays(-30)).ToFileTimeUtc().ToString(); SidObjeto = $SID_D; Erro = $null })
+    $av = Get-AvaliacaoAtividadeAD -Sid $SID_D -Topologia $topo -Busca $busca -Leituras $lei -LimiteUtc $lim -AgoraUtc $T0
+    $c = Get-Cod -Sid $SID_D -Contas @{} -Politica 'Inativos9MesesAD' -EvidenciaAD ([pscustomobject]@{ Avaliacao = $av }) -Limite $lim
+    ($av.Estado -eq 'InativoConfirmado') -and ($av.Privilegiada -eq $true) -and ($c -contains 'AD_PRIVILEGIADA') }
+Test-Caso -Id 'Z2.6' -Tipo Regressao 'adminCount: "1" => privilegiada; ausente/"0" => não; ilegível => indeterminado' {
+    ((ConvertTo-PrivilegioAdminCount '1') -eq $true) -and ((ConvertTo-PrivilegioAdminCount $null) -eq $false) -and ((ConvertTo-PrivilegioAdminCount '0') -eq $false) -and
+    ($null -eq (ConvertTo-PrivilegioAdminCount 'abc')) }
+Test-Caso -Id 'Z2.7' -Tipo Regressao 'Privilégio no AD (pura): identidade exata e única decide; adaptador/domínio/busca/SIDHistory/ausente/homônimos => indeterminado' {
+    $topo = [pscustomobject]@{ Encontrado = $true; DominioDns = 'empresa.exemplo' }
+    $o = { param($s, $ac, $h = @()) [pscustomobject]@{ Dn = 'CN=x'; Sam = 'x'; SidObjeto = $s; SidHistorico = @($h); AdminCount = $ac } }
+    $b = { param([object[]]$l) [pscustomobject]@{ Sucesso = $true; Objetos = @($l); Erro = $null } }
+    ((Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia $topo -Busca (& $b @((& $o $SID_D '1')))).Privilegiada -eq $true) -and
+    ((Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia $topo -Busca (& $b @((& $o $SID_D $null)))).Privilegiada -eq $false) -and
+    ($null -eq (Get-AvaliacaoPrivilegioAD -Sid $SID_D -ErroAdaptador 'x').Privilegiada) -and
+    ($null -eq (Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia ([pscustomobject]@{ Encontrado = $false; DominioDns = $null })).Privilegiada) -and
+    ($null -eq (Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia $topo -Busca ([pscustomobject]@{ Sucesso = $false; Objetos = @(); Erro = 'LDAP' })).Privilegiada) -and
+    ($null -eq (Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia $topo -Busca (& $b @((& $o 'S-1-5-21-8-8-8-5' $null @($SID_D))))).Privilegiada) -and
+    ($null -eq (Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia $topo -Busca (& $b @())).Privilegiada) -and
+    ($null -eq (Get-AvaliacaoPrivilegioAD -Sid $SID_D -Topologia $topo -Busca (& $b @((& $o $SID_D $null), (& $o $SID_D $null)))).Privilegiada) }
+Test-Caso -Id 'Z2.8' -Tipo Reproducao 'Manual e 365, perfil de DOMÍNIO: privilégio não verificado => [AD_PRIVILEGIO_INDET]; adminCount=1 => [AD_PRIVILEGIADA]; verificado sem privilégio => elegível' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $ok = $true
+    foreach ($pol in 'Manual', 'Inativos365') {
+        $a = Get-Cod -Sid $SID_D -Contas @{} -Politica $pol
+        $b = Get-Cod -Sid $SID_D -Contas @{} -Politica $pol -PrivilegioAD ([pscustomobject]@{ Privilegiada = $true; Motivo = 'adminCount=1' })
+        $c = Get-Cod -Sid $SID_D -Contas @{} -Politica $pol -PrivilegioAD $SEMPRIV
+        if (-not (($a -contains 'AD_PRIVILEGIO_INDET') -and ($b -contains 'AD_PRIVILEGIADA') -and ($c.Count -eq 0))) { $ok = $false; Write-Host ("      {0}: {1} | {2} | {3}" -f $pol, ($a -join ','), ($b -join ','), ($c -join ',')) -ForegroundColor Yellow }
+    }
+    $ok -and (@(Get-Cod -Politica 'Manual').Count -eq 0) }   # conta LOCAL não depende do AD
+Test-Caso -Id 'Z2.9' -Tipo Regressao 'Levantamento assistido: consulta o AD SÓ para o perfil de domínio que nada mais bloqueia (uma vez); perfil já bloqueado não gera consulta' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $p1 = [pscustomobject]@{ SID = $SID_D; LocalPath = (Join-Path $Script:RaizPerfis 'maria.EMPRESA'); Special = $false; Loaded = $false; LastUseTime = $T0.AddDays(-400) }
+    $p2 = [pscustomobject]@{ SID = 'S-1-5-21-7-7-7-1200'; LocalPath = (Join-Path $Script:RaizPerfis 'joao.EMPRESA'); Special = $false; Loaded = $true; LastUseTime = $T0.AddDays(-400) }
+    $Script:PerfisLev = @($p1, $p2)
+    Set-RotaCim 'Win32_UserProfile' { param($f) $Script:PerfisLev }
+    Set-Mock 'Get-CimInstance' $Script:MockCim
+    Set-Mock 'Get-SidsAdministradores' { $ADM_OK }
+    Set-Mock 'Get-ContasLocaisMap' { @{} }
+    Set-Mock 'Get-MachineSid' { 'S-1-5-21-1-1-1' }
+    Set-Mock 'Get-DependenciasDeContas' { New-DepsZ }
+    Set-Mock 'Update-SessoesAmbiente' { [pscustomobject]@{ Sessoes = @(); Completo = $true; Falhas = @() } }
+    Set-Mock 'Test-Path' { param([string]$LiteralPath, [string]$Path) $false }
+    Set-Mock 'Get-PrivilegioContaAD' { param($Sid, $CacheTopologia) Add-Chamada "PrivAD:$Sid"; [pscustomobject]@{ Privilegiada = $true; Motivo = 'adminCount=1'; Codigo = 'AD_PRIVILEGIADA' } }
+    $l = @(& { Get-InactiveUsers -Dias 180 } 6> $null)
+    $m1 = @(@($l | Where-Object SID -eq $SID_D)[0].Motivos); $m2 = @(@($l | Where-Object SID -eq 'S-1-5-21-7-7-7-1200')[0].Motivos)
+    ((Get-Chamadas 'PrivAD:*') -eq 1) -and ((Get-Chamadas "PrivAD:$SID_D") -eq 1) -and ((Get-CodigosMotivo $m1) -contains 'AD_PRIVILEGIADA') -and ((Get-CodigosMotivo $m2) -contains 'CARREGADO') }
+Test-Caso -Id 'Z2.10' -Tipo Reproducao 'Revalidação antes da remoção (Manual, domínio) reconsulta o privilégio no AD: conta que virou administrativa => ABORTADO, zero mutações' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    Set-Mock 'Get-PrivilegioContaAD' { param($Sid, $CacheTopologia) Add-Chamada ("PrivAD:{0}:{1}" -f $Sid, [bool]$CacheTopologia); [pscustomobject]@{ Privilegiada = $true; Motivo = 'adminCount=1' } }
+    Set-Mock 'Update-SessoesAmbiente' { [pscustomobject]@{ Sessoes = @(); Completo = $true; Falhas = @() } }
+    Set-Mock 'Get-SidsAdministradores' { $ADM_OK }
+    Set-Mock 'Get-ContasLocaisMap' { @{} }
+    Set-Mock 'Get-MachineSid' { 'S-1-5-21-1-1-1' }
+    Set-Mock 'Get-DependenciasDeContas' { New-DepsZ }
+    $r = Invoke-ExecutorZ -Politica 'Manual' -Tipo 'Domínio' -RevalidacaoReal $true
+    ($r -eq $false) -and ((Get-Chamadas "PrivAD:${SID_D}:False") -ge 1) -and ((Get-Chamadas 'MUT:*') -eq 0) -and ((Get-LogZ) -match 'AD_PRIVILEGIADA') }
+Test-Caso -Id 'Z2.11' -Tipo Contrato 'Parser: adminCount lido na busca do objeto; nenhuma escrita LDAP nem cmdlet AD de alteração na consulta de privilégio' {
+    $tk = $null; $er = $null; $ast = [System.Management.Automation.Language.Parser]::ParseFile($ScriptPath, [ref]$tk, [ref]$er)
+    $txt = @(foreach ($n in 'Read-ObjetoADPorSid', 'Get-PrivilegioContaAD') { $f = $ast.Find({ param($x) $x -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $x.Name -eq $n }, $true); if ($f) { $f.Extent.Text } else { '<ausente>' } }) -join "`n"
+    ($txt -notmatch '<ausente>') -and ($txt -match "'adminCount'") -and ($txt -notmatch 'ModifyRequest|AddRequest|DeleteRequest|Set-AD|Remove-AD|Disable-AD') }
+}
+
+# =============================================================================
+if (Test-Grupo 'Z3') {
+Write-Host ''; Write-Host '=== Z3 — IP DA MÁQUINA NA TELA ===' -ForegroundColor Cyan
+$Script:FxZ = @{}; foreach ($f in (Get-FixturasPainel)) { $Script:FxZ[$f.Nome] = $f }
+function Get-TelaZ { param([string]$Nome, [int]$L, [int]$A)
+    Set-EstadoFixtura -Fixtura $Script:FxZ[$Nome]
+    Format-TelaPrincipal -Cabecalho (Get-ModeloCabecalhoAtual) -Painel (Get-ModeloPainelAtual) -Menu (Get-ModeloMenuAtual) -Largura $L -Altura $A }
+function Get-TxtZ { param($Tela) @(@($Tela.Linhas) | ForEach-Object { Get-TextoLinhaTela $_ }) }
+$E1 = [pscustomobject]@{ Endereco = '192.168.0.10'; Interface = 'Ethernet'; Gateway = $true; Apipa = $false }
+$E2 = [pscustomobject]@{ Endereco = '172.16.5.9'; Interface = 'VPN'; Gateway = $false; Apipa = $false }
+$EA = [pscustomobject]@{ Endereco = '169.254.3.4'; Interface = 'Wi-Fi'; Gateway = $false; Apipa = $true }
+
+Test-Caso -Id 'Z3.1' -Tipo Reproducao 'Campo do IP: um endereço, vários (+N), só APIPA, nenhum e não verificado' {
+    if (-not $Script:TemRc8) { return $false }
+    $c = { param($l, $ok = $true) ConvertTo-CampoIP ([pscustomobject]@{ Consultado = $ok; Erro = $null; Enderecos = @($l) }) }
+    ((& $c @($E1)).Texto -eq 'IP 192.168.0.10') -and ((& $c @($E1, $E2)).Texto -eq 'IP 192.168.0.10 (+1)') -and ((& $c @($EA)).Texto -eq 'IP 169.254.3.4 (APIPA)') -and ((& $c @($EA)).Nivel -eq 'Atencao') -and
+    ((& $c @()).Texto -eq 'IP não disponível') -and ((& $c @($E1) $false).Texto -eq 'IP não verificado') -and ((ConvertTo-CampoIP $null).Texto -eq 'IP não verificado') }
+Test-Caso -Id 'Z3.2' -Tipo Reproducao 'Tela: IP na 2ª linha em 80/100/120 colunas ("Windows 11 | PC-EXEMPLO | IP 192.168.0.10 | Administrador"); dois endereços => "(+1)"' {
+    Reset-Cenario
+    $ok = $true
+    foreach ($L in 80, 100, 120) { $x = Get-TxtZ (Get-TelaZ 'TodosConformes' $L 40); if ($x[1] -ne ' Windows 11 | PC-EXEMPLO | IP 192.168.0.10 | Administrador') { $ok = $false; Write-Host "      $L : [$($x[1])]" -ForegroundColor Yellow } }
+    $d = Get-TxtZ (Get-TelaZ 'DominioDiferente' 120 40)
+    $ok -and ($d[1] -eq ' Windows 11 | PC-EXEMPLO | IP 10.20.30.40 (+1) | Administrador') }
+Test-Caso -Id 'Z3.3' -Tipo Regressao 'Janela mínima (cabeçalho em uma linha): o IP sai, o privilégio fica; todas as fixturas cabem em 80x24' {
+    Reset-Cenario
+    $t = Get-TelaZ 'ModoSimulacao' 80 12; $j = (Get-TxtZ $t) -join ' '
+    $cabe = $true
+    foreach ($n in $Script:FxZ.Keys) { $tt = Get-TelaZ $n 80 24; if (-not $tt.Excede -and ((Get-TxtZ $tt).Count + 1) -gt 24) { $cabe = $false } ; if ($tt.Excede) { $cabe = $false; Write-Host "      não coube: $n" -ForegroundColor Yellow } }
+    ($t.Nivel -eq 7) -and ($j -match 'Administrador') -and ($j -notmatch 'IP 192') -and $cabe }
+Test-Caso -Id 'Z3.4' -Tipo Reproducao 'Detalhes da opção 7: lista COMPLETA dos endereços com interface e gateway' {
+    Reset-Cenario; Set-EstadoFixtura -Fixtura $Script:FxZ['DominioDiferente']
+    $d = New-Object System.Collections.ArrayList
+    Add-LinhasDetalhes -Destino $d -Seguranca $Script:Estado.Seguranca -Painel (Get-ModeloPainelAtual) -Tentativa $null -SolicitacaoUEFI $null -LogCompleto $Script:FixturaLog -Largura 120 -EnderecosIP $Script:Ambiente.EnderecosIP
+    $j = (@($d | ForEach-Object { Get-TextoLinhaTela $_ }) -join ' ') -replace '\s+', ' '
+    $j -match 'Endereços IP 10\.20\.30\.40 \(Ethernet, gateway padrão\) \| 172\.16\.5\.9 \(VPN\)' }
+Test-Caso -Id 'Z3.5' -Tipo Regressao 'Redesenhar a tela NÃO lê o IP; a opção 7 (nova consulta) lê uma vez e atualiza o cabeçalho' {
+    Reset-Cenario; Set-EstadoFixtura -Fixtura $Script:FxZ['TodosConformes']
+    Set-Mock 'Get-DimensoesConsole' { [pscustomobject]@{ Largura = 100; Altura = 40 } }
+    Set-Mock 'Start-SystemDiagnostics' { param([switch]$Forcar, $Origem, [switch]$SemResumo) Add-Chamada 'Diag' }
+    Set-Mock 'Update-IdentidadeSessao' { Add-Chamada 'Identidade' }
+    Set-Mock 'Show-DetalhesDiagnostico' { }
+    $Script:Respostas = New-Object System.Collections.Queue; foreach ($x in '', '', '7', '0') { $Script:Respostas.Enqueue($x) }
+    Set-Mock 'Read-Host' { param($Prompt) if ($Script:Respostas.Count) { $Script:Respostas.Dequeue() } else { '0' } }
+    $Script:Silencioso = $false
+    try { & { Show-MenuTecnico } *> $null } finally { $Script:Silencioso = $true }
+    $h = Get-ModeloCabecalhoAtual
+    ((Get-Chamadas 'Rede:IP') -eq 1) -and ((Get-Chamadas 'Diag') -eq 1) -and (@($h.Campos | Where-Object { $_.Texto -eq 'IP 192.0.2.10' }).Count -eq 1) }
+Test-Caso -Id 'Z3.6' -Tipo Positivo 'Coleta REAL (leitura local, nenhum pacote enviado): consulta concluída e todo endereço é IPv4 válido, sem loopback' {
+    Reset-Cenario; Use-Original 'Get-EnderecosIP'
+    $e = Get-EnderecosIP
+    ($e.Consultado -eq $true) -and (@(@($e.Enderecos) | Where-Object { "$($_.Endereco)" -notmatch '^(\d{1,3}\.){3}\d{1,3}$' -or "$($_.Endereco)" -like '127.*' }).Count -eq 0) }
+}
+
+# =============================================================================
+if (Test-Grupo 'Z4') {
+Write-Host ''; Write-Host '=== Z4 — PASTA E CHAVE PROFILELIST ===' -ForegroundColor Cyan
+Test-Caso -Id 'Z4.1' -Tipo Positivo 'Remoção pelo mecanismo oficial (Win32_UserProfile.Delete: pasta + ProfileList) e verificação final das DUAS: sucesso só com pasta, chave e registro do perfil ausentes' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $r = Invoke-ExecutorZ -Politica 'Manual' -Tipo 'Domínio' -ChaveResta $false
+    ($r -eq $true) -and ((Get-Chamadas 'MUT:Remove-CimInstance') -eq 1) -and ((Get-Chamadas 'ProfileList') -eq 1) -and
+    ((Get-LogZ) -match 'perfil local ausente: True \| pasta ausente: True \| ProfileList local ausente: True') }
+Test-Caso -Id 'Z4.2' -Tipo Positivo 'Chave ProfileList que SOBROU após a remoção => resultado FALHA/PARCIAL (nunca sucesso)' {
+    Reset-Cenario; Set-Autorizado -Backup $true
+    $r = Invoke-ExecutorZ -Politica 'Manual' -Tipo 'Domínio' -ChaveResta $true
+    ($r -eq $false) -and ($Script:Stats.UsuariosComFalha -ge 1) -and ((Get-LogZ) -match 'ProfileList local ausente: False') }
+Test-Caso -Id 'Z4.3' -Tipo Positivo 'Chave ProfileList residual: removida SÓ se o SID e o ProfileImagePath conferem e a pasta já não existe; divergente => preservada' {
+    Reset-Cenario; Set-Autorizado -Backup $true; $Script:Estado.PoliticaAtiva = 'Manual'
+    $pasta = Join-Path $Script:RaizPerfis 'maria.EMPRESA'
+    $chave = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\$SID_D"
+    $Script:ImgZ = $pasta; $Script:ChaveExisteZ = $true
+    Set-Mock 'Test-Administrator' { $true }
+    Set-Mock 'Test-Path' { param([string]$LiteralPath, [string]$Path) $c = if ($LiteralPath) { $LiteralPath } else { $Path }; if ($c -match 'ProfileList') { return $Script:ChaveExisteZ }; return $false }
+    Set-Mock 'Get-ItemProperty' { param([string]$LiteralPath, [string]$Name) [pscustomobject]@{ ProfileImagePath = $Script:ImgZ } }
+    Set-Mock 'Remove-Item' { [CmdletBinding()] param([string]$LiteralPath, [switch]$Recurse, [switch]$Force) Add-Chamada "MUT:Remove-Item:$LiteralPath" }
+    $u = [pscustomobject]@{ Nome = 'maria.EMPRESA'; SID = $SID_D; Perfil = $pasta; Tipo = 'Domínio' }
+    $a = Remove-OrphanProfileRegistry -Usuario $u
+    $okA = ($a -eq $true) -and ((Get-Chamadas "MUT:Remove-Item:$chave") -eq 1)
+    Clear-Chamadas; $Script:ImgZ = 'C:\Users\OUTRO'
+    $b = Remove-OrphanProfileRegistry -Usuario $u
+    $okA -and ($b -eq $false) -and ((Get-Chamadas 'MUT:*') -eq 0) }
+}
+
+# =============================================================================
+Remove-SandboxTmp
+exit (Write-ResumoSuite -ArquivoResultado $ArquivoResultado)
