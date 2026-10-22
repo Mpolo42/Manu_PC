@@ -1,0 +1,89 @@
+Script: Manutencao-Windows.ps1 | importação: Modulo | PowerShell 5.1.26100.9549
+
+=== N1 — ERRO DE LEITURA (PASTA, REGISTRO, CIM) NUNCA É AUSÊNCIA CONFIRMADA ===
+      falhou: naoOk, acao, rev, motivo, abortado | ok=True ação=JaAusente motivos=o perfil já não existia (removido por outro processo antes do efeito): nenhuma remoção nesta execução erro=
+FAIL  [N1.1] Executor (preferência Continue, o padrão do PowerShell): perfil fora do provedor e a leitura da PASTA negada (PermissionDenied não terminante) => NÃO é "já ausente": aborto com o motivo da leitura desconhecida, zero remoções (antes: JaAusente, $true) — condição falsa
+      falhou: semExcecao, acao, motivo | ok= ação=Erro erro=acesso negado (teste)
+FAIL  [N1.2] Mesmo cenário com a preferência Stop (a da execução real): o leitor captura o erro LOCALMENTE — nenhuma exceção escapa do executor, o alvo é abortado com o diagnóstico (antes: exceção "acesso negado" e etapa Erro) — condição falsa
+      falhou: Continue, Stop
+FAIL  [N1.3] Executor: leitura da chave ProfileList\<SID> negada (pasta e provedor ausentes) => não é "já ausente" (aborto com o motivo), nas duas preferências — condição falsa
+      falhou: ok, fonte, motivo | ok=True pasta= motivos= erro=
+FAIL  [N1.4] Test-PosCondicaoExclusaoPerfil (adaptador do executor): pasta ilegível => Ok=$false, Fontes.Pasta=Desconhecido e o motivo; o retorno continua o objeto {Ok} (campos acrescentados, nunca consumido como booleano) — condição falsa
+      falhou: completa, pasta, motivo | completa=True pasta=[True] erro=
+FAIL  [N1.5] Get-PosCondicaoPerfil (adaptador do relatório): pasta ilegível => Completa=$false e PastaAusente NULO (desconhecido, como PerfilAusente já era), com o motivo; campos de sempre presentes — condição falsa
+      falhou: naoOk, preservada, log | ok=True remoções=1 erro=
+FAIL  [N1.9] Remove-OrphanProfileRegistry: chave presente e a PASTA do perfil ilegível => a chave é PRESERVADA (nada removido, $false, motivo no log) — antes a leitura negada valia "pasta ausente" e a associação era apagada — condição falsa
+      falhou: naoOk, semAlegacao, motivo | ok=True log=[OK] ProfileList já removida pelo Windows.
+FAIL  [N1.10] Remove-OrphanProfileRegistry: leitura da CHAVE negada => não declara "já removida pelo Windows" (devolve $false com o motivo), nada removido — condição falsa
+      falhou: naoOk, semMecanismo, motivo | ok=True mut=1 ação=Removido motivos= erro=
+FAIL  [N1.12] Executor: a pasta do perfil fica ILEGÍVEL entre a revalidação final e o mecanismo => a guarda imediatamente antes da mutação aborta ([CAMINHO_INDET]); Remove-CimInstance NÃO é chamado (antes: a guarda de reparse era pulada e o perfil removido) — condição falsa
+FAIL  [N1.13] Leitor diagnosticável: Get-EstadoLeituraCaminho e Get-LeituraAusenciaPerfil usam -ErrorAction Stop com catch LOCAL (nenhum SilentlyContinue/Ignore, nenhuma troca de $ErrorActionPreference); o módulo não ganhou nenhuma atribuição de $ErrorActionPreference — condição falsa
+      falhou: naoRemovido, item, snapshot, html | ação=Removido motivos=
+FAIL  [N1.14] Orquestrador (seleção sem backup): a pós-condição INDEPENDENTE com a pasta ilegível não é "Removido" e o diagnóstico por fonte NÃO se perde — fica no alvo, no snapshot (Selecao) e no HTML — condição falsa
+
+=== N2 — A CHAVE EXATA ProfileList\<SID>.bak ENTRA NA PROVA DE AUSÊNCIA ===
+      falhou: naoOk, acao, motivo, consultada | ok=True ação=JaAusente .bak lido 0x motivos=o perfil já não existia (removido por outro processo antes do efeito): nenhuma remoção nesta execução
+FAIL  [N2.1] Executor: provedor, pasta e ProfileList\<SID> ausentes mas ProfileList\<SID>.bak PRESENTE => não é "já ausente": aborto com o motivo do .bak; a chave .bak é CONSULTADA e nunca removida — condição falsa
+      falhou: executor, relatorio, motivo | executor=True completa=True bak=(sem campo)
+FAIL  [N2.2] Adaptadores: .bak presente => Test-PosCondicaoExclusaoPerfil Ok=$false e Get-PosCondicaoPerfil Completa=$false com ChaveBakAusente=$false e o motivo; ChaveAusente continua dizendo só da chave do SID (ausente) — condição falsa
+      falhou: executor, relatorio
+FAIL  [N2.3] .bak ILEGÍVEL (leitura negada só nela) => ausência NÃO confirmada (executor aborta; relatório Completa=$false com ChaveBakAusente nulo) — condição falsa
+      falhou: exatas | ação=JaAusente lidas=HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList\S-1-5-21-7-7-7-1101 enumerações=0
+FAIL  [N2.4] Só a chave EXATA: chaves de PREFIXO parecido (<SID>0, <SID>.bak2, <SID>.bak.old, outro SID .bak) presentes não impedem a ausência confirmada e a ProfileList não é enumerada nem pesquisada por prefixo — condição falsa
+      falhou: pos, acao, naoOk | pós=Confirmada ação=Removido motivos=
+FAIL  [N2.5] Pós-condição FINAL (depois do efeito) com o .bak presente: NaoConfirmada com o motivo do .bak e ação Falha; nada apaga o .bak (a remoção da ProfileList é só a chave exata do SID) — condição falsa
+
+=== N3 — "SEM EFEITO NOVO" NUNCA ESCONDE UM EFEITO NÃO CONFIRMADO ===
+      falhou: console, html, json, proximoPassoConsole | console: Perfis inativos 365             : CONCLUÍDO | concluído sem efeito novo | removidos=0; abortados=0; falhas=0; simulados=0; efeito não confirmado=1 | json nc=-1
+FAIL  [N3.1] Comando falhou e a pós-condição confirma a ausência (Ausente — efeito não confirmado): o módulo diz a INCERTEZA, a quantidade e o próximo passo no console, no HTML e no JSON — nunca "concluído sem efeito novo" — condição falsa
+      falhou: motivo | motivos: 1 erro(s) registrado(s) no log.
+FAIL  [N3.4] Pendências antes do detalhe: o resumo do resultado (console e HTML) cita o efeito não confirmado do módulo com a quantidade; sem efeito não confirmado nada é acrescentado — condição falsa
+      falhou: campo, passo | módulo: removidos=1; abortados=0; falhas=0; simulados=0; efeito não confirmado=1 nc=-1 | console: Perfis sem backup (seleção)     : CONCLUÍDO | realizado | 0,1 s | removidos=1; abortados=0; falhas=0; simulados=0; efeito não confirmado=1
+FAIL  [N3.5] Seleção sem backup com um alvo "Ausente (efeito não confirmado)": módulo da seleção com EfeitosNaoConfirmados=1, texto com a incerteza (console/HTML) e próximo passo; contadores de sempre intactos — condição falsa
+FAIL  [N3.6] Fonte ÚNICA do texto do efeito do módulo: Get-TextoEfeitoModulo (pura) — console e HTML mostram o MESMO texto para cada combinação (simulado, realizado, sem efeito, efeito não confirmado, parcial, tentado, não executado) — condição falsa
+
+=== N4 — ATENÇÃO É DIMENSÃO INDEPENDENTE NOS FILTROS DO HTML ===
+      falhou: atencao, atencaoSimulacao | sim.erro=#5: atenção [1,3,4,8,9] atenção+sim [] | saída: C|3|1|1,4,8,9|4|atencao|real / FIM
+FAIL  [N4.1] Script REAL do relatório num DOM mínimo (JScript do Windows): "Exigem atenção" mostra o ERRO DE SIMULAÇÃO; atenção + Simulação mostra só ele; só Simulação mostra os simulados; atenção + Execução real mostra os de atenção reais (antes: atenção + simulação = zero linhas) — condição falsa
+      maria.removida: atenção [] esperado False | joao.erro: atenção [] esperado True | ana.ja: atenção [] esperado False | carlos.bloq: atenção [] esperado True | <img src=x onerror=alert(1)>: atenção [] esperado True
+      falhou: coerente
+FAIL  [N4.2] Marcação: TODA linha filtrável das DUAS tabelas tem na célula de resultado data-atencao (sim/nao) IGUAL à projeção central e data-natureza; o grupo do <tr> continua o de sempre (a atenção não muda Grupo nem Natureza) — condição falsa
+      64 divergência(s): #1 sem resultado/controle ausente | #2 sem resultado/controle ausente | #3 sem resultado/controle ausente | #5 sem resultado/controle ausente
+      falhou: combinacoes
+FAIL  [N4.3] Produto cartesiano filtro (5) × natureza (4) × busca (4, inclusive SID e texto inexistente) = 80 combinações nas duas tabelas: linhas visíveis e contador IGUAIS ao oráculo da projeção; aria-pressed acompanha os botões — condição falsa
+      falhou: campo, dentroDosFiltros, quebra, tbody
+FAIL  [N4.5] Busca acessível e combinada: campo de busca com rótulo (aria-label) dentro dos filtros (oculto sem JS), contador com aria-live e a quebra por tabela (políticas · seleção) quando as duas têm linhas — condição falsa
+
+=== H — RELATÓRIO HTML: RESUMO, PENDÊNCIAS, EFEITOS, HISTÓRICO, ACESSIBILIDADE E IMPRESSÃO ===
+      falhou: modo, duracao, sessao, execucao |  Relatório de manutenção PC-TESTE · 12/10/2026 14:17 · execução TESTE0007120 [OK] SUCESSO Código de saída: 0 Reinício pendente: não 
+FAIL  [H1] Cabeçalho abre com o resultado global, o código, o MODO (real/simulação), a DURAÇÃO e as identidades (conta da sessão e conta de execução) — antes modo, duração e identidades só no bloco de fatos — condição falsa
+      falhou: secao, antes, atencao, naoConfirmado | seção: 
+FAIL  [H2] Pendências e próximos passos ANTES do detalhe: seção própria com o próximo passo de cada módulo que tem um, a contagem de alvos que exigem atenção e de efeitos não confirmados; vem antes de "Resultado por módulo" e de "Detalhes por alvo" — condição falsa
+      falhou: naoConfirmado, naoExecutados |  Efeitos desta execução Efeito nos alvos de perfil/conta Alvos Significado Removidos nesta execução 2 efeito desta execução confirmado pela etapa de efeito e pela pós-condição Já ausentes 1 o alvo já não existia: pós-condição satisfeita, NENHUM efeito novo atribuído a esta execução Preservados 2 executados e preservados com prova: abortados ou erro antes de qualquer efeito Desconhecidos 2 efeito ou pós-condição NÃO confirmados: confira as etapas por alvo e o log Simulados 2 simulação: nada alterado 
+FAIL  [H3] Efeitos separados: a tabela "Efeitos desta execução" distingue removidos nesta execução, já ausentes, preservados, efeito NÃO confirmado, simulados e NÃO executados (avaliados/autorizados), com a mesma contagem da projeção (Get-ResumoEfeitosAlvos) — condição falsa
+      falhou: fonte, foco, thead
+FAIL  [H5] Acessibilidade e impressão A4: fonte do SISTEMA (system-ui), foco visível também no campo de busca, cabeçalho da tabela REPETIDO em cada página impressa, linhas sem quebra interna, controles fora da impressão, todos os detalhes visíveis — condição falsa
+      falhou: atencao
+FAIL  [H6] Documento longo: 1000 alvos com nomes e caminhos LONGOS e acentuados — todas as linhas presentes com data-atencao, nada cortado, escape preservado e o documento fecha (</html>) — condição falsa
+
+=== R — REFINAMENTOS: MANIFESTO VERIFICÁVEL, PUBLICAÇÃO CONFERIDA, TRANSIÇÕES DO EXECUTOR ===
+      falhou: hashes, declarado | sem hash ou diferente: documents\a.txt, documents\b.txt, ntuser.dat
+FAIL  [R1] Backup com a verificação ESTRITA por hash (VerificarIntegridadeBackupPorHash=true): o manifesto guarda o SHA-256 de CADA arquivo (os já calculados), igual ao do arquivo copiado, e declara HashPorArquivo=true — condição falsa
+      falhou: conferido, trocado, faltando, soTamanho, invalido, travessia | códigos: -1/-1/-1/-1/-1/-1
+FAIL  [R3] Verificação OFFLINE (Tools\Test-ManifestoBackup.ps1, sem a origem): conferido por SHA-256 => 0; conteúdo trocado com o MESMO tamanho => 1 (HASH DIVERGENTE); arquivo faltando => 1; manifesto sem hash por arquivo => 4 (só tamanho); manifesto inválido ou com caminho fora da pasta => 2; nada é gravado — condição falsa
+      falhou: motivo, console | Relatório JSON ...........: C:\Users\sappi\AppData\Local\Temp\mw7120_30fdcf24\log-42957f\Manutencao_Windows_TESTE0007120.json — publicado e conferido / Relatório HTML ...........: C:\Users\sappi\AppData\Local\Temp\mw7120_30fdcf24\log-42957f\Manutencao_Windows_TESTE0007120.html — publicado e conferido
+FAIL  [R4] Hash do publicado INDISPONÍVEL (Get-HashArquivo devolve nulo): JSON e HTML continuam publicados, mas o registro diz "integridade NÃO verificada" (SHA-256 nulo explícito) e o console nunca diz "publicado e conferido" para eles — condição falsa
+      falhou: jsonFalhou, htmlFalhou, obrigatorio | json=Publicado/ html=Publicado tmp=0
+FAIL  [R5] Arquivo PUBLICADO diferente do gravado (SHA-256 do final × do .tmp): publicação FALHA com o motivo, nenhum .tmp sobra; sem exigência, o status não muda; no corporativo com o JSON obrigatório, a falha é a de sempre (JsonObrigatorioFalhou) — condição falsa
+      falhou: tabela, etapas, guardas
+FAIL  [R7] Tabela de TRANSIÇÕES do executor documentada (10h): Revalidação -> Backup -> Efeito -> Pós-condição com os estados, a ação e as guardas imediatamente antes de cada mutação — condição falsa
+
+=== P — PAINEL: TAMANHOS, IDENTIDADE, DIAGNÓSTICO, VERSÃO E SELETOR (DADOS FICTÍCIOS) ===
+      falhou: velha | velha: completa (há 2 h) [Info] | nova: completa (há 1 min)
+FAIL  [P4] Diagnóstico: consulta AD COMPLETA porém ANTIGA (mais de 30 min) aparece como DESATUALIZADA (atenção), com a idade; recente continua "completa" sem marca; parcial, indisponível, falha e não feita continuam distintas e nunca "completa" — condição falsa
+
+=== T — FERRAMENTA DE MEDIÇÃO: ETAPAS SEPARADAS, MEMÓRIA DECLARADA E ARGUMENTOS ===
+      falhou: separados, etapas, memoria | campos Misto: Cenario,Alvos,Invariantes,Inventario,Avaliacao,Modelo,Tela,Redesenho,Relatorio,JsonKB,HtmlKB
+FAIL  [T1] Measure-Desempenho (10 alvos, 1 repetição, outro processo do mesmo motor): o relatório sai em snapshot, JSON e HTML SEPARADOS (além do total de sempre) e o fluxo com efeitos fictícios traz o tempo INCLUSIVO de coleta, revalidação, decisão e pós-condição; heap e pico do processo declarados à parte — condição falsa
+
+RESULTADO [Revisao7120]: 18 PASS | 35 FAIL | total 53 | importação: Modulo | PowerShell 5.1.26100.9549 (Desktop)

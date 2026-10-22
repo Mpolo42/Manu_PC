@@ -1,0 +1,152 @@
+﻿{
+    "Suite":  "Launcher",
+    "Script":  "Manutencao-Windows.bat",
+    "ScriptSha256":  "1B18A2EE51BB6AB6205D21E8AA783530F45159F97A9C745F01390D8CAEAF5595",
+    "DataUtc":  "2026-10-10T15:04:36.7926110Z",
+    "SO":  "Microsoft Windows NT 10.0.26220.0",
+    "Importacao":  "cmd.exe",
+    "PowerShell":  "5.1.26100.9587",
+    "Edicao":  "Desktop",
+    "Passou":  16,
+    "Falhou":  0,
+    "Total":  16,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+
+                                           ],
+                     "GruposSolicitados":  [
+
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "/nopausa: padrões do .ps1 (nenhum -Modo/-Interface injetado)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "L1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Executável do PowerShell iniciado por caminho ABSOLUTO canônico",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "/domestico /simular: sem duplicidade (Simulacao + Domestico)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "Último atalho de modo vence",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-Interface explícito vence /tecnico",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-Modo explícito vence /simular",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "/nopausa + -NaoPausar: sem parâmetro duplicado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-LogPath preservado: espaços, \u0026, parênteses e barra final",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-LogPath preservado: UNC com espaços",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-LogPath preservado: acentos, ^, % e !",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-LogPath preservado: pipe e sinais \u003c \u003e",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-Tarefas sem aspas (CMD separa na vírgula) =\u003e Diagnostico;Hora",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-Tarefas entre aspas preservado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "",
+                      "Tipo":  "Unitario",
+                      "Nome":  "-Tarefas sem aspas seguido de outro parâmetro",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "L2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Código de saída do .ps1 propagado pelo .bat (7), só em modo diagnóstico",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Launcher",
+                      "Id":  "L3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "pwsh.exe/powershell.exe plantados no PATH NÃO são executados pelo launcher",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

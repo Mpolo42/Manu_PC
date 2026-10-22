@@ -1,0 +1,22 @@
+DADOS FICTÍCIOS — Manutenção Windows 7.12.0 — ExecucaoOutraConta — 120x25
+ Manutenção Windows 7.12                                                       v7.12.0 · Interface técnica · Interativo
+ Windows 11 · PC-EXEMPLO · IP 192.168.0.10 · Administrador
+ Conta da sessão: EMPRESA\maria
+ Conta de execução: EMPRESA\suporte.admin
+ Domínio da máquina: empresa.exemplo | Autoridade da sessão: EMPRESA | Consulta AD: não feita
+ Segurança do dispositivo                             Consulta às 14:05 · há 3 min · válida até 14:35 · somente leitura
+ TPM 2.0              [OK]         Pronto para uso
+ Secure Boot          [OK]         Ativado
+ Certificados UEFI    [OK]         Atualizados (CA 2023)
+ Políticas de perfis                                          Modo: avaliação · exclusão bloqueada (trava global ativa)
+ Local >180 dias: backup obrigatório · Seleção 364/270d: SEM BACKUP · AD >9m/Local >365: SEM BACKUP (só CLI/RMM)
+  1  Manutenção rápida                                       10  Configurações
+  2  Manutenção completa                                     11  Verificar e reparar o Windows
+  3  Limpar temporários                                      12  Atualizar certificados UEFI
+  4  Limpar navegadores                                          [BLOQUEADO] Desativado na configuração
+  5  Perfis inativos — políticas                             13  Perfis SEM BACKUP — seleção
+     [SÓ AVALIAÇÃO] Remoção bloqueada (+4: ver 7)                [SÓ AVALIAÇÃO] Remoção bloqueada (+2: ver 7)
+  6  Auditoria do sistema                                    14  Agendar reparo no próximo início
+  7  Atualizar diagnóstico / detalhes
+  8  Sincronizar data e hora
+  9  Simular operação                                         0  Sair

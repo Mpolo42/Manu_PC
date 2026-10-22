@@ -1,0 +1,628 @@
+{
+  "Suite": "Revisao7110",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "8C81D830B70C666E2D0C747B0B0379DDFBE83D7892DF002BDE0FFAC5F73BD33F",
+  "DataUtc": "2026-10-12T17:18:31.6106475Z",
+  "SO": "Microsoft Windows NT 10.0.26300.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "Passou": 73,
+  "Falhou": 0,
+  "Total": 73,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "R",
+      "P",
+      "V",
+      "A"
+    ],
+    "GruposSolicitados": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5",
+      "Q6",
+      "Q7",
+      "R",
+      "P",
+      "V",
+      "A"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.1",
+      "Tipo": "Reproducao",
+      "Nome": "Revalidação: ProfileImagePath do OUTRO SID ilegível (acesso negado) => fonte INCOMPLETA, aborto [INVENTARIO] citando a subchave; zero remoções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.2",
+      "Tipo": "Reproducao",
+      "Nome": "Revalidação: subchave do OUTRO SID sem ProfileImagePath (atributo ausente) => associação DESCONHECIDA não prova unicidade: aborto, zero remoções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.3",
+      "Tipo": "Positivo",
+      "Nome": "Controle: as duas subchaves legíveis, caminhos DISTINTOS => revalidação aprovada e uma remoção (espião)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.4",
+      "Tipo": "Regressao",
+      "Nome": "Duas subchaves LEGÍVEIS apontando para a MESMA pasta => aborto [INVENTARIO_AMBIGUO], zero remoções (contrato da 7.10 preservado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.5",
+      "Tipo": "Reproducao",
+      "Nome": "Avaliação: subchave ilegível => Read-ProfileListRegistro devolve Completo=$false com a falha (SID e motivo) e o alvo NÃO é autorizado (inventário incompleto)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.6",
+      "Tipo": "Reproducao",
+      "Nome": "Avaliação: atributo AUSENTE noutra subchave (fonte lida por inteiro) => o alvo fica Inconsistente [INVENTARIO_ASSOCIACAO_DESCONHECIDA], nunca Autorizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.7",
+      "Tipo": "Reproducao",
+      "Nome": "Contrato comum (puro): entrada do ProfileList SEM caminho conhecido não é descartada pelo filtro do alvo => Integro=$false; com o caminho conhecido e distinto => Integro=$true",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q1.8",
+      "Tipo": "Regressao",
+      "Nome": "Fontes indisponíveis na revalidação (provedor de perfis falha na releitura) => aborto [INVENTARIO_INCOMPLETO]; nenhuma outra regra vira alternativa",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.1",
+      "Tipo": "Reproducao",
+      "Nome": "Releitura da integridade vê Loaded=TRUE (mesmo SID e caminho) => a decisão antiga é inválida: aborto [PERFIL_ALTERADO], zero remoções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.2",
+      "Tipo": "Reproducao",
+      "Nome": "Releitura vê último uso ONTEM => a decisão Local364 de 400 dias não se sustenta: aborto, sem trocar de ramo; zero remoções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.3",
+      "Tipo": "Reproducao",
+      "Nome": "Releitura com data de último uso NULA ou no FUTURO => aborto (data inválida), zero remoções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.4",
+      "Tipo": "Regressao",
+      "Nome": "Releitura com Special=TRUE ou caminho NOVO => o contrato comum já bloqueia (Especial / alvo ausente); zero remoções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.5",
+      "Tipo": "Reproducao",
+      "Nome": "Perfil ESTÁVEL: a revalidação aprova e devolve ao executor a fotografia ATUAL (a da última releitura), nunca a da primeira leitura",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.6",
+      "Tipo": "Reproducao",
+      "Nome": "Executor: a revalidação aprova, mas a ÚLTIMA leitura do executor (antes do mecanismo) vê Loaded=TRUE => mecanismo e fallback NÃO chamados; Efeito não iniciado; ação Abortado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.7",
+      "Tipo": "Positivo",
+      "Nome": "Controle do executor: última leitura IGUAL à da revalidação => uma remoção (espião) e pós-condição confirmada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q2.8",
+      "Tipo": "Contrato",
+      "Nome": "Comparação PURA das fotografias (Get-DivergenciasPerfilAtual): igual => nada; Loaded, Special, LastUseTime, SID e caminho diferentes => cada campo citado; data nula/futura => citada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.1",
+      "Tipo": "Reproducao",
+      "Nome": "Única réplica com tipo DESCONHECIDO (RODC=$null), busca vazia => Indeterminado, ForaAD=$false, código PRESENCA_TIPO_REPLICA_DESCONHECIDO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.2",
+      "Tipo": "Reproducao",
+      "Nome": "Gravável comprovada + réplica de tipo desconhecido, ambas vazias => a desconhecida NÃO some da cobertura: Indeterminado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.3",
+      "Tipo": "Reproducao",
+      "Nome": "Tipo MALFORMADO (texto \"false\", número 0) não é \"gravável comprovado\" => Indeterminado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.4",
+      "Tipo": "Regressao",
+      "Nome": "Réplica de tipo desconhecido que DEVOLVE o objeto => Presente (a prova positiva vale qualquer que seja o tipo)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.5",
+      "Tipo": "Positivo",
+      "Nome": "Controle: duas réplicas GRAVÁVEIS comprovadas (RODC=$false), ambas vazias => AusenteComprovado com cobertura completa",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.6",
+      "Tipo": "Regressao",
+      "Nome": "RODC CONHECIDO (=$true) continua fora da cobertura exigida: gravável vazia + RODC => AusenteComprovado; gravável com falha => não comprovado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.7",
+      "Tipo": "Reproducao",
+      "Nome": "Ponta a ponta (seleção): única réplica de tipo desconhecido e busca vazia => presença Indeterminada, privilégio CONSULTADO (não dispensado) e perfil de 300 dias NÃO autorizado pelo ramo 270",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q3.8",
+      "Tipo": "Contrato",
+      "Nome": "Produtor (Get-TopologiaDominioAD): falha ao ler msDS-isRODC é REGISTRADA por réplica (ErroTipo) e nos erros da descoberta — nunca engolida em silêncio",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q4.1",
+      "Tipo": "Reproducao",
+      "Nome": "Conta JÁ AUSENTE (zero chamadas ao efeito): ação \"Já ausente\", 0 removidos e 1 já ausente no plano; módulo sem efeito confirmado; métricas da sessão 0 contas removidas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q4.2",
+      "Tipo": "Reproducao",
+      "Nome": "Já ausente nos TRÊS formatos: JSON (contadores e métricas), HTML (grupo jaausente, texto próprio) e console (resumo de efeitos) coerentes; sucesso idempotente preservado (SUCESSO, código 0)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q4.3",
+      "Tipo": "Positivo",
+      "Nome": "Controle: remoção EFETIVA (uma chamada ao efeito) => 1 removido, 1 conta removida, efeito Confirmado, SUCESSO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q4.4",
+      "Tipo": "Contrato",
+      "Nome": "Executor REAL: conta que já não existe => retorno $true ([bool]), ação tipada JaAusente, Efeito NÃO iniciado, pós-condição Confirmada (contrato idempotente inalterado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q4.5",
+      "Tipo": "Reproducao",
+      "Nome": "Desfecho (puro): tipado JaAusente => \"Já ausente\"; tipado com Efeito Falhou e pós-condição confirmada => \"Ausente (efeito não confirmado)\"; executor LEGADO sem tipo + pós-condição => \"Removido\" (adaptador)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q5.1",
+      "Tipo": "Reproducao",
+      "Nome": "Consulta AD PARCIAL com alvo \"Erro (etapa Efeito)\" (pós-condição não confirmada) => NÃO diz \"perfis preservados\": efeito/preservação NÃO confirmados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q5.2",
+      "Tipo": "Regressao",
+      "Nome": "Consulta PARCIAL sem nenhum alvo executado, ou só com abortos ANTES do efeito => \"perfis preservados\" (exato)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q5.3",
+      "Tipo": "Regressao",
+      "Nome": "Consulta PARCIAL com 1 removido e 1 indeterminado (QA-08 da 7.8) => \"1 removido\" e o não confirmado preservado — texto da 7.8 mantido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q5.4",
+      "Tipo": "Contrato",
+      "Nome": "Projeção central (Get-ProjecaoAlvoExclusao): cada ação recebe categoria, efeito, preservação, natureza e atenção coerentes (tabela de 11 estados, inclusive campos faltantes)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q5.5",
+      "Tipo": "Regressao",
+      "Nome": "Projeção x funções antigas: grupo do HTML, texto do resultado e natureza das ações da 7.10.1 continuam IGUAIS (adaptador de rótulos legados)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q6.1",
+      "Tipo": "Reproducao",
+      "Nome": "Consulta RECENTE da seleção (opção 13) e estado legado nulo => o cabeçalho mostra a consulta (completa, com idade) e a FINALIDADE (presença no AD), coerente com o resumo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q6.2",
+      "Tipo": "Reproducao",
+      "Nome": "Política com consulta AD PARCIAL mais recente que a seleção => o cabeçalho mostra a da política (PARCIAL) com a finalidade ATIVIDADE no AD",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q6.3",
+      "Tipo": "Regressao",
+      "Nome": "Nenhuma consulta ao AD nesta execução => \"não feita\" (nada inferido)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q6.4",
+      "Tipo": "Reproducao",
+      "Nome": "Avaliação MAIS RECENTE sem AD e uma consulta anterior da seleção => o cabeçalho continua mostrando a última CONSULTA (com a idade), e o resumo diz que a última avaliação não consultou o AD",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q6.5",
+      "Tipo": "Contrato",
+      "Nome": "Detalhes (opção 7) usam o MESMO contexto do cabeçalho; o modelo da última consulta é PURO e o redesenho não chama coletores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q7.1",
+      "Tipo": "Reproducao",
+      "Nome": "-Quantidades abc -Cenarios Misto -SomenteInvariantes => código 2 (argumentos), NENHUM arquivo de medição publicado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q7.2",
+      "Tipo": "Reproducao",
+      "Nome": "Quantidade vazia, zero, overflow, lista MISTA, dígitos não ASCII; cenário inexistente ou vazio; repetições não positivas => cada um código 2 e nenhum arquivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q7.3",
+      "Tipo": "Positivo",
+      "Nome": "Controle: -Quantidades 10 -Cenarios Misto -SomenteInvariantes => código 0, um resultado com as travas aprovadas e o código medido registrado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "Q7.4",
+      "Tipo": "Reproducao",
+      "Nome": "Identidade do módulo medido no PACOTE: o hash vem do CORPO recalculado de cada região — corpo alterado com o cabeçalho preservado é DETECTADO (nunca aceito pelo cabeçalho)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R1",
+      "Tipo": "Reproducao",
+      "Nome": "TODOS os alvos abortados: código 4 e SUCESSO PARCIAL (legado), zero efeitos; o relatório diz \"EXECUÇÃO ENCERRADA\" (nunca \"OPERAÇÃO CONCLUÍDA\") e \"1 preservado\" no resumo de efeitos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R2",
+      "Tipo": "Reproducao",
+      "Nome": "Remoção confirmada: SUCESSO, código 0 e o MESMO cabeçalho neutro \"EXECUÇÃO ENCERRADA — SUCESSO\" (o status continua no cabeçalho e na linha Resultado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R3",
+      "Tipo": "Regressao",
+      "Nome": "Exceção do executor ANTES do resultado tipado: nada aprovado nem removido — ação \"Não removido (...)\", revalidação NaoRegistrada, 1 falha, módulo FALHOU sem efeito",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R4",
+      "Tipo": "Reproducao",
+      "Nome": "Menu Técnico e menu Doméstico: FIM DA ENTRADA (Read-Host $null) fecha o menu sem executar opção, sem erro e sem repetir a pergunta; o log registra o fim da entrada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R5",
+      "Tipo": "Reproducao",
+      "Nome": "Configurações (opção 10): fim da entrada no menu e em cada pergunta interna (itens 2, 5, 11 e 19) cancela SEM alterar nada, sem exceção e sem laço",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R6",
+      "Tipo": "Regressao",
+      "Nome": "Entrada válida continua valendo: \"７\" (largura total) é opção INVÁLIDA (nada executa) e \"0\" sai; submenu das políticas com fim da entrada volta (como ENTER)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R7",
+      "Tipo": "Reproducao",
+      "Nome": "Seletor sem backup e seleção de alvos: fim da entrada CANCELA (nada removido, nenhuma confirmação pedida) em vez de repetir a tela",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R8",
+      "Tipo": "Reproducao",
+      "Nome": "Alias legado TamanhoMaximoLogMB INVÁLIDO (\"abc\", 99999, 10.5, null) nunca vira o valor da chave canônica: LimiteDetalhamentoLogMB continua o padrão ([int] 10), com o erro de sempre",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "R9",
+      "Tipo": "Regressao",
+      "Nome": "Alias VÁLIDO preservado: só o alias (20) aplica 20 com o aviso de sempre; iguais (20/20) sem aviso de conflito; diferentes (20/30) => canônica no Interativo e ERRO no Corporativo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P1",
+      "Tipo": "Reproducao",
+      "Nome": "80x25 com JSON e HTML ligados: um indicador CURTO do relatório final continua visível (antes só aparecia com o rodapé completo); a tela cabe e as opções 0–14 continuam",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P2",
+      "Tipo": "Regressao",
+      "Nome": "80x25 com o relatório DESLIGADO: nenhum indicador novo ocupa linha; 120x40 mantém a linha completa do relatório (7.10)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P3",
+      "Tipo": "Reproducao",
+      "Nome": "HTML: resumo \"Efeitos desta execução\" (novos, já ausentes, preservados, desconhecidos); filtros por ATENÇÃO e por NATUREZA, com o grupo \"Já ausentes\"; linhas com data-natureza (valor fixo)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P4",
+      "Tipo": "Reproducao",
+      "Nome": "HTML: impressão completa e VOLTA dos detalhes (afterprint restaura os <details> que estavam fechados); o script continua fixo e autorizado pelo hash da CSP",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P5",
+      "Tipo": "Regressao",
+      "Nome": "HTML sem JavaScript: filtros ocultos (só com a classe js), todas as linhas visíveis; nome do alvo com marcação é ESCAPADO; impressão mostra todas as linhas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P6",
+      "Tipo": "Reproducao",
+      "Nome": "JSON: MetricasSessao.Efeitos (RemovidosNovos, JaAusentes, Preservados, Desconhecidos, Simulados) e cada alvo do histórico com a projeção (Categoria/Efeito/Preservacao); campos legados intactos; esquema 5",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "P7",
+      "Tipo": "Contrato",
+      "Nome": "README começa pela estrutura ATUAL: 39 regiões, nove exportações, 67 chaves e o índice Operação / Desenvolvimento / QA, antes de qualquer seção histórica",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "V1",
+      "Tipo": "Contrato",
+      "Nome": "As 424 funções da 7.10.1 existem (inclusive a ANINHADA New-DefNavegador e Confirm-PoliticaInativosAD); nenhuma removida ou renomeada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "V2",
+      "Tipo": "Contrato",
+      "Nome": "Funções da 7.10.1 alteradas = EXATAMENTE as declaradas para a 7.11.0 (e as das versões posteriores), cada uma com motivo; assinaturas alteradas só entre as declaradas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "V3",
+      "Tipo": "Contrato",
+      "Nome": "Funções NOVAS da 7.11.0 = exatamente as declaradas (auxiliares puros com contexto explícito); nenhuma removida (7.12.0: e as novas DECLARADAS por versões posteriores)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "V4",
+      "Tipo": "Contrato",
+      "Nome": "Constantes do módulo: alteradas e novas exatamente as declaradas para a 7.11.0; nenhuma removida",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "V5",
+      "Tipo": "Contrato",
+      "Nome": "Estrutura: os mesmos 39 arquivos da 7.10.1 na mesma ordem de carga; nenhuma parte dividida passa de 600 linhas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "V6",
+      "Tipo": "Contrato",
+      "Nome": "Inventário público: 9 exportações, 14 parâmetros, 21 tarefas, 11 códigos de saída, 67 chaves, opções 0–14 e Confirm-PoliticaInativosAD com a assinatura da 7.10.1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A1",
+      "Tipo": "Contrato",
+      "Nome": "Versão do pacote (7.11.0 ou posterior) COERENTE em todas as fontes: $Script:Versao, manifesto (ModuleVersion; ReleaseNotes -> CHANGELOG da versão, existente), .bat, .ps1 (.NOTES), config.json (_esquema) e config.schema.json; CHANGELOG-v7.11.0.md continua no pacote",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A2",
+      "Tipo": "Contrato",
+      "Nome": "Contrato público inalterado desde a 7.10.1 (Compare-Contrato -FalharEmQuebra, só por AST, quando a 7.10.1 está ao lado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A3",
+      "Tipo": "Contrato",
+      "Nome": "CHANGELOG-v7.11.0: Q1–Q7 com causa, correção e evidência; matriz pedido → implementação → teste → limite; mapa de funções; A01–A26; testes antigos alterados; resultados; controle negativo; medições; pacote; NÃO TESTADO; base 7.10.1 identificada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A4",
+      "Tipo": "Contrato",
+      "Nome": "README: título com a versão do pacote (7.11.0 ou posterior) e seção 0.7110 (antes da 0.7101) com as sete correções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A5",
+      "Tipo": "Contrato",
+      "Nome": "TESTES-MANUAIS: roteiro de laboratório da 7.11.0 (ProfileList com ACL negada, perfil carregado entre a avaliação e o efeito, RODC/tipo desconhecido, conta já ausente, EOF/console real, impressão) com critérios e NÃO TESTADO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A6",
+      "Tipo": "Contrato",
+      "Nome": "Gate: a suíte 7110 está na lista ÚNICA do gate (Test-RelatorioSuite)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A7",
+      "Tipo": "Contrato",
+      "Nome": "Medição ANTES desta rodada (Tests\\Medidas): o código da 7.10.1 (mesmo SHA-256), 4 cenários x 10/100/600/1000, travas aprovadas, nos dois motores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7110",
+      "Id": "A8",
+      "Tipo": "Contrato",
+      "Nome": "Inventário de pontos de mutação revisado para a 7.11.0 ou posterior (Tools\\pontos-de-mutacao.json): nenhuma mutação nova sem guarda",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

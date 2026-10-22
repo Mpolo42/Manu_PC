@@ -1,0 +1,192 @@
+﻿{
+    "Suite":  "Revisao7101",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "4C5125815DE888C85AA5683147C8F1C89FFDE0B12A76E6C700C1716574A2E697",
+    "DataUtc":  "2026-10-07T23:16:14.4209017Z",
+    "SO":  "Microsoft Windows NT 10.0.26300.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.9549",
+    "Edicao":  "Desktop",
+    "Passou":  4,
+    "Falhou":  16,
+    "Total":  20,
+    "Execucao":  {
+                     "Completa":  false,
+                     "GruposDisponiveis":  [
+                                               "M1",
+                                               "M2",
+                                               "M3",
+                                               "M4",
+                                               "V",
+                                               "A"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "M1",
+                                               "M2",
+                                               "M3",
+                                               "M4"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "ConvertFrom-TextoSelecao com \"３\", \"٣\", \"१-३\", 18 dígitos de largura total e \"1,３\": nenhuma exceção; parte não ASCII = \"não é número nem faixa\"",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "ConvertTo-InteiroNaFaixa (Configurações e \"D\u003cn\u003e\") com dígitos não ASCII devolve $null sem exceção; \"7\" ASCII continua 7",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Seletor sem backup: \"３\", \"D３\", \"D ٣\" e \"1-３\" =\u003e mensagem, SEM exceção; seleção e página mantidas (pré-seleção igual)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Seleção das políticas (tabela única): \"３\" =\u003e \"Entrada inválida\", SEM exceção; nada marcado; X cancela",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Configurações, item 5 (idade mínima): \"３\" =\u003e \"Valor inválido\", SEM exceção (a tela não roda sob proteção); valor anterior mantido",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.6",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Entrada ASCII inalterada: Configurações \"48\" grava 48; seletor \"D 1\" abre o detalhe; semântica do parser (lista, faixa, invertida, recorte, tudo-ou-nada) igual à da 7.10.0",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M1.7",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Nenhum \"\\d\"/\"\\D\" nos analisadores de entrada do operador (ConvertFrom-TextoSelecao, ConvertTo-InteiroNaFaixa, Show-SeletorSemBackup): só [0-9]",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M2.1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Filtro \"Exigem atenção\" do HTML: \"Erro (etapa X)\" e \"Não removido (...)\" =\u003e grupo atencao; o erro em SIMULAÇÃO continua no grupo simulado",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M2.2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Texto do resultado: \"Erro (etapa X)\" nunca vira \"Autorizado — não executado nesta etapa\" (diz que o efeito NÃO foi confirmado); \"Não removido\" aparece como tal; erro simulado = nada alterado",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M2.3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Natureza da etapa: plano com um alvo em \"Erro (etapa X)\" ou \"Não removido\" foi EXECUTADO (Real), nunca \"Leitura\"; erro em simulação = Simulada",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M2.4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Ponta a ponta: exceção na etapa Efeito de uma seleção REAL =\u003e no snapshot a etapa é Real; no HTML a linha do alvo está no grupo atencao; no console o alvo conta como falha/erro (não como \"preservado\")",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M2.5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Ações anteriores inalteradas: Removido, Simulado, Abortado, Falha e \"Abortado (simulação)\" com o mesmo grupo, texto e natureza da 7.10.0",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M3.1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Remove-LocalUser FALHA e a conta continua =\u003e etapa Efeito = Falhou com o motivo [CONTA] (nunca \"Concluido\"); pós-condição NaoConfirmada; ação Falha; retorno $false",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M3.2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Sem o cmdlet, \"net user /delete\" devolve erro =\u003e etapa Efeito = Falhou com o código; pós-condição NaoConfirmada",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M3.3",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Controle: comando conclui e a conta some =\u003e Efeito Concluido, pós-condição Confirmada, ação Removido, retorno $true",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M3.4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Comando falha mas a conta está AUSENTE depois =\u003e Efeito Falhou (o motivo fica) e a pós-condição INDEPENDENTE confirma a ausência, dizendo que foi apesar da falha",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M4.1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Operador DESMARCA A, confirma e a identidade muda (REPLANEJAR) =\u003e na nova tela A continua desmarcado (nunca remarcado em silêncio) e a mensagem diz por que voltou; zero remoções",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M4.2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Depois do REPLANEJAR o operador continua e confirma \"EXCLUIR 1\" =\u003e só L é removido; A (desmarcado antes) não é tocado",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M4.3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Item marcado que deixou de ser selecionável na nova avaliação (processo vivo) =\u003e desmarcado COM mensagem na tela; o resto da escolha continua",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao7101",
+                      "Id":  "M4.4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Limite do REPLANEJAR inalterado: mudança em TODAS as confirmações =\u003e 3 tentativas, depois \"Replanejar (limite)\" e módulo IGNORADO; nenhuma remoção",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

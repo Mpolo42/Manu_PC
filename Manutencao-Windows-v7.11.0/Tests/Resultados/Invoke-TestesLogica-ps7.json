@@ -1,0 +1,1420 @@
+{
+  "Suite": "Logica",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "C8B69A0C17B14DF98C5814ED5C5190E4305B3F6DBF1687EA6B107C379425816B",
+  "DataUtc": "2026-10-09T05:22:49.4490073Z",
+  "SO": "Microsoft Windows NT 10.0.26300.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "Passou": 175,
+  "Falhou": 0,
+  "Total": 175,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [],
+    "GruposSolicitados": []
+  },
+  "Casos": [
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SIMULADO nunca é Executado nem Realizado (mesmo com -Realizado $true)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Origem da solicitação registrada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Módulo legado CONCLUÍDO => Realizado (compatibilidade)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "FALHOU => Tentado, NÃO Realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Status textual legado preservado em $Script:Modulos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Novos estados aceitos (NÃO APLICÁVEL / PENDENTE REINICIALIZAÇÃO / EM EXECUÇÃO)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Hora solicitada PARCIAL => SUCESSO PARCIAL e código 4",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Módulo solicitado FALHOU => nunca SUCESSO, código ≠ 0",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Pendente de reinicialização (solicitado) => SUCESSO PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Módulo NÃO solicitado IGNORADO não rebaixa o resultado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "JSON obrigatório falhou => status ≠ SUCESSO e código ≠ 0",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Tarefas inválidas => código 7",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "364,99 dias NÃO excede 365",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Exatamente 365 dias NÃO excede",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "365 dias + 1 segundo EXCEDE",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "400 dias EXCEDE (código EXCEDIDA)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Data futura NUNCA comprova (DATA_FUTURA)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sem fonte NUNCA comprova (SEM_FONTE)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Uso nulo NUNCA comprova",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Fontes conflitantes: prevalece a mais recente (conservador)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Linha de base: conta local comum inativa é elegível (sem motivos)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Administrador direto => [ADMIN]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Grupo aninhado não expandido => [ADMIN_INDET]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Administrador também é protegido na política 365",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Perfil carregado => [CARREGADO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Usuário atual => [ATUAL]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sessão desconectada => [SESSAO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Conta de serviço (S-1-5-80) => [SERVICO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "RID 500 => [RID]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Conta usada por serviço/tarefa (por SID) => [DEPENDENCIA]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Inventário de dependências incompleto => [DEPENDENCIA_FONTE]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Trava Manual desligada => [TRAVA]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Política 365 desligada => [TRAVA]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Política 365 com relógio não validado => [RELOGIO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Perfil de domínio protegido no fluxo Manual => [DOMINIO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Perfil de domínio na política 365 SEM permissão => [DOMINIO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Perfil de domínio na política 365 COM permissão e sem privilégio no AD (verificado) => elegível (só o perfil local)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Exatamente 365 dias => [ABAIXO_LIMITE]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Perfil fora da raiz de perfis => [CAMINHO]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Mapa completo + ausência confirmada => Órfão local",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Mapa INCOMPLETO => Indeterminado (nunca órfão)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Consulta por SID com erro => Indeterminado (erro não é ausência)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Conta ainda existe pela consulta por SID => Indeterminado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SID S-1-12-1 => EntraID",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SID de outra autoridade S-1-5-21 => Domínio",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Zero processos do SID => objeto confiável com lista VAZIA (não $null)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Um processo do SID => listado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Falha ao enumerar processos => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Dono indeterminável de processo VIVO => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Processo que TERMINOU durante a consulta é ignorado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "GetOwnerSid com retorno ≠ 0 em processo vivo => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Resync 0 + fonte de rede => CONCLUÍDO/Realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Resync 0 + Local CMOS Clock => PARCIAL, não realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Resync ≠ 0 => PARCIAL (contrato 7.2.2: código 4)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "w32tm não iniciado => FALHOU",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Free-running System Clock não é fonte externa",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Provedor de integração de VM é fonte válida",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Auditoria: nenhuma chamada de resync, módulo NÃO APLICÁVEL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sem elevação: BLOQUEADO, nada executado, sem sucesso fictício",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Simulação: nada executado; flag Simulado sem Realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Simulação anterior NÃO impede a execução real posterior",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sintaxe documentada: /resync /rediscover (sem /force)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Mesmo RunId: sincronização NÃO é repetida",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Nova tentativa explícita executa de novo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Peers preservados por padrão (sem /config /manualpeerlist)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "GPO presente: peers NUNCA reescritos, mesmo com ReconfigurarPeersNTP",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ReconfigurarPeersNTP explícito sem GPO: peers configurados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Resync falhando (Hora solicitada) => PARCIAL, não realizado, código 4",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Resync 0 mas fonte posterior local => PARCIAL (sem OK falso)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Relógio civil retrocedendo: duração (Stopwatch) nunca negativa",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sincronização realizada nesta execução (recente) => confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sem sincronização e fonte local => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Perfil com último uso no futuro => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Fonte de rede configurada sem sincronização nem medição => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "TPM: CIM falhou e Get-Tpm falhou => ConsultaFalhou (NÃO Ausente)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "TPM: CIM sem instância => Ausente",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "TPM: CIM falhou mas Get-Tpm presente e pronto => reconciliado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "TPM 2.0 NÃO pronto => NaoPronto (2.0 sozinho não é conformidade)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "TPM 2.0 habilitado, ativo e pronto => Conforme",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "TPM 1.2 => VersaoNaoConforme",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Secure Boot desativado ≠ não suportado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Secure Boot sem privilégio => consulta NÃO realizada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Updated com máscara final 0x4000 => Atualizado (zero não é exigido)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "0x4100 => PendenteReinicio",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Evento 1800 atual => PendenteReinicio",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Evento 1802 => BloqueadoFirmware",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Evento 1803 => KEKOEMAusente",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Evento 1032 => BloqueadoBitLocker",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "UEFICA2023Error ≠ 0 => Erro",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CA 2023 presente no db, sem Updated => MigracaoIncompleta",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "AvailableUpdatesPolicy definido => gerenciado por política",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Nada iniciado => NaoIniciado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Já atualizado => CONCLUÍDO idempotente, nada gravado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Secure Boot desativado => BLOQUEADO, nada gravado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Tarefa Secure-Boot-Update ausente => BLOQUEADO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Gerenciado por GPO/Intune => NÃO APLICÁVEL, nada gravado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Em andamento => não reativado (PARCIAL, nada gravado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Firmware bloqueando (1802) => BLOQUEADO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "BitLocker sem senha de recuperação => BLOQUEADO, nada gravado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "BitLocker não verificável => BLOQUEADO (conservador)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Simulação => SIMULADO, nada gravado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Solicitação aceita: 0x5944 gravado UMA vez",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Solicitação aceita ≠ atualizado: PENDENTE REINICIALIZAÇÃO, não realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Confirmação após reinício (Updated) => CONCLUÍDO realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Revalidação imediata: AvailableUpdates ≠ 0 na hora de gravar => não reativa",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CHKDSK 0 => SemErros realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CHKDSK 1 => ErrosCorrigidos (não é falha)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CHKDSK 2 => limpeza do volume (não é falha)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CHKDSK 3 => PARCIAL com reparo offline pendente",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CHKDSK não iniciado => FALHOU",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "DISM 0 => CONCLUÍDO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "DISM 3010 => sucesso com reinicialização pendente",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "DISM 0x800F081F => origem de reparo não encontrada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "DISM 0x800F0906 => Windows Update/origem indisponível",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "DISM código desconhecido preserva o valor bruto",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Análise: limpeza recomendada = Yes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Análise: limpeza recomendada = No",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: linhas [SR] ANTERIORES à execução são ignoradas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: Cannot repair => CorrupcaoNaoCorrigida (PARCIAL)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: Repairing corrupted file => Corrigido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: sessão iniciada + Verify complete => SemViolacoes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: só \"Verify complete\" (sem início da sessão) => NÃO é SemViolacoes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: reparo pendente na saída => PENDENTE REINICIALIZAÇÃO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC: retorno 0 sem evidência no CBS => não é tratado como sucesso",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Auditoria: nenhum servicing executado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Simulação: nenhum servicing executado (CHKDSK /scan incluído)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sem elevação: BLOQUEADO, nada executado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Volume não NTFS: CHKDSK /scan NÃO APLICÁVEL, sem execução",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Volume exige reparo offline: DISM/SFC adiados e não executados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "CHKDSK usa o volume do Windows explícito com /scan",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ordem: CHKDSK -> RestoreHealth -> SFC -> Analyze",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Limpeza NÃO executada quando a análise não recomenda",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Nunca /ResetBase",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "DISM em inglês (/English) para interpretação estável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Limpeza executada quando recomendada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Política explícita \"sempre limpar\" é respeitada e justificada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "RestoreHealth 3010 => PENDENTE REINICIALIZAÇÃO, não realizado, código bruto preservado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Servicing com reinicialização pendente: RestoreHealth/SFC adiados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Falha ao iniciar processo => FALHOU com motivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "SFC correlacionado ao CBS desta execução => SemViolacoes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Política 365: backup NUNCA é chamado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Fluxo Manual: backup continua disponível e é chamado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Política 365 com operador presente: preserva, NUNCA encerra processo nem pergunta",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Fluxo Manual com operador: opção assistida de encerrar continua disponível",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Auditoria: levantamento sem nenhuma exclusão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Técnico: elegível removido SEM seleção individual, com política e 365 dias",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Conta sem perfil com LastLogon > 365 dias é tratada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Conta sem LastLogon NUNCA é removida (indeterminada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Relógio não validado: exclusão por idade BLOQUEADA",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Política desligada: BLOQUEADO sem tocar em nada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "7.4.0: trava global desligada BLOQUEIA a política mesmo com ExcluirInativos365SemBackup=true",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Sem elevação: BLOQUEADO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Falha de inventário de perfis: FALHOU e nenhuma exclusão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Novas tarefas corporativas são válidas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Tarefa com erro de digitação é rejeitada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ExclusaoUsuarios é recusada com orientação explícita",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ExclusaoUsuarios não mapeia para nenhum módulo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Tarefa inválida: código 7 ANTES de qualquer mudança no relógio",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Invoke-Main não devolve nada pelo pipeline",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Tarefas válidas: preparação (hora) roda depois da validação",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Publicação válida: arquivo comum, JSON válido, RunId correto, sem .tmp",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Destino é DIRETÓRIO: publicação recusada, nada movido para dentro, obrigatório falha",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Silencioso: o pipeline devolve EXATAMENTE um inteiro (texto vai por Write-Host)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Código devolvido = código no estado = 4 (Hora PARCIAL)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ProfileList AUSENTE => vínculo não comprovado, exclusão recusada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ProfileList ausente + resíduo pré-validado => aceito só nesse fluxo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ProfileList presente e coincidente => aceito",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "ProfileList aponta para OUTRO caminho => recusado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: C:\\Minha Pasta\\",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: C:\\Minha Pasta & Cia\\",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: \\\\servidor\\share com espaco\\logs",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: \\\\servidor\\share com espaco\\",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: C:\\Temp\\",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: Diagnostico,Hora",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Logica",
+      "Id": "",
+      "Tipo": "Unitario",
+      "Nome": "Ida e volta preserva: C:\\Pasta (2)\\Ações\\",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

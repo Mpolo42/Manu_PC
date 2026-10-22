@@ -1,0 +1,70 @@
+[ps7] novo Misto/10 exit=0 5s |   Misto                10 alvos: inventário 2,6 ms · avaliação 83,9 ms · modelo 3,1 ms · tela 26,9 ms · redesenho 11,9 ms · relatório 109,6 ms · JSON 33 KB · HTML 21 KB
+[ps7] base Misto/10 exit=0 6s |   Misto                10 alvos: inventário 3,1 ms · avaliação 95 ms · modelo 2,1 ms · tela 20,3 ms · redesenho 11,1 ms · relatório 105,7 ms · JSON 33 KB · HTML 21 KB
+[ps7] base Misto/100 exit=0 13s |   Misto               100 alvos: inventário 14,3 ms · avaliação 459,5 ms · modelo 18,3 ms · tela 93,6 ms · redesenho 30,4 ms · relatório 484,7 ms · JSON 260 KB · HTML 91 KB
+[ps7] novo Misto/100 exit=0 12s |   Misto               100 alvos: inventário 15,9 ms · avaliação 398,1 ms · modelo 17,1 ms · tela 83,9 ms · redesenho 18,9 ms · relatório 557,6 ms · JSON 260 KB · HTML 91 KB
+[ps7] novo Misto/600 exit=0 27s |   Misto               600 alvos: inventário 109,2 ms · avaliação 1015,2 ms · modelo 91,6 ms · tela 148 ms · redesenho 10 ms · relatório 1521,3 ms · JSON 1518 KB · HTML 479 KB
+[ps7] base Misto/600 exit=0 28s |   Misto               600 alvos: inventário 106,8 ms · avaliação 1095 ms · modelo 101,3 ms · tela 141,6 ms · redesenho 10,6 ms · relatório 1613,9 ms · JSON 1518 KB · HTML 479 KB
+[ps7] base Misto/1000 exit=0 44s |   Misto              1000 alvos: inventário 127,9 ms · avaliação 1919,4 ms · modelo 288 ms · tela 248 ms · redesenho 15,4 ms · relatório 2677,4 ms · JSON 2524 KB · HTML 789 KB
+[ps7] novo Misto/1000 exit=0 42s |   Misto              1000 alvos: inventário 155,4 ms · avaliação 1744,6 ms · modelo 262,4 ms · tela 234,2 ms · redesenho 14,5 ms · relatório 2704,7 ms · JSON 2524 KB · HTML 789 KB
+[ps7] novo Bloqueados/10 exit=0 4s |   Bloqueados           10 alvos: inventário 2,9 ms · avaliação 37,6 ms · modelo 3,3 ms · tela 24,9 ms · redesenho 10,7 ms
+[ps7] base Bloqueados/10 exit=0 4s |   Bloqueados           10 alvos: inventário 2,8 ms · avaliação 37,2 ms · modelo 1,9 ms · tela 27,9 ms · redesenho 11,1 ms
+[ps7] base Bloqueados/100 exit=0 7s |   Bloqueados          100 alvos: inventário 17 ms · avaliação 269,7 ms · modelo 10,3 ms · tela 198,2 ms · redesenho 19,9 ms
+[ps7] novo Bloqueados/100 exit=0 9s |   Bloqueados          100 alvos: inventário 20,7 ms · avaliação 418,8 ms · modelo 12,4 ms · tela 202,9 ms · redesenho 19,1 ms
+[ps7] novo Bloqueados/600 exit=0 18s |   Bloqueados          600 alvos: inventário 163,3 ms · avaliação 988,3 ms · modelo 25,6 ms · tela 366 ms · redesenho 9 ms
+[ps7] base Bloqueados/600 exit=0 18s |   Bloqueados          600 alvos: inventário 180,9 ms · avaliação 948,2 ms · modelo 33,7 ms · tela 405,7 ms · redesenho 9,7 ms
+[ps7] base Bloqueados/1000 exit=0 25s |   Bloqueados         1000 alvos: inventário 181,8 ms · avaliação 1495,4 ms · modelo 46,6 ms · tela 639,1 ms · redesenho 13,9 ms
+[ps7] novo Bloqueados/1000 exit=0 19s |   Bloqueados         1000 alvos: inventário 168,5 ms · avaliação 1067,7 ms · modelo 39,6 ms · tela 436,4 ms · redesenho 9,1 ms
+[ps7] novo Simulacao/10 exit=0 6s |   Simulacao            10 alvos: fluxo 192,5 ms (mín 182,9, máx 212,2) · relatório 117,3 ms · JSON 38 KB · HTML 22 KB
+[ps7] base Simulacao/10 exit=0 6s |   Simulacao            10 alvos: fluxo 233,4 ms (mín 201,2, máx 253,6) · relatório 133,3 ms · JSON 38 KB · HTML 22 KB
+[ps7] base Simulacao/100 exit=0 14s |   Simulacao           100 alvos: fluxo 1373,3 ms (mín 976,8, máx 1622,6) · relatório 358,1 ms · JSON 296 KB · HTML 95 KB
+[ps7] novo Simulacao/100 exit=0 14s |   Simulacao           100 alvos: fluxo 1296,6 ms (mín 925,1, máx 1584,4) · relatório 346,8 ms · JSON 296 KB · HTML 95 KB
+[ps7] novo Simulacao/600 exit=0 58s |   Simulacao           600 alvos: fluxo 6365 ms (mín 6197,5, máx 6530,2) · relatório 1985,3 ms · JSON 1728 KB · HTML 501 KB
+[ps7] base Simulacao/600 exit=0 58s |   Simulacao           600 alvos: fluxo 6416,3 ms (mín 6245,1, máx 6504,6) · relatório 1964,1 ms · JSON 1728 KB · HTML 501 KB
+[ps7] base Simulacao/1000 exit=0 116s |   Simulacao          1000 alvos: fluxo 14827,5 ms (mín 14785,4, máx 14903,5) · relatório 3344,9 ms · JSON 2874 KB · HTML 826 KB
+[ps7] novo Simulacao/1000 exit=0 119s |   Simulacao          1000 alvos: fluxo 15100,1 ms (mín 15002,2, máx 15253,3) · relatório 3512,4 ms · JSON 2874 KB · HTML 826 KB
+[ps7] novo EfeitosFicticios/10 exit=0 6s |   EfeitosFicticios     10 alvos: fluxo 192,4 ms (mín 180,8, máx 198,2) · relatório 114,9 ms · JSON 39 KB · HTML 23 KB
+[ps7] base EfeitosFicticios/10 exit=0 6s |   EfeitosFicticios     10 alvos: fluxo 198,5 ms (mín 179,5, máx 240,1) · relatório 122 ms · JSON 39 KB · HTML 23 KB
+[ps7] base EfeitosFicticios/100 exit=0 15s |   EfeitosFicticios    100 alvos: fluxo 1428,4 ms (mín 1035,5, máx 1853,4) · relatório 368,1 ms · JSON 305 KB · HTML 100 KB
+[ps7] novo EfeitosFicticios/100 exit=0 15s |   EfeitosFicticios    100 alvos: fluxo 1503,5 ms (mín 1096,3, máx 1762,7) · relatório 367 ms · JSON 305 KB · HTML 100 KB
+[ps7] novo EfeitosFicticios/600 exit=0 67s |   EfeitosFicticios    600 alvos: fluxo 7695,1 ms (mín 7667,8, máx 8006,3) · relatório 2052,9 ms · JSON 1783 KB · HTML 530 KB
+[ps7] base EfeitosFicticios/600 exit=0 67s |   EfeitosFicticios    600 alvos: fluxo 7745 ms (mín 7564,6, máx 8093,7) · relatório 2020,1 ms · JSON 1783 KB · HTML 530 KB
+[ps7] base EfeitosFicticios/1000 exit=0 143s |   EfeitosFicticios   1000 alvos: fluxo 19332,8 ms (mín 19165, máx 19375,5) · relatório 3592,2 ms · JSON 2965 KB · HTML 873 KB
+[ps7] novo EfeitosFicticios/1000 exit=0 145s |   EfeitosFicticios   1000 alvos: fluxo 19412,1 ms (mín 19342,6, máx 19687,1) · relatório 3628,9 ms · JSON 2965 KB · HTML 873 KB
+UNIÃO novo: 16 resultados -> C:\Users\sappi\OneDrive\Área de Trabalho\SCRIPS\Manutencao-Windows-v7.11.1\Tests\Medidas\medidas-v7.11.1-depois-ps7.json
+UNIÃO base: 16 resultados -> C:\Users\sappi\OneDrive\Área de Trabalho\SCRIPS\Manutencao-Windows-v7.11.1\Tests\Medidas\medidas-v7.11.0-antes-ps7.json
+FIM ps7 2026-10-10T12:23:52
+[ps51] novo Misto/10 exit=0 7s |   Misto                10 alvos: inventário 4,3 ms · avaliação 107,9 ms · modelo 4,4 ms · tela 40,4 ms · redesenho 20,3 ms · relatório 176,3 ms · JSON 71 KB · HTML 21 KB
+[ps51] base Misto/10 exit=0 7s |   Misto                10 alvos: inventário 4,8 ms · avaliação 107 ms · modelo 4 ms · tela 47 ms · redesenho 21 ms · relatório 183 ms · JSON 71 KB · HTML 21 KB
+[ps51] base Misto/100 exit=0 20s |   Misto               100 alvos: inventário 35,6 ms · avaliação 741,9 ms · modelo 19,4 ms · tela 162,9 ms · redesenho 30,5 ms · relatório 1221,3 ms · JSON 577 KB · HTML 91 KB
+[ps51] novo Misto/100 exit=0 19s |   Misto               100 alvos: inventário 31,4 ms · avaliação 634,6 ms · modelo 18,7 ms · tela 150,8 ms · redesenho 29 ms · relatório 1175,1 ms · JSON 577 KB · HTML 91 KB
+[ps51] novo Misto/600 exit=0 87s |   Misto               600 alvos: inventário 190,4 ms · avaliação 3994,3 ms · modelo 231,3 ms · tela 790,7 ms · redesenho 44,1 ms · relatório 6989,9 ms · JSON 3386 KB · HTML 479 KB
+[ps51] base Misto/600 exit=0 87s |   Misto               600 alvos: inventário 185,9 ms · avaliação 3951,8 ms · modelo 233,1 ms · tela 786,9 ms · redesenho 45,1 ms · relatório 7023,8 ms · JSON 3386 KB · HTML 479 KB
+[ps51] base Misto/1000 exit=0 145s |   Misto              1000 alvos: inventário 321 ms · avaliação 6750,7 ms · modelo 574,2 ms · tela 1319,9 ms · redesenho 60,2 ms · relatório 11861,3 ms · JSON 5633 KB · HTML 789 KB
+[ps51] novo Misto/1000 exit=0 143s |   Misto              1000 alvos: inventário 317,9 ms · avaliação 6687,6 ms · modelo 571,5 ms · tela 1296,8 ms · redesenho 57,9 ms · relatório 11631,4 ms · JSON 5633 KB · HTML 789 KB
+[ps51] novo Bloqueados/10 exit=0 5s |   Bloqueados           10 alvos: inventário 3,9 ms · avaliação 61,9 ms · modelo 6 ms · tela 55,2 ms · redesenho 22,2 ms
+[ps51] base Bloqueados/10 exit=0 5s |   Bloqueados           10 alvos: inventário 8,6 ms · avaliação 61,5 ms · modelo 5,3 ms · tela 54,5 ms · redesenho 21,6 ms
+[ps51] base Bloqueados/100 exit=0 10s |   Bloqueados          100 alvos: inventário 30,8 ms · avaliação 387,3 ms · modelo 14,5 ms · tela 289,2 ms · redesenho 22,9 ms
+[ps51] novo Bloqueados/100 exit=0 10s |   Bloqueados          100 alvos: inventário 31,1 ms · avaliação 390,1 ms · modelo 13 ms · tela 285,4 ms · redesenho 23 ms
+[ps51] novo Bloqueados/600 exit=0 36s |   Bloqueados          600 alvos: inventário 184,1 ms · avaliação 2383,3 ms · modelo 81,4 ms · tela 1619,9 ms · redesenho 31,4 ms
+[ps51] base Bloqueados/600 exit=0 37s |   Bloqueados          600 alvos: inventário 189,2 ms · avaliação 2417,9 ms · modelo 79,7 ms · tela 1620,2 ms · redesenho 31,1 ms
+[ps51] base Bloqueados/1000 exit=0 60s |   Bloqueados         1000 alvos: inventário 315,1 ms · avaliação 4252,8 ms · modelo 139,7 ms · tela 2749,7 ms · redesenho 36,4 ms
+[ps51] novo Bloqueados/1000 exit=0 59s |   Bloqueados         1000 alvos: inventário 323,2 ms · avaliação 4138,6 ms · modelo 139,2 ms · tela 2755,8 ms · redesenho 36,3 ms
+[ps51] novo Simulacao/10 exit=0 8s |   Simulacao            10 alvos: fluxo 320,4 ms (mín 303,2, máx 343,1) · relatório 207,4 ms · JSON 87 KB · HTML 22 KB
+[ps51] base Simulacao/10 exit=0 8s |   Simulacao            10 alvos: fluxo 325,5 ms (mín 320, máx 326,6) · relatório 202,7 ms · JSON 87 KB · HTML 22 KB
+[ps51] base Simulacao/100 exit=0 29s |   Simulacao           100 alvos: fluxo 2483,1 ms (mín 2478,6, máx 2546,4) · relatório 1416,9 ms · JSON 715 KB · HTML 95 KB
+[ps51] novo Simulacao/100 exit=0 29s |   Simulacao           100 alvos: fluxo 2497,4 ms (mín 2461,8, máx 2514,9) · relatório 1404,8 ms · JSON 715 KB · HTML 95 KB
+[ps51] novo Simulacao/600 exit=0 177s |   Simulacao           600 alvos: fluxo 19777,6 ms (mín 19495,2, máx 19830,4) · relatório 8490,7 ms · JSON 4204 KB · HTML 501 KB
+[ps51] base Simulacao/600 exit=0 177s |   Simulacao           600 alvos: fluxo 19806,3 ms (mín 19724,8, máx 19916,3) · relatório 8502,7 ms · JSON 4204 KB · HTML 501 KB
+[ps51] base Simulacao/1000 exit=0 336s |   Simulacao          1000 alvos: fluxo 39827,3 ms (mín 39548,3, máx 40198,3) · relatório 14659,6 ms · JSON 6995 KB · HTML 826 KB
+[ps51] novo Simulacao/1000 exit=0 338s |   Simulacao          1000 alvos: fluxo 40061,4 ms (mín 39652, máx 40585,3) · relatório 14633,4 ms · JSON 6995 KB · HTML 826 KB
+[ps51] novo EfeitosFicticios/10 exit=0 8s |   EfeitosFicticios     10 alvos: fluxo 331,4 ms (mín 327,4, máx 349,4) · relatório 214,3 ms · JSON 90 KB · HTML 23 KB
+[ps51] base EfeitosFicticios/10 exit=0 8s |   EfeitosFicticios     10 alvos: fluxo 342,8 ms (mín 320,4, máx 350,1) · relatório 205,7 ms · JSON 90 KB · HTML 23 KB
+[ps51] base EfeitosFicticios/100 exit=0 31s |   EfeitosFicticios    100 alvos: fluxo 2809,6 ms (mín 2722,2, máx 2823,7) · relatório 1483,7 ms · JSON 740 KB · HTML 100 KB
+[ps51] novo EfeitosFicticios/100 exit=0 31s |   EfeitosFicticios    100 alvos: fluxo 2669,4 ms (mín 2641, máx 2700) · relatório 1481,8 ms · JSON 740 KB · HTML 100 KB
+[ps51] novo EfeitosFicticios/600 exit=0 199s |   EfeitosFicticios    600 alvos: fluxo 22891,5 ms (mín 22741,7, máx 23038,8) · relatório 8947,3 ms · JSON 4351 KB · HTML 530 KB
+[ps51] base EfeitosFicticios/600 exit=0 199s |   EfeitosFicticios    600 alvos: fluxo 22877,3 ms (mín 22810,5, máx 22958,9) · relatório 9097,3 ms · JSON 4351 KB · HTML 530 KB
+[ps51] base EfeitosFicticios/1000 exit=0 412s |   EfeitosFicticios   1000 alvos: fluxo 52860,3 ms (mín 52531,6, máx 53325,1) · relatório 16340,2 ms · JSON 7240 KB · HTML 873 KB
+[ps51] novo EfeitosFicticios/1000 exit=0 498s |   EfeitosFicticios   1000 alvos: fluxo 51102 ms (mín 51059,4, máx 52351,7) · relatório 27853,8 ms · JSON 7240 KB · HTML 873 KB
+UNIÃO novo: 16 resultados -> C:\Users\sappi\OneDrive\Área de Trabalho\SCRIPS\Manutencao-Windows-v7.11.1\Tests\Medidas\medidas-v7.11.1-depois-ps51.json
+UNIÃO base: 16 resultados -> C:\Users\sappi\OneDrive\Área de Trabalho\SCRIPS\Manutencao-Windows-v7.11.1\Tests\Medidas\medidas-v7.11.0-antes-ps51.json
+FIM ps51 2026-10-10T13:17:35

@@ -1,0 +1,140 @@
+{
+  "Ferramenta": "Measure-Desempenho",
+  "VersaoFerramenta": "7.12.0",
+  "CodigoMedido": {
+    "Versao": "7.12.0",
+    "CodigoSha256": "8C81D830B70C666E2D0C747B0B0379DDFBE83D7892DF002BDE0FFAC5F73BD33F",
+    "Entrada": "Manutencao-Windows-v7.12.0",
+    "ArquivosModulo": {
+      "01-Identidade-Estado.ps1": "0E812F13F606334358AB741A0856A99550E43527DF20689F6C4136C6AE23DC97",
+      "02-Configuracao.ps1": "CF9612F5452F14C1388AED23B700BBF03AA652E3B396EC2058DF3F3729DC25AA",
+      "02b-Configuracao-Carga.ps1": "0F6AB0FE62C126AC8840993934CAB6710B4D531FDA83B2136F5773D49151099C",
+      "02c-Configuracao-Coerencia.ps1": "1702B8D745084DB70C54213636194ED3593FAADEA68B795AFB4BF3E3BCDBB729",
+      "03-Log-Relatorio.ps1": "35CF806E0D63CEBEB3699B36F05D66CEC9164D48DB4ECAB85EE9688721B109A1",
+      "04-Ambiente-Privilegios.ps1": "4CB2FB4C791745905EBC2573697B7C5A3F1700EA2EC9CAE49216B648839086D0",
+      "05-Seguranca-Caminhos.ps1": "80B44B58D1E3EA6BBB27D0ADE357EAA501CE2CD55177470B7BF05ED57694721B",
+      "06-Motor-Limpeza.ps1": "78D49A831AB9DC72F8AA032B14917CC524D802EF5DDAFDD811D053DBEE4E7854",
+      "07-Fallback-Perfil.ps1": "EFE7F9DB9D5BA070C2F056C9B48696E79F65D56A24A2170AE5B66BF6F04B1F6E",
+      "08-Limpeza.ps1": "6D917A2EDC5291F69696D62FB3AD65640B59772FC4371D272821D30C60C9A419",
+      "09-Identidade-Perfis.ps1": "9B1B9AD4FFE9824DECB4D60EBA2CDF2FB31ECF2EAD20E272C8842709DCE8E433",
+      "10-Selecao-Usuarios.ps1": "055F21EA68A847157D736059AEA1B4FCD3CBE8B687C4D87B69640ED2F1496A2A",
+      "10b-Politica-AD9Meses.ps1": "70EAB4679934618FA73424ED4E62A54228AB570FD4065275422EFA0975B2C4DB",
+      "10c-Decisao-Unica.ps1": "B3CF4EB4288D2EAD3188B5604AD794266AAAA010FB77FC62C6EBEBDE62A14222",
+      "10d-Backup-Perfil.ps1": "3839B4B02287CF1E138B16E857A0AB6ADD942DC730D9CED23044C1A063D2407C",
+      "10e-Executor-Exclusao.ps1": "E5B63EE79A4574242DE7DFA2B92BC9148DC59793EEBD5620AD7020C4136772BB",
+      "10f-Atalhos-Perfis.ps1": "CD29A33EC728F075E4F91D92C7DCA51B9287B79FF68F323FA786E93BA1E20D00",
+      "10g-Executor-Etapas.ps1": "C665DB824DADA46B5317F0A5C0607EAE8FBA86391A59E0E70151E0F652E084E6",
+      "10h-Resultado-Exclusao.ps1": "56F941A5852C65589F00C47CB55455ED1AD03F09DE9CB3C81BC5B583CD178D8D",
+      "11-Diagnostico.ps1": "B5CB0DE957690E791B4A55E7CFE9777EDFB63CD7BC9037BD91BF45270B9794BF",
+      "12-Data-Hora.ps1": "6221A92FD45AE1CCFEA0CB296AF0D6CDF107BDCABF40BBBBC6F00A727B69AB34",
+      "13-Orquestracao.ps1": "D0492F7AC0698622B448850D2606156048FC6361F37815D7978AF47232564CB6",
+      "14-Tela-Primitivas.ps1": "2699B281F8D8386D213B87B41AAE93A5A495E36D5000B03D40144BD04D147F2F",
+      "14b-Tela-Modelos.ps1": "B84B28857EAFE041F78099E195A9286FB545D59117D5D2E097EE5BE9E22B83AE",
+      "14c-Tela-Renderizadores.ps1": "02471DFA21F42E013364DD7B238486537ED498DB8D48C6597E081CF8E29E6708",
+      "14d-Tela-Console.ps1": "551DACA2ED10B7146F03DF9AD60D6386A0374EB316843736A81C08C48F9D6784",
+      "14e-Menus.ps1": "DE0C0C4387B38EB39EDD616B1A6A1B12184A2E8A3C22F49F5A5C9B7D44AAEEA9",
+      "14f-Tela-Configuracoes.ps1": "CCD6F1BEB7EB93F3214877442BAFF006A92FF4309B2F43B49B9D4857F288FE22",
+      "14g-Tela-Detalhes.ps1": "7D076439BEF77AF02BEDF183A24A8019AA71C36FD818CAAD41D0ADF1EC7BBADC",
+      "15-Corporativo.ps1": "4CD540AA802DA3632BD0E8D12C17B06016E0F93574179F2EBF210E55062687DF",
+      "16-Inicializacao.ps1": "E7B3E3F16874F3234299094F75B6CD519CF194A84B2C2D5B404009182D386880",
+      "17-PreVoo-Elevacao.ps1": "B5C08ADB89D4DDB88DA966262C6BE0B670FDB1F173983B2EB16916C2575DBC7E",
+      "18-Coleta-Paralela.ps1": "6F8BD9188064CDE89D1F8D950C140DC4365476DB8232921EED7AFAD5C91F632B",
+      "19-Telemetria.ps1": "AD2FA8452DB706BC030C31BD9072FB0BF442B178F01DCADC4C1BDCAA4DD4A326",
+      "20-Snapshot-Relatorio.ps1": "7ADB89E7550172363252E5E34E82C5639374D2DCA85561E621DA638E05A0D64F",
+      "20b-Relatorio-Renderizadores.ps1": "7FF8CD618EB0BC64C505FBFE0B1D67E53B04B5E69B95207277FA04F4FF21B5D0",
+      "21-Presenca-AD.ps1": "CFBDC7CA50BB5498529889393FED5CC4C410A18D7A29ADC72EFF17FD69122355",
+      "22-Inventario-Perfis.ps1": "31A485D6CFD98F510E8339D0342099A307135C38F68E13D7169F19106A7F7B0F",
+      "23-Selecao-SemBackup.ps1": "2AD9E215805A8140ADDBC34B727B519257135B6433A809338AECEA7780F20FFE"
+    },
+    "RegioesDivergentes": []
+  },
+  "Ambiente": {
+    "Edicao": "Core",
+    "PowerShell": "7.6.6",
+    "SO": "Microsoft Windows NT 10.0.26300.0",
+    "Processadores": 20,
+    "Processador": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "Bits64": true
+  },
+  "Repeticoes": 5,
+  "RepeticoesFluxo": 3,
+  "SomenteInvariantes": false,
+  "DataUtc": "2026-10-12T15:52:42.1949841Z",
+  "Observacao": "AD, perfis, contas e processos SIMULADOS (respostas instantâneas): custo local do processo, não de rede. Cenários conferidos pelas travas antes de medir.",
+  "Memoria": {
+    "Heap": "MemoriaKB de cada medida = variação APROXIMADA do heap gerenciado ([GC]::GetTotalMemory) depois de UMA execução — não é o pico do processo nem a memória nativa",
+    "PicoProcessoMB": 723.3,
+    "NotaPico": "pico do conjunto de trabalho (PeakWorkingSet64) do PROCESSO da medição inteiro (carga do código, todas as quantidades e cenários): limite superior, não o custo de um cenário"
+  },
+  "TetoQuantidades": "até 100000 alvos por quantidade: teto OPERACIONAL desta ferramenta (fixturas inteiras em memória e tempo de medição), não um limite funcional do produto",
+  "Etapas": "RelatorioSnapshot/RelatorioJson/RelatorioHtml: as três partes do Relatorio medidas à parte (mesmo snapshot fechado); EtapasMs: tempo INCLUSIVO numa execução instrumentada à parte (aninhadas contam nas duas)",
+  "Resultados": [
+    {
+      "Cenario": "Simulacao",
+      "Alvos": 1000,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 300,
+          "Ramo270ForaAD": 200,
+          "Preservados": 300,
+          "Bloqueados": 100,
+          "Omitidos": 100,
+          "Indeterminados": 0,
+          "PreSelecionados": 500,
+          "ContasComConsultaAD": 500,
+          "ConsultasAD": 3000.0
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 16932.9,
+        "MinMs": 16467.8,
+        "MaxMs": 17604.6,
+        "DesvioMs": 571.5,
+        "Execucoes": 3,
+        "MemoriaKB": 55148.0
+      },
+      "EtapasMs": {
+        "Coleta": 2236.5,
+        "Revalidacao": 12811.6,
+        "Decisao": 422.3,
+        "PosCondicao": 0.0
+      },
+      "Relatorio": {
+        "MedianaMs": 3914.4,
+        "MinMs": 3759.4,
+        "MaxMs": 3949.9,
+        "DesvioMs": 74.2,
+        "Execucoes": 5,
+        "MemoriaKB": 147271.0
+      },
+      "JsonKB": 2874.0,
+      "HtmlKB": 844.0,
+      "RelatorioSnapshot": {
+        "MedianaMs": 3213.2,
+        "MinMs": 3132.5,
+        "MaxMs": 3322.7,
+        "DesvioMs": 73.0,
+        "Execucoes": 5,
+        "MemoriaKB": 127581.0
+      },
+      "RelatorioJson": {
+        "MedianaMs": 35.8,
+        "MinMs": 29.6,
+        "MaxMs": 38.9,
+        "DesvioMs": 3.6,
+        "Execucoes": 5,
+        "MemoriaKB": 27043.0
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 345.5,
+        "MinMs": 343.9,
+        "MaxMs": 359.3,
+        "DesvioMs": 7.9,
+        "Execucoes": 5,
+        "MemoriaKB": 29388.0
+      }
+    }
+  ]
+}

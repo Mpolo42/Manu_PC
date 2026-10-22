@@ -1,0 +1,39 @@
+DADOS FICTÍCIOS — Manutenção Windows 7.12.0 — TodosConformes — 80x45
+ Manutenção Windows 7.12               v7.12.0 · Interface técnica · Interativo
+ Windows 11 · PC-EXEMPLO · IP 192.168.0.10 · Administrador
+ Conta (sessão e execução): PC-EXEMPLO\tecnico
+ Máquina: grupo de trabalho WORKGROUP | Autoridade: PC-EXEMPLO (conta local)
+ Segurança do dispositivo       Consulta às 14:05 · há 3 min · válida até 14:35
+ TPM 2.0           [OK]       Pronto para uso
+ Secure Boot       [OK]       Ativado
+ Certificados UEFI [OK]       Atualizados (CA 2023)
+ Disco C:          [INFO]     82,30 GB livres de 200,00 GB (41,2%)
+ Data e hora       [OK]       Sincronizado às 14:04 (a.ntp.exemplo)
+ Políticas de perfis  Modo: avaliação · exclusão bloqueada (trava global ativa)
+ Local >180 dias   Backup obrigatório  Backup precisa ser verificado
+ Seleção 364/270d  SEM BACKUP          270 dias exige fora do AD
+ AD >9m/Local >365 SEM BACKUP          só por CLI/RMM
+ Última avaliação: nenhuma nesta execução (opção 5)
+ Manutenção e diagnóstico
+  1  Manutenção rápida
+  2  Manutenção completa
+  3  Limpar temporários
+  4  Limpar navegadores
+  5  Perfis inativos — políticas
+     [SÓ AVALIAÇÃO] Avaliação disponível; remoção bloqueada (+4: ver 7)
+  6  Auditoria do sistema
+  7  Atualizar diagnóstico / detalhes
+  8  Sincronizar data e hora
+  9  Simular operação
+ Configuração e operações avançadas
+ 10  Configurações
+ 11  Verificar e reparar o Windows
+ 12  Atualizar certificados UEFI
+     [BLOQUEADO] Desativado na configuração
+ 13  Perfis SEM BACKUP — seleção
+     [SÓ AVALIAÇÃO] Avaliação disponível; remoção bloqueada (+2: ver 7)
+ 14  Agendar reparo no próximo início
+  0  Sair
+ Diagnóstico e evidências completos: opção 7 · Log:
+   Manutencao_Windows_2026-09-26_140500_EXEMPLO00001.log
+ Relatório final: desligado (opção 10, item 19)

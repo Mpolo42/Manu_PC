@@ -1,0 +1,162 @@
+{
+  "Suite": "Revisao7111",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "C8B69A0C17B14DF98C5814ED5C5190E4305B3F6DBF1687EA6B107C379425816B",
+  "DataUtc": "2026-10-10T14:18:14.1088289Z",
+  "SO": "Microsoft Windows NT 10.0.26220.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "Passou": 7,
+  "Falhou": 9,
+  "Total": 16,
+  "Execucao": {
+    "Completa": false,
+    "GruposDisponiveis": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5",
+      "V",
+      "A"
+    ],
+    "GruposSolicitados": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Revisao7111",
+      "Id": "D1.1",
+      "Tipo": "Reproducao",
+      "Nome": "Comparação pura: LastUseTime AUSENTE nas duas fotografias (demais campos iguais) => nenhuma divergência (a decisão se sustentou por outra fonte confiável)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D1.2",
+      "Tipo": "Regressao",
+      "Nome": "Comparação pura: o último uso que MUDA continua divergindo (presente->ausente, ausente->presente, ilegível, instante diferente, futuro) e Loaded/Special/SID/caminho também com LastUseTime ausente nas duas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D1.3",
+      "Tipo": "Reproducao",
+      "Nome": "Seleção sem backup: perfil LOCAL sem LastUseTime, autorizado pelo LastLogon (400 dias, ramo 364) => a revalidação aprova e o executor remove só o perfil (antes: aborto [PERFIL_ALTERADO] \"ausente ou inválido na releitura\" em toda execução)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D1.4",
+      "Tipo": "Reproducao",
+      "Nome": "Regra que remove a CONTA (Local >365 dias), perfil sem LastUseTime nas duas leituras: conta E perfil removidos, efeito concluído (antes: a conta saía e o perfil ficava — \"falha no efeito\" [PERFIL_ALTERADO])",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D1.5",
+      "Tipo": "Regressao",
+      "Nome": "Mesma regra: a última leitura passa a TER último uso (ontem) => a mudança observada continua invalidando: perfil NÃO removido, falha no efeito com [PERFIL_ALTERADO] (Q2 da 7.11.0 preservado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D2.1",
+      "Tipo": "Reproducao",
+      "Nome": "Executor: o perfil sumiu por completo (provedor, pasta e ProfileList) entre a seleção e a execução => sucesso idempotente JaAusente: retorno $true, efeito NÃO iniciado, pós-condição confirmada, zero remoções, nenhum alvo abortado",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D2.2",
+      "Tipo": "Regressao",
+      "Nome": "Perfil fora do provedor mas a PASTA continua (resíduo) => aborto como antes (\"perfil não existe mais\"), revalidação reprovada, zero remoções, pasta intacta",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D2.3",
+      "Tipo": "Regressao",
+      "Nome": "Regra que remove a CONTA: o perfil sumiu mas a CONTA local continua => não é \"já ausente\" (a conta ainda é alvo): aborto como antes, nada removido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D2.4",
+      "Tipo": "Reproducao",
+      "Nome": "Regra que remove a CONTA: perfil E conta já não existiam => JaAusente (pós-condição completa, inclusive a conta), sem efeito e sem aborto",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D2.5",
+      "Tipo": "Reproducao",
+      "Nome": "Ponta a ponta (opção 13): o perfil some DEPOIS de \"EXCLUIR 1\" => alvo \"Já ausente\", módulo CONCLUÍDO com \"já ausentes=1\" e sem efeito novo, nenhum abortado, SUCESSO (código 0); console e HTML coerentes",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D3.1",
+      "Tipo": "Regressao",
+      "Nome": "Seleção com remoções efetivas: texto do módulo de sempre (\"removidos=2; abortados=0; falhas=0; simulados=0\"), sem sufixos; a linha da seleção no console não fala em \"já ausentes\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D4.1",
+      "Tipo": "Reproducao",
+      "Nome": "Get-TextoEstadoItem: \"Já ausente\", \"Ausente (efeito não confirmado)\", \"Erro (etapa X)\", \"Erro (simulação, etapa X)\" e \"Não removido (...)\" têm rótulo PRÓPRIO — nunca \"AUTORIZADO\" (o estado da avaliação)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D4.2",
+      "Tipo": "Regressao",
+      "Nome": "Rótulos de sempre inalterados: Removido, Simulado, Abortado (inclusive na simulação), Falha (...) e os estados sem ação (AUTORIZADO, NÃO AUTORIZADO, BLOQUEADO, INDETERMINADO, PRESERVADO)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D4.3",
+      "Tipo": "Reproducao",
+      "Nome": "Tabela renderizada a 80 colunas: o alvo com \"Erro (etapa Efeito)\" mostra ERRO (não AUTORIZADO), o \"Já ausente\" mostra JÁ AUSENTE e nenhuma linha passa da largura",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D5.1",
+      "Tipo": "Reproducao",
+      "Nome": "Execução real: relatório HTML ANTIGO da ferramenta (Manutencao_Windows_<RunId>.html) e sobras .tmp de publicação antiga entram na retenção como o log e o JSON (antes ficavam para sempre na pasta de log)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao7111",
+      "Id": "D5.2",
+      "Tipo": "Regressao",
+      "Nome": "Retenção de sempre: log e JSON antigos removidos; HTML RECENTE e arquivos de terceiros (outro nome, outro prefixo, outra extensão) preservados; Simulação e Auditoria não apagam nada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+DADOS FICTÍCIOS — detalhes da opção 7 — UefiAguardandoReinicio
+
+ Detalhes do diagnóstico
+ Sistema          Windows 11 build 26100 — Microsoft Windows 11 Pro
+ Conta da sessão  PC-EXEMPLO\tecnico | sessão 1, console, ativa | origem WTS da sessão do processo
+ Conta de execução PC-EXEMPLO\tecnico | SID S-1-5-21-1000-2000-3000-1001 | origem token do processo
+                  identidade coletada em 26/09/2026 14:05:00 (atualizada pela opção 7)
+ Endereços IP     192.168.0.10 (Ethernet, gateway padrão)
+ Domínio da máquina grupo de trabalho WORKGROUP
+ Autoridade da sessão PC-EXEMPLO (conta local)
+ Relatório final  desligado — ligue na opção 10 (item 19, só nesta sessão), em
+                  GerarRelatorioJson/GerarRelatorioHtml ou com -RelatorioJson/-RelatorioHtml
+ Opção 5          [SÓ AVALIAÇÃO] Avaliação disponível; remoção bloqueada · trava global ativa ·
+                  regra desligada · backup não configurado · trava
+ Opção 13         [SÓ AVALIAÇÃO] Avaliação disponível; remoção bloqueada · trava global ativa ·
+                  trava
+ Opção 13 travas  [TRAVA] trava global ativa (ExcluirContasLocais=false) — nenhuma exclusão em
+                  nenhuma política | [TRAVA] política AD >9 meses desligada
+                  (PermitirPoliticaAD9Meses=false) | [DOMINIO] perfil de conta de domínio
+                  (PermitirRemoverPerfilDominio=false)
+ Coleta           26/09/2026 14:05:00 (UTC 17:05:00) | há 3 min | rodada 1 | origem Preparacao
+ Situação         Consulta às 14:05 · há 3 min · válida até 14:35 · somente leitura
+ Fontes           TPM = Consultada | Secure Boot = Consultada | Certificados UEFI = Consultada |
+                  Disco C: = Consultada
+
+ Segurança do dispositivo         Consulta às 14:05 · há 3 min · válida até 14:35 · somente leitura
+ TPM 2.0              [OK]         Pronto para uso
+ Secure Boot          [OK]         Ativado
+ Certificados UEFI    [PENDENTE]   Aguardando reinício
+ Disco C:             [INFO]       82,30 GB livres de 200,00 GB (41,2%)
+ Data e hora          [OK]         Sincronizado às 14:04 (a.ntp.exemplo)
+ TPM              consulta realizada | resultado Conforme | presente sim | versão 2.0, 0, 1.59 |
+                  habilitado sim | ativado sim | pronto sim
+ Secure Boot      consulta realizada | resultado Ativo
+ Certificados     consulta realizada | resultado PendenteReinicio | UEFICA2023Status InProgress |
+                  AvailableUpdates 0x4100 | política não | tarefa Secure-Boot-Update existe
+                  último evento 1800 (Reinicio) | eventos desde o boot: 1800
+ Log completo     (linha abaixo)
+   C:\ProgramData\Manutencao-Windows\Logs\Manutencao_Windows_2026-09-26_140500_EXEMPLO00001.log
+ Observação       Esta opção só consulta. Certificados UEFI só são alterados pela opção 12.

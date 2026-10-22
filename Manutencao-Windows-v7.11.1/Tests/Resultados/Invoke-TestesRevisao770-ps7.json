@@ -1,0 +1,202 @@
+{
+  "Suite": "Revisao770",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "8CFF8A61D19DAFEFA8FEA594F569A8153A721BFCE82A7B3F02BC3A45602A0CBD",
+  "DataUtc": "2026-10-10T14:30:42.1063766Z",
+  "SO": "Microsoft Windows NT 10.0.26220.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.6.6",
+  "Edicao": "Core",
+  "Passou": 21,
+  "Falhou": 0,
+  "Total": 21,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "B",
+      "T",
+      "P",
+      "R",
+      "O",
+      "V"
+    ],
+    "GruposSolicitados": [
+      "B",
+      "T",
+      "P",
+      "R",
+      "O",
+      "V"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Revisao770",
+      "Id": "B1",
+      "Tipo": "Reproducao",
+      "Nome": "Bundle: um único .psm1 com uma região por arquivo de origem, na ordem, cada uma com o SHA-256 que declara (e igual à fonte, quando há fonte); FileList = psd1 + psm1; sem Privado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "B2",
+      "Tipo": "Reproducao",
+      "Nome": "Bundle adulterado (uma linha a mais numa região): a conferência acusa a região e o Test-Pacote REAL reprova o grupo MODULO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "B3",
+      "Tipo": "Reproducao",
+      "Nome": "Módulo empacotado importado de verdade (processo filho): 9 exportadas; raiz do módulo = pasta do manifesto; raiz do aplicativo = pasta da entrada; código verificado = entrada + manifesto + .psm1 (nunca só a entrada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "B4",
+      "Tipo": "Reproducao",
+      "Nome": "Assinatura exigida no módulo empacotado: o .psm1 com assinatura inválida REPROVA (a verificação cobre o módulo, não só a entrada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "B5",
+      "Tipo": "Reproducao",
+      "Nome": "Harness: o .psm1 empacotado é carregado pelo PARSER (GetScriptBlock), nunca por dot-source do caminho (o Windows abriria o arquivo no programa associado); $PSScriptRoot = pasta do módulo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "B6",
+      "Tipo": "Contrato",
+      "Nome": "Parser: New-Pacote monta o pacote (bundle conferido) e roda Test-Pacote, assinatura, SUÍTES, manifesto e ZIP sobre o pacote MONTADO; a fonte não é assinada nem testada no lugar do pacote",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "T1",
+      "Tipo": "Reproducao",
+      "Nome": "Exceção na manutenção com a trava adquirida: a trava é liberada ANTES do envio da telemetria (um coletor lento não segura outra execução)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "T2",
+      "Tipo": "Reproducao",
+      "Nome": "Prazo padrão da telemetria: 2 s (esquema, padrão interno, config.json entregue e config.schema.json); faixa 1–30 mantida",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "T3",
+      "Tipo": "Contrato",
+      "Nome": "Parser: no finally da entrada, Exit-BloqueioManutencao vem antes de Send-TelemetriaManutencao",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "P1",
+      "Tipo": "Reproducao",
+      "Nome": "Três suítes em Pester 3.4.0: runner chama Invoke-SuitePester com o .Tests.ps1; cada Test-Caso está num It; nenhum exit no arquivo do Pester",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "P2",
+      "Tipo": "Reproducao",
+      "Nome": "Runner Pester: um caso que falha => código 1; relatório do harness com os dois casos (1 FAIL) e coerente com o Pester",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "P3",
+      "Tipo": "Reproducao",
+      "Nome": "Runner Pester: tudo passa no Pester mas o harness acusa violação da sandbox FORA de caso => incoerência e código 1",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "P4",
+      "Tipo": "Reproducao",
+      "Nome": "Contrato das suítes em Pester: o SHA-256 cobre runner + .Tests.ps1 (mudar só o .Tests.ps1 muda o hash); casos literais do .Tests.ps1 entram na conferência",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "R1",
+      "Tipo": "Reproducao",
+      "Nome": "Relatório consolidado: NUnit 2.5 e JUnit gerados dos JSON do gate (2 suítes x 2 edições), XML válido com caracteres especiais, totais e falhas coerentes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "R2",
+      "Tipo": "Reproducao",
+      "Nome": "Relatório consolidado adulterado (falha inventada / caso removido) ou XML estranho na pasta: a validação do gate reprova",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "R3",
+      "Tipo": "Contrato",
+      "Nome": "Sem dados pessoais no relatório consolidado: nenhum nome de computador, usuário ou caminho local",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "O1",
+      "Tipo": "Reproducao",
+      "Nome": "Parser: nenhuma suíte do gate (runner e .Tests.ps1) achata a tela (Get-TextoLinhaTela, -join sobre .T) nem junta a saída do console (6>&1, *>&1, Start-Transcript, SetOut); só Tests\\TelaObjetos.ps1 lê o fluxo de informação",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "O2",
+      "Tipo": "Reproducao",
+      "Nome": "Pacote sem capturas de tela: Tests\\Transcricoes ausente; ferramentas de captura (Invoke-CapturaConsole, Invoke-CapturaWindowsTerminal, Invoke-CapturaTelas750, Show-FixturasPainel) ausentes e não referenciadas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "O3",
+      "Tipo": "Unitario",
+      "Nome": "Auxiliares de objetos: conta quebrada em pedaços (aceita) x cortada (recusada); campo com linha de continuação; opção pela estrutura número/\"  \"/rótulo; bordas e margem da linha",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "O4",
+      "Tipo": "Reproducao",
+      "Nome": "Registros de console como objetos: cada Write-Host é um registro (texto, cor, sem quebra); nada é juntado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao770",
+      "Id": "V1",
+      "Tipo": "Contrato",
+      "Nome": "PARIDADE com a 7.6.0: toda função da 7.6.0 existe e tem o MESMO texto, salvo as alterações declaradas (e justificadas) nesta suíte",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

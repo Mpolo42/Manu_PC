@@ -1,0 +1,203 @@
+{
+  "Ferramenta": "Measure-Desempenho",
+  "Versao": "7.9.0",
+  "Edicao": "Core",
+  "PowerShell": "7.6.6",
+  "Repeticoes": 5,
+  "DataUtc": "2026-10-05T14:11:03.9674836Z",
+  "Observacao": "AD, perfis, contas e processos SIMULADOS (respostas instantâneas): custo local do processo, não de rede.",
+  "Resultados": [
+    {
+      "Alvos": 10,
+      "Inventario": {
+        "MedianaMs": 2.5,
+        "MinMs": 2.3,
+        "MaxMs": 3.9,
+        "DesvioMs": 0.7,
+        "MemoriaKB": 2714.0
+      },
+      "Avaliacao": {
+        "MedianaMs": 32.5,
+        "MinMs": 24.2,
+        "MaxMs": 47.7,
+        "DesvioMs": 10.1,
+        "MemoriaKB": 6313.0
+      },
+      "Elegiveis": 0,
+      "Modelo": {
+        "MedianaMs": 2.4,
+        "MinMs": 2.0,
+        "MaxMs": 2.6,
+        "DesvioMs": 0.3,
+        "MemoriaKB": 2990.0
+      },
+      "Tela": {
+        "MedianaMs": 29.6,
+        "MinMs": 27.3,
+        "MaxMs": 37.3,
+        "DesvioMs": 3.9,
+        "MemoriaKB": 5472.0
+      },
+      "Redesenho": {
+        "MedianaMs": 9.9,
+        "MinMs": 8.8,
+        "MaxMs": 11.8,
+        "DesvioMs": 1.3,
+        "MemoriaKB": 5429.0
+      },
+      "Relatorio": {
+        "MedianaMs": 133.9,
+        "MinMs": 126.3,
+        "MaxMs": 145.5,
+        "DesvioMs": 7.5,
+        "MemoriaKB": 10479.0
+      },
+      "JsonKB": 33.0,
+      "HtmlKB": 28.0
+    },
+    {
+      "Alvos": 100,
+      "Inventario": {
+        "MedianaMs": 19.5,
+        "MinMs": 17.2,
+        "MaxMs": 21.7,
+        "DesvioMs": 1.8,
+        "MemoriaKB": 9572.0
+      },
+      "Avaliacao": {
+        "MedianaMs": 268.3,
+        "MinMs": 252.1,
+        "MaxMs": 272.6,
+        "DesvioMs": 7.9,
+        "MemoriaKB": 6175.0
+      },
+      "Elegiveis": 0,
+      "Modelo": {
+        "MedianaMs": 12.8,
+        "MinMs": 10.9,
+        "MaxMs": 15.3,
+        "DesvioMs": 1.8,
+        "MemoriaKB": 6612.0
+      },
+      "Tela": {
+        "MedianaMs": 266.3,
+        "MinMs": 247.2,
+        "MaxMs": 300.3,
+        "DesvioMs": 21.3,
+        "MemoriaKB": 4298.0
+      },
+      "Redesenho": {
+        "MedianaMs": 8.6,
+        "MinMs": 7.8,
+        "MaxMs": 13.7,
+        "DesvioMs": 2.5,
+        "MemoriaKB": 6468.0
+      },
+      "Relatorio": {
+        "MedianaMs": 413.6,
+        "MinMs": 385.7,
+        "MaxMs": 472.1,
+        "DesvioMs": 31.8,
+        "MemoriaKB": 22124.0
+      },
+      "JsonKB": 265.0,
+      "HtmlKB": 181.0
+    },
+    {
+      "Alvos": 600,
+      "Inventario": {
+        "MedianaMs": 38.2,
+        "MinMs": 37.2,
+        "MaxMs": 42.0,
+        "DesvioMs": 1.9,
+        "MemoriaKB": 8791.0
+      },
+      "Avaliacao": {
+        "MedianaMs": 583.0,
+        "MinMs": 553.2,
+        "MaxMs": 612.6,
+        "DesvioMs": 21.8,
+        "MemoriaKB": 14476.0
+      },
+      "Elegiveis": 0,
+      "Modelo": {
+        "MedianaMs": 38.1,
+        "MinMs": 34.1,
+        "MaxMs": 38.7,
+        "DesvioMs": 2.1,
+        "MemoriaKB": 2086.0
+      },
+      "Tela": {
+        "MedianaMs": 593.6,
+        "MinMs": 574.9,
+        "MaxMs": 599.5,
+        "DesvioMs": 10.2,
+        "MemoriaKB": 4106.0
+      },
+      "Redesenho": {
+        "MedianaMs": 9.2,
+        "MinMs": 8.4,
+        "MaxMs": 10.3,
+        "DesvioMs": 0.7,
+        "MemoriaKB": 412.0
+      },
+      "Relatorio": {
+        "MedianaMs": 1572.5,
+        "MinMs": 1520.1,
+        "MaxMs": 1627.0,
+        "DesvioMs": 40.1,
+        "MemoriaKB": 97815.0
+      },
+      "JsonKB": 1551.0,
+      "HtmlKB": 1032.0
+    },
+    {
+      "Alvos": 1000,
+      "Inventario": {
+        "MedianaMs": 61.8,
+        "MinMs": 60.2,
+        "MaxMs": 63.3,
+        "DesvioMs": 1.3,
+        "MemoriaKB": 10722.0
+      },
+      "Avaliacao": {
+        "MedianaMs": 957.6,
+        "MinMs": 899.3,
+        "MaxMs": 1013.5,
+        "DesvioMs": 46.5,
+        "MemoriaKB": 27938.0
+      },
+      "Elegiveis": 0,
+      "Modelo": {
+        "MedianaMs": 71.9,
+        "MinMs": 67.2,
+        "MaxMs": 74.2,
+        "DesvioMs": 2.7,
+        "MemoriaKB": 2136.0
+      },
+      "Tela": {
+        "MedianaMs": 1022.8,
+        "MinMs": 996.8,
+        "MaxMs": 1096.0,
+        "DesvioMs": 38.4,
+        "MemoriaKB": 7038.0
+      },
+      "Redesenho": {
+        "MedianaMs": 11.7,
+        "MinMs": 11.1,
+        "MaxMs": 13.7,
+        "DesvioMs": 1.1,
+        "MemoriaKB": 5120.0
+      },
+      "Relatorio": {
+        "MedianaMs": 2644.5,
+        "MinMs": 2511.1,
+        "MaxMs": 2675.8,
+        "DesvioMs": 66.2,
+        "MemoriaKB": 165483.0
+      },
+      "JsonKB": 2579.0,
+      "HtmlKB": 1712.0
+    }
+  ]
+}

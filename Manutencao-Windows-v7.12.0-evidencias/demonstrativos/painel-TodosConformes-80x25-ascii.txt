@@ -1,0 +1,24 @@
+DADOS FICTÍCIOS (modo ASCII)
+ Manutenção Windows 7.12               v7.12.0 | Interface técnica | Interativo
+ Windows 11 | PC-EXEMPLO | IP 192.168.0.10 | Administrador
+ Conta (sessão e execução): PC-EXEMPLO\tecnico
+ Máquina: grupo de trabalho WORKGROUP | Autoridade: PC-EXEMPLO (conta local)
+ Segurança (há 3 min):  TPM [OK]  Secure Boot [OK]  UEFI [OK]
+ Políticas de perfis  Modo: avaliação | exclusão bloqueada (trava global ativa)
+ Local >180 dias: backup obrigatório | Seleção 364/270d: SEM BACKUP | AD
+   >9m/Local >365: SEM BACKUP (só CLI/RMM)
+  1  Manutenção rápida
+  2  Manutenção completa
+  3  Limpar temporários
+  4  Limpar navegadores
+  5  Perfis inativos - políticas [SÓ AVALIAÇÃO] Remoção bloqueada (+4: ver 7)
+  6  Auditoria do sistema
+  7  Atualizar diagnóstico / detalhes
+  8  Sincronizar data e hora
+  9  Simular operação
+ 10  Configurações
+ 11  Verificar e reparar o Windows
+ 12  Atualizar certificados UEFI [BLOQUEADO] Desativado na configuração
+ 13  Perfis SEM BACKUP - seleção [SÓ AVALIAÇÃO] Remoção bloqueada (+2: ver 7)
+ 14  Agendar reparo no próximo início
+  0  Sair

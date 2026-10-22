@@ -1,0 +1,170 @@
+﻿{
+    "Suite":  "RevisaoRc7",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "C8B69A0C17B14DF98C5814ED5C5190E4305B3F6DBF1687EA6B107C379425816B",
+    "DataUtc":  "2026-10-09T05:31:51.2964304Z",
+    "SO":  "Microsoft Windows NT 10.0.26300.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.9549",
+    "Edicao":  "Desktop",
+    "Passou":  18,
+    "Falhou":  0,
+    "Total":  18,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "Y1",
+                                               "Y2"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "Y1",
+                                               "Y2"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Linha 1: título (ciano) à esquerda e \"v\u003cversão\u003e · Interface técnica · \u003cmodo\u003e\" alinhado à margem direita",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Linha 2: \"Windows 11 · PC-EXEMPLO · Administrador\"; sem elevação =\u003e \"Sem elevação\" em amarelo; identidade SEM repetir o privilégio",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Separadores discretos: 3 linhas \"─\" (cabeçalho | segurança | menu | rodapé), cor apagada, largura útil; nenhuma na tela compacta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Painel: \"Segurança do dispositivo\" à esquerda e \"Consulta às HH:mm · há N min · válida até HH:mm · somente leitura\" terminando na margem direita",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Itens do painel como na proposta: \"TPM 2.0 [OK] Pronto para uso\", \"Secure Boot [OK] Ativado\", \"Certificados UEFI [PENDENTE] Aguardando reinício\"; opção 7 no rodapé",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.6",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Rótulos do menu da proposta (0–14), com a 13 descrevendo a política AD da rc6",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.7",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Cores do menu: números e rótulos na cor de leitura; só a 7 (consulta) em ciano; notas INTEIRAS na cor do estado, sob o item, com inicial maiúscula",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.8",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Duas colunas: \"0 Sair\" na altura da última linha da coluna esquerda (o 9 ou o subtítulo dele), à direita, como na proposta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.9",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Rodapé: \"Diagnóstico e evidências completos: opção 7 · Log: \u003cnome\u003e\" (sem o caminho completo)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.10",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Prompt do menu em ciano, na margem das demais linhas: \" Escolha uma opção: \"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.11",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Privilégio nunca omitido: nível compacto máximo (título/computador numa linha) e layout mínimo (30 colunas) mostram \"Administrador\"/\"Sem elevação\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.12",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Janela estreita (25 colunas, sem elevação): \"próximo início\" inteiro na mesma linha, com [ADM] em linha própria",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y1.13",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Tela da proposta a 120x40 (dados fictícios): mesma ordem de blocos, sem passar da largura e com todas as opções",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y2.1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Parser: msDS-isRODC (atributo CONSTRUÍDO) é pedido com RefreshCache antes da leitura — sem isso a marcação de RODC do relatório vinha sempre vazia",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y2.2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Modo silencioso inalterado: só o menu (sem cabeçalho, painel, separadores nem rodapé do log)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y2.3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Telas secundárias (configurações, menu doméstico) usam o mesmo cabeçalho: \"Interface técnica/doméstica\" e o privilégio na 2ª linha",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y2.4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Parser: o separador é função PURA declarada (Add-LinhaSeparadora em $Script:FuncoesPurasTela) e não usa ANSI",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "RevisaoRc7",
+                      "Id":  "Y2.5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Sonda do QA da rc5 (\"suíte reduzida\"): relatório com 1 PASS e contadores coerentes, validado em modo gate SEM contrato =\u003e reprovado; com dispensa explícita (-SemContrato) só o esquema é checado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}
