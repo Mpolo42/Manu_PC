@@ -1,0 +1,5 @@
+# O bash do Git nao aceita scripts com CRLF e o cmd.exe erra rotulos sem CRLF.
+*.sh  text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.cs  text eol=crlf
