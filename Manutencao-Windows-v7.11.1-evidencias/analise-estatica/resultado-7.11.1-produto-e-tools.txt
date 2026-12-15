@@ -1,1 +1,0 @@
-CPARAM 11-Diagnostico.ps1:645 Set-ItemProperty -Type (INEXISTENTE)

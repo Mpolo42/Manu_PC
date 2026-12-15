@@ -1,0 +1,443 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "manutencao-windows/8.0.0/config.schema.json",
+  "title": "Manutenção Windows Unificada 8.0.0 — config.json",
+  "description": "Gerado de $Script:Schema por Tools\\Export-EsquemaConfig.ps1. VersaoConfig ausente = formato anterior à 7.5 (exclusões bloqueadas [MIGRACAO]). Chave desconhecida = erro no modo Corporativo.",
+  "type": "object",
+  "properties": {
+    "AlvosConectividade": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "default": [
+        "outlook.office365.com:443",
+        "login.microsoftonline.com:443"
+      ]
+    },
+    "AtestarRecuperacaoBitLockerExterna": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "ColetaParalela": {
+      "type": "boolean",
+      "default": true
+    },
+    "ConfigurarNTPEmDominio": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "CriarBackupPerfil": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: nenhuma regra faz backup (7.3.4): o valor é ignorado"
+    },
+    "DestinoBackup": {
+      "type": "string",
+      "description": "caminho (sintaxe validada pelo script) | LEGADA: nenhuma regra faz backup (7.3.4): o destino é ignorado",
+      "default": "",
+      "deprecated": true
+    },
+    "DetalharItensNoLog": {
+      "type": "boolean",
+      "default": true
+    },
+    "DiasInatividade": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650,
+      "default": 180,
+      "deprecated": true,
+      "description": "LEGADA: a política Local >180 dias tem período FIXO (180 dias): o valor é ignorado"
+    },
+    "ExcluirContasLocais": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: a exclusão de perfis não tem mais trava global (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "ExcluirInativos365SemBackup": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: substituída por PermitirPoliticaLocal365 (VersaoConfig 2) | ARMA ou afeta operação destrutiva"
+    },
+    "ExecutarServicingNaManutencaoCompleta": {
+      "type": "boolean",
+      "default": true
+    },
+    "ExigirAssinaturaValida": {
+      "type": "boolean",
+      "default": false
+    },
+    "ExigirContaADDesabilitada": {
+      "type": "boolean",
+      "default": false
+    },
+    "ExigirRelatorioJsonNoCorporativo": {
+      "type": "boolean",
+      "default": false
+    },
+    "ForcarEncerramentoProcessos": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "GerarRelatorioHtml": {
+      "type": "boolean",
+      "default": true
+    },
+    "GerarRelatorioJson": {
+      "type": "boolean",
+      "default": false
+    },
+    "IdadeMinimaArquivoHoras": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8760,
+      "default": 0
+    },
+    "IgnorarNavegadoresEmUso": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimiteDesvioRelogioSegundos": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600,
+      "default": 300
+    },
+    "LimiteDetalhamentoLogMB": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 10
+    },
+    "LimparChrome": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimparComponentesSomenteSeRecomendado": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimparDadosPessoaisFirefox": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "LimparEdge": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimparFirefox": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimparOutrosNavegadores": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimparPrefetch": {
+      "type": "boolean",
+      "default": false
+    },
+    "LimparUserTemp": {
+      "type": "boolean",
+      "default": true
+    },
+    "LimparWindowsTemp": {
+      "type": "boolean",
+      "default": true
+    },
+    "MarcarComoFonteConfiavel": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "MaxControladoresConsultaAD": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50
+    },
+    "MinutosTrabalhoTravado": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440,
+      "default": 30,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "ModoSimulacao": {
+      "type": "boolean",
+      "default": false
+    },
+    "NavegadoresAdicionaisHabilitados": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "default": [
+        "Brave",
+        "Opera",
+        "OperaGX",
+        "Vivaldi",
+        "Chromium",
+        "Yandex",
+        "Waterfox",
+        "LibreWolf",
+        "PaleMoon",
+        "TorBrowser",
+        "AvastSecure",
+        "AVGSecure"
+      ]
+    },
+    "NavegadoresPortateisConfigurados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "Navegador",
+          "Raiz"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "Navegador": {
+            "type": "string"
+          },
+          "Raiz": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "PastaLogs": {
+      "type": "string",
+      "description": "caminho (sintaxe validada pelo script)",
+      "default": ""
+    },
+    "PerfisInativosADSemBackup": {
+      "type": "boolean",
+      "default": true,
+      "deprecated": true,
+      "description": "LEGADA: nenhuma regra faz backup (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirAtualizacaoCertificadosUEFI": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "PermitirPoliticaAD9Meses": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: a AD >9 meses não tem mais chave própria (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirPoliticaLocal180": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: a Local >180 dias não tem mais chave própria (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirPoliticaLocal365": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: a Local >365 dias não tem mais chave própria (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirRemoverContaLocal": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: contas LOCAIS são removíveis pelas regras, conta e perfil (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirRemoverPerfilDominio": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: perfis de conta de DOMÍNIO são removíveis pelas regras (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirRemoverPerfilEntraID": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: perfis Microsoft Entra ID são SEMPRE preservados (papéis não verificáveis localmente): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirRemoverPerfisInativosAD": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: substituída por PermitirPoliticaAD9Meses (VersaoConfig 2; AD independente do uso local) | ARMA ou afeta operação destrutiva"
+    },
+    "PermitirSelecaoSemBackup": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: a seleção sem backup não tem mais consentimento em chave (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    },
+    "ProfundidadeMaxima": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 12
+    },
+    "RaizesNavegadoresPortateis": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "caminhos totalmente qualificados | ARMA ou afeta operação destrutiva",
+      "default": []
+    },
+    "ReconfigurarPeersNTP": {
+      "type": "boolean",
+      "default": false,
+      "description": "ARMA ou afeta operação destrutiva"
+    },
+    "RetencaoLogsDias": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650,
+      "default": 30
+    },
+    "ServidoresNTP": {
+      "type": "string",
+      "pattern": "^\\s*\\S+(\\s+\\S+)*\\s*$",
+      "description": "lista \"host,0x8 host2,0x8\" (validada pelo script)",
+      "default": "pool.ntp.org,0x8 time.windows.com,0x8"
+    },
+    "SidsProtegidosAdicionais": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^\\s*[Ss]-1-[0-9]+(-[0-9]+)+\\s*$"
+      },
+      "uniqueItems": true,
+      "description": "SIDs de contas ou grupos SEMPRE protegidos",
+      "default": []
+    },
+    "SincronizarHoraNoInicio": {
+      "type": "boolean",
+      "default": true
+    },
+    "TamanhoMaximoLogMB": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1024,
+      "default": 10,
+      "deprecated": true,
+      "description": "alias de compatibilidade de LimiteDetalhamentoLogMB"
+    },
+    "TelaAscii": {
+      "type": "boolean",
+      "default": false
+    },
+    "TelemetriaHabilitada": {
+      "type": "boolean",
+      "default": false
+    },
+    "TelemetriaMascararIdentidade": {
+      "type": "boolean",
+      "default": true
+    },
+    "TelemetriaTimeoutSegundos": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 2
+    },
+    "TelemetriaUrl": {
+      "type": "string",
+      "pattern": "^(|https://\\S+|http://(localhost|127\\.0\\.0\\.1|\\[::1\\])(:\\d+)?(/\\S*)?)$",
+      "description": "vazio, https://... ou http:// só para o próprio computador; sem credenciais na URL",
+      "default": ""
+    },
+    "TelemetriaVariavelToken": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+      "description": "nome de variável de ambiente",
+      "default": "MW_TELEMETRIA_TOKEN"
+    },
+    "TemaCores": {
+      "type": "string",
+      "enum": [
+        "Auto",
+        "Claro",
+        "Escuro",
+        "SemCores",
+        "Azul"
+      ],
+      "description": "valores aceitos sem diferenciar maiúsculas; a forma canônica é a listada",
+      "default": "Azul"
+    },
+    "TempoMaximoAvaliacaoADMinutos": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 240,
+      "default": 30
+    },
+    "TestarConectividadeExterna": {
+      "type": "boolean",
+      "default": true
+    },
+    "TimeoutConectividadeSegundos": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "default": 3
+    },
+    "TimeoutConsultaADSegundos": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "default": 15
+    },
+    "ValidadeEvidenciaTemporalMinutos": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 1440,
+      "default": 60
+    },
+    "VerificarIntegridadeBackupPorHash": {
+      "type": "boolean",
+      "default": false,
+      "deprecated": true,
+      "description": "LEGADA: nenhuma regra faz backup (7.3.4): o valor é ignorado"
+    },
+    "VerificarSegurancaNoInicio": {
+      "type": "boolean",
+      "default": true
+    },
+    "VersaoConfig": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2,
+      "default": 2
+    },
+    "VersaoRegraSelecaoSemBackup": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 0,
+      "deprecated": true,
+      "description": "LEGADA: a seleção sem backup não tem mais consentimento em chave (7.3.4): o valor é ignorado | ARMA ou afeta operação destrutiva"
+    }
+  },
+  "patternProperties": {
+    "^_": {
+      "description": "comentário (ignorado)"
+    }
+  },
+  "additionalProperties": false
+}

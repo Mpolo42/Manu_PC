@@ -1,0 +1,248 @@
+﻿{
+    "Suite":  "Atendimento800",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-09T23:33:13.1138866Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  27,
+    "Falhou":  0,
+    "Total":  27,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "P",
+                                               "L",
+                                               "A",
+                                               "H",
+                                               "S"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "P",
+                                               "L",
+                                               "A",
+                                               "H",
+                                               "S"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P1",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Get-ProgramaDoComando: só o NOME do programa (com aspas, sem aspas com espaço, aspas sem fim); rundll32, wscript e powershell levam o alvo entre parênteses; nunca o caminho, a unidade nem o nome do usuário que estava no caminho",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "ConvertTo-DataInstalacao: \"20261201\" = \"2026-12-01\" (com espaço nas pontas também); outro formato, ano fora de 1990–2100, mês ou dia impossível e vazio = nulo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Classificação dos itens de inicialização ($Script:RegrasInicializacao, a PRIMEIRA regra vale): 11 regras (6 \"manter\" antes de 5 \"pode desativar\"), todas sem diferença de maiúsculas; segurança, antivírus, gerenciamento, VPN, driver e Microsoft 365 = manter; jogos, torrent, comunicador pessoal, navegador pré-carregado e limpeza = pode desativar; desconhecido = avaliar; driver antes de jogo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Nome curto dentro de outra palavra não classifica (limite de palavra): \"TeamSpeak\" = avaliar (antes: \"manter — Microsoft 365\" pelo \"teams\"); \"LeadManager\" e \"ReadMeViewer\" = avaliar (antes: \"pode desativar — jogos\" pelo \"eadm\"); Teams (clássico, novo e ms-teams), EADM e EA Desktop continuam reconhecidos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P5",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Get-ModeloProgramas (fixturas): 6 programas por escopo, os 5 com data como recentes (mais novo primeiro), tamanho em bytes; inicialização na ordem ativos \u003e \"pode desativar\" \u003e \"avaliar\" \u003e \"manter\" \u003e nome, com o desativado no fim; 5 ativos = conforme; 1 pode desativar = informação com o caminho em TEXTO; resumo \"nada a corrigir\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P6",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Limites da opção 18: 14 itens ativos = conforme, 15 = aviso \"logon lento\" (ItensAtivosAviso), 15 com 1 desativado = conforme; 7 que podem ser desativados = 5 nomes e \"e mais 2\"; 20 programas com data = os 15 mais novos (Recentes), empate pelo nome; conta da sessão não lida = informação; erro parcial = \"leitura incompleta\"; leitura que falhou ou ausente = \"não verificado\" (nunca \"nada instalado\")",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P7",
+                      "Tipo":  "Contrato",
+                      "Nome":  "CSV da opção 18: campo SEMPRE entre aspas (aspas dobradas), quebra e tabulação viram espaço, texto que começa com = + - @ ganha apóstrofo (o Excel não executa); as linhas EXATAS dos dois CSV das fixturas — \";\" e vírgula decimal (MB), o desativado no fim",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P8",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Save-CsvAnalista na SANDBOX: UTF-8 COM BOM, linhas com CRLF (e no fim), nenhum .tmp sobra, sobrescreve; destino que é PASTA ou JUNÇÃO é recusado sem escrever nada dentro; falha no Move-Item = não gravado, com o motivo, e o .tmp apagado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P9",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Start-ProgramasInicializacao (original) com as leituras SIMULADAS: lê programas e inicialização com o SID da sessão; grava os DOIS CSV na pasta de logs da sandbox (Manutencao_Windows_\u003cRunId\u003e_*.csv, BOM, cabeçalho e 6 itens); guarda o modelo no estado; log SÓ INFO (início, os CSV, o resumo), sem nome de usuário; nenhum módulo registrado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P10",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Start-ProgramasInicializacao sem pasta de logs (ou com a pasta ausente) não grava CSV e diz por quê (INFO); leituras que lançam viram \"não verificado\" (CSV só com o cabeçalho); conta da sessão não identificada = INFO e a leitura na conta de execução (SID vazio) — nada vira erro nem aviso",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P11",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Tela da opção 18 (Add-LinhasProgramas) em 60, 80, 120 e 200: nenhuma linha passa de L-1 (modelo completo, leitura que falhou e sem modelo); marcadores [PODE DESATIVAR], [AVALIAR], [MANTER] e [DESATIVADO]; \"5 de 6\" recentes; o rodapé diz onde estão os CSV, por que não foram gravados ou que não há pasta; Show-ProgramasInicializacao: UMA tela (nada com -Silencioso)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "P12",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Relatório da opção 18: seção Programas com os campos na ordem, SEM a lista completa de programas (só no CSV), os recentes sem o tamanho, os itens de inicialização classificados, o nome dos CSV e os achados; sem modelo = nulo. HTML: id \"programas\", 6 itens e 5 recentes, selos warn/info/ok pela classificação, TUDO escapado, nenhum script; sem seção = texto vazio",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "L1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Leituras das opções 18 e 19 (Read-ProgramasInstalados, Read-ItensInicializacao, Get-AprovacaoInicializacao, Add-ItensRunInicializacao, Add-ItensPastaInicializacao e Read-HistoricoMaquina): OpenSubKey SEMPRE com um argumento (nunca gravável); nenhum método que grava, apaga ou carrega hive (SetValue, CreateSubKey, Delete*, Flush, Save do atalho...); nenhum comando externo nem que escreva; COM só o WScript.Shell",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "L2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Hives de usuário (Read-ProgramasInstalados): o filtro só aceita contas de pessoa — local ou de domínio (S-1-5-21-...) e Entra (S-1-12-1-...) —, nunca _Classes, .DEFAULT, sistema (S-1-5-18/19/20) nem texto solto; a hive que não está carregada não é aberta (só HKEY_USERS já carregado)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "A1",
+                      "Tipo":  "Positivo",
+                      "Nome":  "ConvertTo-TextoAtendimento e New-Atendimento: controle vira espaço, espaços repetidos viram um, sem espaço nas pontas; chamado até 40, técnico até 60 e observação até 300 caracteres (corte sem espaço no fim); tudo vazio (ou só espaço e controle) = nulo; campo vazio = nulo; registrado em ISO UTC",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "A2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Read-DadosAtendimento com a entrada SIMULADA: pergunta os 3 campos (com o limite e, havendo valor, \"ENTER mantém\" e \"-\" apaga); ENTER mantém, \"-\" apaga, texto novo troca; tudo apagado = nulo; EOF no meio = NADA muda; o log diz só QUAIS campos foram preenchidos (sim/não), nunca os valores",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "A3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "E11 — com dados de atendimento o relatório sai mesmo SEM pedido: Write-JsonReport (original, pasta de logs na SANDBOX, sem -RelatorioJson nem GerarRelatorioJson, modo interativo) NÃO publica sem atendimento e PUBLICA com ele (com a seção Atendimento, nenhum .tmp); no Write-FinalReport, o HTML tem a mesma condição (AST); Test-AtendimentoRegistrado segue o estado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "A4",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Tela da opção 19 (Add-LinhasAtendimento) em 60, 80 e 120: nenhuma linha passa de L-1 (observação longa quebra); com e sem atendimento (\"registrado nesta sessão\" / \"nenhum dado registrado\"); campo vazio = \"—\"; as 3 opções do submenu; a mensagem da última escolha; telemetria: chamado, técnico, observação e dispositivo são campos de identidade (saem mascarados)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "H1",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Conversões do histórico: data ISO com fuso e carimbo do log = \"aaaa-mm-dd hh:mm\" (outro formato = \"\"); relatório JSON = sessão com versão, resultado, código, tarefas, chamado, técnico e saúde (sem RunId = nulo; código ausente = nulo); log = resultado e código do relatório final, ou \"sem relatório final\" (nome fora do padrão = nulo; RunId em maiúsculas)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "H2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Get-ModeloHistorico: relatório e log da MESMA sessão contam uma vez — vale o relatório, em qualquer ordem e sem diferença de maiúsculas no RunId; mais recente primeiro; Total conta todas e Itens até -Maximo; erros vazios descartados",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "H3",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Read-HistoricoMaquina (original) numa pasta de logs FICTÍCIA da sandbox: relatório deste computador e sem o campo Computador entram; de OUTRO computador, da sessão atual, nome fora do padrão e subpasta ficam fora; JSON inválido e maior que JsonMaxBytes viram erro (não lidos); log com relatório não repete a sessão; log sem relatório final = \"interrompida ou aberta\"; tetos de arquivos lidos; pasta ausente = \"não verificado\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "H4",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Tela do histórico (Add-LinhasHistoricoAtendimento) em 60, 80 e 120: nenhuma linha passa de L-1, nem com uma pasta longa; código 0 = [OK]; código 0 com \"avisos\", \"parcial\" ou \"pendente\" = [AVISO] (nunca verde); código diferente de 0 = [AVISO]; sem código = [SEM DADO]; \"e mais N\"; arquivos não lidos; leitura que falhou = \"não verificado\" (nunca \"sem histórico\"); sem histórico lido; pasta vazia",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "H5",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Submenu da opção 19 (Show-MenuAtendimento) com a entrada SIMULADA: lê o histórico ao entrar e no item 2 (pasta de logs, RunId e computador da sessão); 1 = Read-DadosAtendimento; opção inválida = mensagem na tela seguinte (até 12 caracteres e \"...\"); 0, ENTER e EOF voltam; histórico que lança = \"não verificado\" na tela (entrada) ou a mensagem (item 2); log só INFO",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "S1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Estrutura das partes 29 e 29b: até 600 linhas, UTF-8 com BOM e CRLF, o cabeçalho do projeto (\"# 8.0.0 — ...\"), \"Só definições\"; no nível superior só funções e as tabelas declaradas; toda função com a ajuda marcada (PURA, EFEITO, TELA, INTERATIVO, LEITURA DO ESTADO); Write-Log só INFO; Write-Host só na pergunta do atendimento (Read-DadosAtendimento)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "S2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Pureza: as funções declaradas \"pura:\" das partes 29 e 29b estão em $Script:FuncoesPurasTela e passam por Get-ImpurezasFuncao (sem Windows, $Host nem estado global); o HTML passa com o escape (ConvertTo-TextoHtml) e fica FORA da lista, como as leituras, o gravador do CSV, a orquestração, as telas e a pergunta do atendimento",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "S3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Guardas do Harness: Read-ProgramasInstalados, Read-ItensInicializacao, Read-HistoricoMaquina e Save-CsvAnalista NÃO simulados lançam e registram violação (nada do Registro nem da pasta de logs real é lido ou gravado por engano); estão na lista de guarda",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Atendimento800",
+                      "Id":  "S4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Dublê padrão do Harness para Start-ProgramasInicializacao: INERTE (não lê nada, devolve $null, registra \"Programas:Inicializacao\", não toca $Script:Estado.Programas e NÃO grava CSV na pasta de logs) — as suítes que despacham a opção 18 seguem sem leitura real; o original fica disponível por Use-Original",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

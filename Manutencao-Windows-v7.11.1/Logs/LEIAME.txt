@@ -1,1 +1,0 @@
-Fallback local de logs (o destino padrao corporativo e %ProgramData%\Manutencao-Windows\Logs).

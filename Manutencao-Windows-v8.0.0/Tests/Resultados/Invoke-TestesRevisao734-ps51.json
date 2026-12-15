@@ -1,0 +1,286 @@
+﻿{
+    "Suite":  "Revisao734",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-09T23:52:44.3111636Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  31,
+    "Falhou":  0,
+    "Total":  31,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "V",
+                                               "L",
+                                               "C",
+                                               "A",
+                                               "B",
+                                               "K",
+                                               "P",
+                                               "T"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "V",
+                                               "L",
+                                               "C",
+                                               "A",
+                                               "B",
+                                               "K",
+                                               "P",
+                                               "T"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "V1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Todas as 455 funções da 7.3.3 continuam presentes; assinaturas IGUAIS, salvo exatamente a declarada com \"ASSINATURA:\" (Get-ModeloEstadoTela sem -Administrador)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "V2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Corpos alterados contra a 7.3.3 = EXATAMENTE os 38 declarados para 7.3.4-sem-travas, cada um com motivo; nenhuma função nova; 455 funções",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "V3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Constantes de primeiro nível: nenhuma removida; alteradas/novas = exatamente as cinco declaradas ($Script:Versao, $Script:Schema, $Script:ExplicacoesMenu, $Script:TarefasLegadasMapeadas, $Script:TarefasDescontinuadas)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "V4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Esquema: as MESMAS 67 chaves, tipos e padrões; as 11 chaves das antigas travas e do backup são LEGADAS (motivo citando a 7.3.4); 16 legadas no total; config.schema.json as marca deprecated (7.3.6+: 71 chaves — as 67 e, pelo nome, as quatro da Rede e Impressão)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "L1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Linhagem: 7.3.4-sem-travas (pai 7.3.3-tela-imagem) no manifesto; o atual é ele ou um descendente estrito; com a 7.3.4 atual, a origem é o ZIP da 7.3.3 com hash; descende da 7.3.3, 7.3.2, 7.3.1, 7.3.0-refatoracao e 7.12.0",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "L2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Versão do release atual (7.3.4 ou descendente) coerente: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -\u003e CHANGELOG existente), .bat (2x), config.json, README e .NOTES",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "C1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Tela principal REAL (Show-TelaPrincipal) em 120x50: moldura e faixa, \"PC: PC-EXEMPLO · Windows 11 · IP 192.168.0.10 · Administrador\" com \"v\u003cversão\u003e · Interface técnica · Interativo\", \"Conta (sessão e execução):\", \"Domínio da máquina:\" e a linha de estado SEM \"Privilégio:\"; menu, seções e \"[ 0] Sair\" como na 7.3.3 (7.3.6+: seis seções — \"--- REDE E IMPRESSÃO ---\" antes de \"--- CONFIGURAÇÃO ---\" — e 15 e 16 antes de 10 na ordem)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "C2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Os blocos que voltaram ao CABEÇALHO saíram da linha de estado: consulta AD no contexto (acima do estado), contas diferentes com os rótulos inequívocos, sem elevação \"Sem elevação\" na linha do PC e \"[ADM] = requer administrador\" no estado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "C3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Larguras 20–160 x alturas 14–50 (seis fixturas, com e sem elevação): nenhuma linha passa da janela; opções 0–14 sempre — 7.3.6+: 0–16 — (páginas quando não cabe, cada página cabe); identidade e versão presentes; \"SEM BACKUP\" nunca partido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "A1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Com a configuração PADRÃO (todas as antigas travas desligadas): Local \u003e180, Local \u003e365 e a seleção AUTORIZAM domínio, conta local e órfão local; AD \u003e9 meses autoriza domínio; Entra ID e identidade indeterminada NUNCA; nenhum motivo [TRAVA]/[MIGRACAO]/[BACKUP]/[CONSENTIMENTO]/[DOMINIO]/[CONTA_LOCAL]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "A2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Nenhum valor das antigas chaves decide: todas LIGADAS, todas DESLIGADAS (inclusive VersaoConfig=1, DiasInatividade=90, PerfisInativosADSemBackup=false) ou configuração ausente dão o MESMO resultado em todas as regras e tipos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "A3",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Continuam bloqueando: operações destrutivas travadas e modo Auditoria ([DESTRUTIVO]) em toda regra e tipo; escopo: conta sem perfil na Local \u003e180 e na seleção, AD \u003e9 meses fora de domínio; a Local \u003e365 dias remove conta local SEM perfil",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "A4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Autorização CENTRAL com o estado da sessão (Get-DecisaoAutorizacaoExclusao, Assert-OperationAllowed e Get-PermissoesPoliticas) com a configuração padrão: as três regras e a seleção liberadas; trava destrutiva da execução bloqueia tudo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "A5",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Parser: nenhum texto do código produz os códigos das antigas travas ([TRAVA], [MIGRACAO], [BACKUP], [CONSENTIMENTO], [DOMINIO], [CONTA_LOCAL]); Get-AutorizacaoRegra não lê nenhuma chave de configuração",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "B1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Decisão única: Local \u003e180 dias com Backup Nenhum, sem a ação BackupVerificado (conta local: RemoverContaLocal + RemoverPerfil; domínio: RemoverPerfil), explicação \"SEM backup\"; as três regras sem backup; autorização ausente continua NÃO autorizada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "B2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Executor (simulação, dublês): a Local \u003e180 dias de conta local e de domínio NÃO chama Backup-UserProfile, a etapa Backup fica NaoSeAplica, há DUAS revalidações (antes do efeito e a final) e o log diz SEM BACKUP; AD \u003e9 meses e Local \u003e365 dias iguais",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "B3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Parser: NENHUM chamador de Backup-UserProfile no código (a biblioteca de backup continua definida, sem uso pelas regras); New-ResultadoExclusaoAlvo continua aceitando -ComBackup (compatibilidade)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "B4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Plano e totais: cada alvo da Local \u003e180 dias mostra \"SEM BACKUP (regra Local \u003e180 dias)\" (nunca \"Backup VERIFICADO\"); total \"todos SEM BACKUP\" com as regras; painel de políticas com as três linhas SEM BACKUP",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "K1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "config.json ANTIGO com as travas (DestinoBackup = raiz de perfis, CriarBackupPerfil sem destino válido, DiasInatividade=90, PerfisInativosADSemBackup=false, consentimento desatualizado): ZERO erros na carga e na coerência (Interativo e Corporativo), aviso \"Chave LEGADA\" por chave e a exclusão continua LIBERADA",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "K2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "config.json ENTREGUE: sem nenhuma das 11 chaves das antigas travas/backup, carrega no Corporativo sem erro e sem aviso; arquivo SEM VersaoConfig carrega sem erro e o aviso diz que nada fica bloqueado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "K3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Configuração DEGRADADA (Disable-OperacoesDestrutivas) continua travando a exclusão: DestrutivoBloqueado e [DESTRUTIVO] em todas as regras, mesmo sem chave de trava",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "K4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Chave legada com TIPO inválido continua ERRO (fail-closed da carga): \"ExcluirContasLocais\": \"true\" (texto) e \"VersaoRegraSelecaoSemBackup\": 5",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "P1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Proteção COMPROVADA bloqueia com a autorização liberada (administrador, sessão, perfil carregado) e proteção indeterminada deixa Indeterminado — em todas as regras",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "P2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Entra ID SEMPRE preservado: decisão das políticas e da seleção sem backup NaoAutorizado com [ENTRA], mesmo com a antiga PermitirRemoverPerfilEntraID=true",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "P3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Confirmação continua EXATA: \"excluir 1\" e ENTER cancelam; \"EXCLUIR 1\" confirma; sem operador recusa sem perguntar; o plano mostra SEM BACKUP",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "P4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revalidação imediata ABORTA com a trava destrutiva da execução antes de consultar o perfil (nada é lido do Windows); o motivo é [DESTRUTIVO]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "P5",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Modo Auditoria e configuração degradada deixam as opções 5 e 13 em [SÓ AVALIAÇÃO] e o painel \"só avaliação\"; com a sessão normal, [HABILITADA]",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "T1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Configurações (modelo e tela 80/120): SEM os itens 7, 8, 9, 11, 14, 15, 16, 17 e 18; os demais números iguais; linha informativa \"Exclusão de perfis: SEM TRAVAS e SEM BACKUP\" com Entra ID preservado; nenhuma linha passa da janela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "T2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Configurações REAL: digitar 7, 11, 14 e 18 mostra na tela seguinte \"Item \u003cn\u003e removido na 7.3.4\" e NADA muda (nenhuma pergunta de DESTRAVAR/SIM/SEM BACKUP; configuração idêntica)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "T3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Menu e painel: nota da opção 5 [HABILITADA] com \"\u003e180d local SEM BACKUP\"; opção 13 [HABILITADA] \"SEM BACKUP\"; painel de políticas \"exclusão HABILITADA\" com as três linhas SEM BACKUP",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao734",
+                      "Id":  "T4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Textos sem as antigas chaves: ajuda da opção 13, tarefas legadas e descontinuadas, cabeçalho do log (Start-Logging) com \"Exclusão de perfis .:\" SEM TRAVAS e SEM BACKUP e sem \"Dias de inatividade\"/trava global",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

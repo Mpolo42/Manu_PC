@@ -1,0 +1,464 @@
+﻿{
+    "Suite":  "Rede736",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-10T06:05:54.9524070Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  55,
+    "Falhou":  0,
+    "Total":  55,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "R"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "R"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R1",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Inventário: Ethernet DHCP com gateway; loopback e túnel (teredo, isatap) FORA da lista e contados; link-local não é IPv6 global; principal, resumo e situação REDE_LOCAL_OK",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Inventário: Wi-Fi conectada vem ANTES da Ethernet desconectada; IPv6 global = só 2000::/3 (fora link-local, ULA e \"2::1\"); DNS de reserva fec0:0:0:ffff:: fora; banda larga móvel (Wwanpp) é física (Outro)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R3",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Inventário: APIPA (todo IPv4 em 169.254/16) =\u003e REDE_APIPA; IPv4 fixo sem gateway =\u003e REDE_SEM_GATEWAY (DHCP não)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R4",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Inventário: VPN por PPP e por descrição (Fortinet, TAP); virtual por vEthernet, Hyper-V Virtual, VMware, WSL e Wi-Fi Direct; Bluetooth é Outro (física); a placa de uma VM (Microsoft Hyper-V Network Adapter) é Ethernet; físicas primeiro",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R5",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Inventário: só desconectadas (e um vEthernet ativo) =\u003e REDE_SEM_INTERFACE; só IPv6 com gateway IPv6 =\u003e REDE_LOCAL_OK; Hyper-V externo =\u003e principal é o vEthernet; sem gateway em nenhuma: principal = física COM endereço (APIPA); falha =\u003e Consultado $false, sem situação",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R6",
+                      "Tipo":  "Positivo",
+                      "Nome":  "netsh conectado nos três idiomas: SSID pela linha \"SSID\" EXATA (valor com \":\" inteiro), sinal NN%, uma interface",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R7",
+                      "Tipo":  "Positivo",
+                      "Nome":  "netsh desconectado (sem SSID) =\u003e Desconectado; sem interface (nenhum GUID, retorno 0) =\u003e SemInterface; nos três idiomas",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R8",
+                      "Tipo":  "Positivo",
+                      "Nome":  "netsh sem permissão de localização (ms-settings:privacy-location) =\u003e SemPermissao nos três idiomas, com ou sem linhas GUID e com retorno 0 ou 1; nenhum SSID",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R9",
+                      "Tipo":  "Positivo",
+                      "Nome":  "BSSID nunca vira SSID (\"AP BSSID\", \"BSSID\", \"BSSID do AP\", \"ssid\" minúsculo, antes ou sem a linha SSID); BSSID e endereço físico não ficam no objeto; erro ao iniciar e retorno 1 sem GUID =\u003e Falhou",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R10",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Plano padrão: Gateway (informativo) ao 1º gateway da principal, DNS e HTTP do NCSI com o esperado (IPv4 e IPv6 do DNS), um TCP por alvo padrão; prazo 3 s; nada inválido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R11",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Plano: alvos inválidos (sem porta, porta 0 e 70000, espaço, sem nome, \"_\", hífen no início) listados À PARTE; [IPv6]:porta aceito; repetido (sem diferenciar maiúsculas) uma vez só",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R12",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Plano: TestarConectividadeExterna=false =\u003e só o Gateway; sem gateway =\u003e sem a sonda do Gateway (DNS, HTTP e TCP continuam)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R13",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Plano: prazo limitado a 1–30 s; chaves AUSENTES = padrões do esquema; sem inventário =\u003e nenhuma sonda do Gateway",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R14",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Interpretação por tabela: um caso por código (12, na ordem da especificação) com o nível certo; título, texto e próximo passo preenchidos; OferecerLimpezaDns SÓ no REDE_DNS_FALHOU",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R15",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Ping ao gateway sem resposta NUNCA vira \"sem rede\": com o resto respondendo =\u003e REDE_OK (a leitura do gateway é Info e diz \"informativo\"); com o resto esgotado =\u003e REDE_INCONCLUSIVO",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R16",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Tempo esgotado sem outra prova = REDE_INCONCLUSIVO (DNS, HTTP ou alvo esgotado; sonda sem resultado ou indeterminada); sem inventário, sem plano ou sem resultados: inconclusivo, NUNCA OK",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R17",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Fronteiras: HTTP falhou e TCP ok =\u003e SERVICO; HTTP ok DIRETO e todo TCP falhou =\u003e SERVICO (não proxy); proxy de fato com TCP esgotado ou falho =\u003e PROXY, também com DNS esgotado; HTTP falhou sem alvos =\u003e SAIDA; HTTP ok sem alvos =\u003e OK; DNS só com o esperado IPv6 =\u003e OK; DNS falhou vence PROXY",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R18",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Evidências GENÉRICAS (tipos, contagens, estado de cada sonda e os alvos do config.json): sem MAC, SSID, nome de placa, IP nem proxy, em todos os códigos; uma leitura por sonda, na ordem do plano",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R19",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Get-BlocoSondaRede AUTÔNOMO: pelo AST nenhum comando é função do módulo (só New-Object) e nenhum $Script:/$Global:/$using:; num runspace NOVO (sem o módulo) devolve os 6 campos — tipo desconhecido e URL inválida, sem tocar a rede",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R20",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Test-SondasRede (Invoke-BlocoParalelo simulado): o bloco de Get-BlocoSondaRede, prazo t+2, limite do módulo, ordem do plano; tempo esgotado =\u003e Timeout; runspace que falha, saída inválida e sonda sem resposta =\u003e indeterminado (nunca OK); plano vazio não chama nada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R21",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Read-WifiAtual (Invoke-NativeCommand simulado): \"netsh.exe wlan show interfaces\"; saída =\u003e ConvertFrom-SaidaNetshWlan; erro ao iniciar =\u003e Falhou",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R22",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Read-InventarioRede (efeito de LEITURA, sem execução real aqui), pelo AST: fonte GetAllNetworkInterfaces; a falha da enumeração devolve Consultado=$false; nenhum envio de pacote nem comando que altere; os campos são os das fixturas desta suíte",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R23",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Guardas do Harness: Read-InventarioRede, Read-WifiAtual, Test-SondasRede, Get-DnsClientCache e Clear-DnsClientCache SEM dublê são violação da sandbox (nada real é chamado)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R24",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Invoke-TesteConectividade REDE_OK: os destinos na tela ANTES das sondas, uma linha de log por sonda, CONCLUÍDO com o código e o título; evidências, motivo e AVISO/ERRO sem MAC, nome de placa nem IP; nenhuma pergunta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R25",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Falha da coleta = FALHOU (nunca \"sem problemas\"): inventário que falha =\u003e FALHOU sem nenhuma sonda; sondas que lançam =\u003e FALHOU",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R26",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Alvos inválidos do config.json: um AVISO por entrada (ignorada), o teste segue com os válidos e a evidência conta os ignorados",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R27",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Oferta da limpeza: REDE_DNS_FALHOU com operador e administrador =\u003e pergunta S/N; \"S\" registra a solicitação, chama Clear-CacheDns -Confirmado (UMA pergunta), refaz SÓ a sonda DNS e registra o novo código; \"N\" e EOF não limpam",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R28",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Sem pergunta: sem operador (NaoPausar ou Silencioso), modo Auditoria, sem administrador fora da Simulação ou outro código (DNS divergente) =\u003e nada é perguntado nem limpo (só a orientação no log); Simulação, com ou sem administrador, pergunta e vira SIMULADO, sem refazer a sonda",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R29",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Show-ConfiguracaoRede: MAC e SSID na TELA e no log local (INFO); CONCLUÍDO com a situação e evidências sem eles; netsh só com placa Wi-Fi; APIPA =\u003e REDE_APIPA; Wi-Fi que falha =\u003e PARCIAL (AVISO genérico); leitura que falha =\u003e FALHOU",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R30",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Clear-CacheDns, modos NA ORDEM pedida: Auditoria =\u003e NÃO APLICÁVEL; Simulação (com ou sem administrador) =\u003e SIMULADO com \"[SIMULAÇÃO] Seria executado\"; sem operador (NaoPausar ou Silencioso, também sem administrador) =\u003e BLOQUEADO \"exige operador presente\"; sem administrador =\u003e BLOQUEADO — nada lido, perguntado nem limpo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R31",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Clear-CacheDns, confirmação S/N: \"S\", \"s\" e \" S \" limpam; \"N\", vazio, \"sim\", \"SS\" e EOF =\u003e IGNORADO \"cancelado pelo operador\" sem ler nem limpar; -Confirmado não pergunta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R32",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Clear-CacheDns, sucesso: contagem antes (12) e depois (3) relida, CONCLUÍDO com Realizado, evidências só com contagens e o método, log OK; releitura que falha ou depois \u003e antes =\u003e CONCLUÍDO sem confirmar (Realizado $false, AVISO)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R33",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Clear-CacheDns, falha: o cmdlet lança =\u003e FALHOU (Realizado $false, Tentado), ERRO no log com a descrição, sem releitura",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R34",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Clear-CacheDns sem o cmdlet (Test-ComandoDisponivel): \"ipconfig /flushdns\" por Invoke-NativeCommand — retorno 0 =\u003e CONCLUÍDO (contagem \"não lidas\"); retorno 1 =\u003e FALHOU; o cache não é lido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R35",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Submenu (Add-LinhasMenuRede): toda linha com largura de exibição \u003c= L-1 de 20 a 160 colunas, com e sem administrador, Auditoria, Simulação, externos desligados e mensagem",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R36",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Configuração e resultado: toda linha \u003c= L-1 de 20 a 160 colunas — inventários (longo, VPN, APIPA, falha) com os estados do Wi-Fi, o plano (com alvos inválidos) e a interpretação de cada um dos 12 códigos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R37",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Conteúdo a 100 colunas: submenu com [ 1] [ 2] [ 3] e [ 0] separado; nota do item 3 na ordem das regras ([BLOQUEADO] Auditoria, [SIMULADO], [ADM], [HABILITADA]); dica ncpa.cpl em texto; configuração com SSID e MAC; resultado com o código à direita e um marcador por sonda",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R38",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Pureza: as 7 funções puras de decisão e tela passam no detector do Harness (Get-ImpurezasFuncao) com a lista de pureza da tela — sem Windows, $Host, estado global nem .NET fora da lista revisada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R39",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Submenu: 1, 2 e 3 despacham (registrando a solicitação de cada módulo) e voltam ao submenu; 0 sai",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R40",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Submenu: \"0\", ENTER vazio e o fim da entrada (EOF) saem na hora, sem executar nada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R41",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Submenu: opção inválida =\u003e \"Opção inválida ... Digite 0 a 3.\" na próxima tela (texto longo cortado em 12 + \"...\"), nada executado; abre SEM administrador, com [ADM] no item 3",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R42",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Configuração: TestarConectividadeExterna (bool, true), AlvosConectividade (array\u003cstring\u003e, os 2 alvos) e TimeoutConectividadeSegundos (int 3, 1–30) no esquema, não destrutivas, no config.json com os padrões; 67 chaves da 7.3.5 + as novas; validação recusa 0, 31, \"false\" e alvo repetido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R43",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Harness: Get-DnsClientCache e Clear-DnsClientCache em GuardasBloqueio; Read-InventarioRede, Read-WifiAtual e Test-SondasRede em FuncoesComEfeito",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R44",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Estrutura: 25-Rede e 25b-Rede-Acoes-Tela no psm1 logo depois da 23; cada uma com até 600 linhas, UTF-8 com BOM e CRLF, o cabeçalho do módulo e só definições; as 14 funções nelas e o laço do submenu (Show-MenuRede) na 14e-Menus, uma vez (8.0.0+: mais as partes posteriores que receberam funções delas — EstruturaPorVersao, a 25c — com a marca da própria versão na linha 3, e as funções novas declaradas depois da 7.3.6, cada uma com a marca da declaração) só; ajuda em português marcando PURA, EFEITO ou AÇÃO; $Script:NomesModuloRede com os 3 módulos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R45",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Privacidade de ponta a ponta: depois da configuração (com SSID e MAC), do teste com a página do portal ecoando o SSID e da limpeza do cache, o que vai para o relatório JSON (registros dos módulos, AVISO/ERRO) não tem MAC, SSID, nome de placa, IP, proxy nem nome do cache; a tela e o log INFO têm o SSID",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R46",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: precedência nas fronteiras da tabela — DNS e HTTP com outra resposta =\u003e REDE_DNS_DIVERGENTE (vem antes do portal); HTTP pelo proxy SEM alvos TCP =\u003e REDE_OK (proxy exige alvo TCP que não conectou); falha local com os testes externos desligados =\u003e o código local (SEM_INTERFACE, APIPA e SEM_GATEWAY vêm antes de EXTERNO_DESLIGADO)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R47",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: fronteiras com dublês — mais sondas que o limite paralelo =\u003e prazo do lote = (t+2) x ondas (5 sondas, limite 2: 3 ondas = 15 s; t=7: 27 s; limite 5: 5 s); cache de DNS com a MESMA contagem antes e depois (o hosts volta na hora) =\u003e CONCLUÍDO com Realizado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R48",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: texto vindo da rede SEM caractere de controle — SSID (ESC, BEL e CSI C1), erro do netsh, nome, descrição e sufixo DNS da placa, conteúdo da página interceptada e erro de sonda trocam o controle por \"?\" no objeto, na tela e no log local: nenhuma sequência de escape (OSC 52, limpar a tela) chega ao console",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R49",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: interface com leitura INCOMPLETA (Erro de Read-InventarioRede) não vira \"sem gateway\" nem \"nenhuma placa\": fica na lista com Erro e em Resumo.ComErro, a falha local não é afirmada (Situacao $null; as sondas decidem), a tela mostra [SEM DADO] \"leitura incompleta\" e \"não lido\", e Show-ConfiguracaoRede fica PARCIAL com AVISO genérico; erro numa interface que não muda nada mantém REDE_LOCAL_OK",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R50",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: a leitura incompleta só impede afirmar a falha local quando a interface PODE ter a rede (conectada ou com o estado não lido): APIPA, sem gateway e nenhuma placa continuam PROVADOS com uma placa DESCONECTADA (estado lido) com erro nas propriedades IP — sem virar REDE_DNS_FALHOU nem oferecer a limpeza do cache; Show-ConfiguracaoRede fica PARCIAL com a situação provada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R51",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: porta de alvo com algarismo Unicode (arábico-índico ou de largura total; com nome e com [IPv6]) é alvo INVÁLIDO — Get-PlanoConectividade não lança, lista à parte e mantém os válidos; Invoke-TesteConectividade segue com um AVISO por entrada (antes, o [int] lançava e o teste inteiro caía)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R52",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: fronteiras do inventário que mutantes simples atravessavam — APIPA só quando TODO IPv4 está em 169.254/16 (placa com endereço do DHCP e um 169.254 a mais = REDE_LOCAL_OK, sem a marca APIPA na tela); sem nenhuma conectada com gateway, a principal é a 1ª física conectada COM endereço (o Bluetooth sem endereço, antes na ordem por nome, não vira a principal: REDE_APIPA, não REDE_SEM_GATEWAY)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R53",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: depois da limpeza do cache de DNS só a sonda DNS é refeita — a falha de NOME (NaoResolvido) das outras sondas é de ANTES da limpeza e não prova mais nada: com o DNS resolvendo, o resultado NÃO vira REDE_SAIDA_BLOQUEADA, REDE_PROXY nem REDE_SERVICO_FALHOU por ela (cada uma aparece como \"não refeita\", sem resultado); a falha comprovada de outro tipo (conexão recusada) continua valendo; o DNS que continua falhando segue REDE_DNS_FALHOU, sem nova pergunta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R54",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: sonda SEM resultado (runspace que falhou, não executada, não refeita) não é tempo esgotado — REDE_PROXY exige que TODO alvo TCP tenha sido tentado (falha comprovada ou tempo esgotado): HTTP pelo proxy com TCP sem resultado =\u003e REDE_INCONCLUSIVO; com TCP esgotado ou falho continua REDE_PROXY; os textos do INCONCLUSIVO e do SERVICO_FALHOU separam \"sem resposta (no prazo)\" de \"sem resultado\" (aumentar o prazo só é sugerido quando houve tempo esgotado); o texto do REDE_SAIDA_BLOQUEADA concorda no plural (\"o HTTP do Windows e todos os alvos TCP falharam\")",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Rede736",
+                      "Id":  "R55",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Revisão: endereço malformado em AlvosConectividade é alvo INVÁLIDO (AVISO e ignorado), não sonda a outro destino — o .NET leria \"192.168.001.010\" como 192.168.1.8, \"010.0.0.1\" como 8.0.0.1, \"1.2.3\" como 1.2.0.3, \"123\" como 0.0.0.123, \"0x7f000001\" como 127.0.0.1 e \"[1]\" como 0.0.0.1; \"10.0.0.300\", \"[:]\" e \"[2001:db8::1::2]\" iriam ao DNS. Entre colchetes só IPv6; nome só de algarismos e pontos (ou que o .NET leria como endereço) só como IPv4 canônico; IPv6, IPv4 canônico e nomes comuns (até com algarismos, como 1e100.net) continuam valendo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

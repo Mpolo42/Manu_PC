@@ -1,0 +1,306 @@
+{
+  "Suite": "Analise800",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T13:53:09.4524305Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 34,
+  "Falhou": 0,
+  "Total": 34,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "D",
+      "L",
+      "O",
+      "H",
+      "R",
+      "S"
+    ],
+    "GruposSolicitados": [
+      "D",
+      "L",
+      "O",
+      "H",
+      "R",
+      "S"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Analise800",
+      "Id": "D1",
+      "Tipo": "Positivo",
+      "Nome": "Cenário COM PROBLEMAS (todas as fontes lidas): 10 falhas, 11 avisos, 1 conforme e 3 informações, cada um na área certa com o texto exato; resumo \"Falha\"; o dispositivo com erro mostra a DESCRIÇÃO do código (nunca \"@{...}\"); o desconectado (código 45) fica de fora",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D2",
+      "Tipo": "Positivo",
+      "Nome": "Cenário SAUDÁVEL: nenhuma falha, aviso, pendência ou \"não verificado\"; 18 conformes e 1 informação (o reinício pedido pelo svchost); resumo \"Conforme\" com \"nada a corrigir\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D3",
+      "Tipo": "Regressao",
+      "Nome": "Cenário SEM LEITURA (tempo esgotado, sem privilégio, classe inválida, acesso negado e fonte não executada): UMA linha \"não verificado\" por área de fonte, com o motivo de cada estado; aplicativos e inicialização sem linha própria (a da estabilidade cobre); NADA conforme nem \"Nenhum...\" — falta de leitura nunca vira \"sem problemas\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D4",
+      "Tipo": "Positivo",
+      "Nome": "Desligamentos inesperados: o MAIOR entre os eventos 41 e 6008 (nunca a soma); 0 = conforme; 1 e 2 = aviso; 3 = falha (DesligamentosFalha); a evidência conta os dois e traz o mais recente; sem tela azul, o próximo passo aponta energia; o 1074 (pedido) é informação com o processo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D5",
+      "Tipo": "Positivo",
+      "Nome": "Telas azuis e WHEA: tela azul é SEMPRE falha — pelo WER (1001) ou, sem ele, pelo 41 com código de parada (o desligamento passa a dizer \"com tela azul\") —, com o código mais frequente, o nome e a dica da família; código em minúsculas normalizado; WHEA não corrigido (nível 1 ou 2) = falha; só corrigido (nível 3) = aviso; nenhum = conforme",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D6",
+      "Tipo": "Positivo",
+      "Nome": "Disco e limitação do processador: qualquer evento de disco = aviso; 5+ (DiscoFalhaTotal), bloco defeituoso (disk 7), disk 11 e controlador (stornvme 11) = falha (stornvme 129 continua aviso); com Ntfs o próximo passo agenda a verificação (opção 14); limitação 10+ = aviso, 1–9 = informação, 0 = nenhuma linha",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D7",
+      "Tipo": "Positivo",
+      "Nome": "Aplicativos (7 dias, por executável): o MESMO aplicativo 3+ vezes = aviso (TravamentosAviso), no máximo 3 linhas, maior total primeiro; o resto numa informação (até 4 nomes e \"e mais N\"); nenhum = conforme; sem nome = \"(nome não informado)\"; parte não lida = \"não verificado\"; fonte de eventos não lida = nenhuma linha (a da estabilidade cobre)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D8",
+      "Tipo": "Positivo",
+      "Nome": "Inicialização (evento 100): MEDIANA das até 10 medições mais recentes (par = média das duas do meio); 120 s = aviso, 119 s = conforme (InicializacaoAvisoSeg); medição zero ignorada; sem medição = informação; atrasos (101–109): o maior de cada item, os 3 maiores, com o tipo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D9",
+      "Tipo": "Positivo",
+      "Nome": "Desempenho: CPU = média SEM a primeira de 3+ amostras (com 2, todas); 85% = aviso, 84% = conforme; memória 89% conforme, 90% aviso, 96% aviso, 97% falha; utilizável abaixo de 95% de 4 GB = aviso (no limite, não); disco ocupado 90% = aviso, 89,9% = conforme; sem amostra = \"não verificado\" com o motivo do erro (acesso negado = \"exige administrador\")",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D10",
+      "Tipo": "Positivo",
+      "Nome": "Proteção: productState decodificado (0x061100 ativo e atualizado; 0x060100 desligado; 0x061110 desatualizado); nenhum antivírus ativo = falha; dois ativos ou desatualizado = aviso; Central indisponível (namespace) = informação; Defender: tempo real desligado = falha, assinaturas 2 dias nada, 3 e 6 aviso, 7 falha, passivo = informação, sem resposta com outro antivírus = informação; firewall: todos os perfis desligados = falha, um = aviso, com outro firewall = informação; UAC desligado = falha, sem aviso = aviso",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D11",
+      "Tipo": "Positivo",
+      "Nome": "Energia: Economia de energia fora da bateria = aviso, na bateria = informação; plano pelo nome ou pelo GUID conhecido, senão \"personalizado\"; na bateria com 19% = aviso, 20% = informação, na tomada = nenhuma linha; HDD = aviso; SSD e SCM = conforme; tipo não informado = informação; parte não lida = \"não verificado\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D12",
+      "Tipo": "Reproducao",
+      "Nome": "Periféricos e privacidade: desativado (22) = aviso, sem driver (28) = falha com a DESCRIÇÃO do código (antes \"@{Descricao=...}\"); desconectado (45) fora; mais de 6 com erro = 6 linhas e \"e mais N\"; sem áudio ou sem câmera = informação; bloqueio por política, pelo computador ou pelo usuário = aviso (conta de execução quando a da sessão não foi lida); em uso = informação; privacidade NÃO lida = \"não verificado\" (antes: nenhuma linha)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D13",
+      "Tipo": "Reproducao",
+      "Nome": "Data \"último em\": a MAIS RECENTE pelo INSTANTE, com ISO em UTC, ISO com fuso e [datetime] (UTC e local) misturados; data ilegível fica de fora; nenhuma = \"\" (antes: comparação pelo TEXTO — [datetime] virava \"MM/dd/yyyy\" e a evidência saía \"último em \" sem data)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "D14",
+      "Tipo": "Contrato",
+      "Nome": "Tabelas da opção 17 (o GUIA-DO-ANALISTA as cita): fontes Eventos 25 s e Desempenho, Proteção, Energia e Periféricos 15 s (paralelo 25 s, sequência 85 s); os 13 limites com os valores documentados; os pesos do índice (falha 15, aviso 5, pendência 2, teto 84 com falha, faixas 85 e 60); códigos de parada com nome e família",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "L1",
+      "Tipo": "Contrato",
+      "Nome": "Invoke-LeiturasAnalise (original) monta os 5 itens na ordem da tabela e entrega ao despacho COMUM (Invoke-FontesComPrazo): prazos 25/15/15/15/15, o texto de cada bloco = Get-BlocoLeituraAnalise; o SID da sessão SÓ para os periféricos e a letra do sistema SÓ para a energia; -Fontes filtra mantendo a ordem",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "L2",
+      "Tipo": "Contrato",
+      "Nome": "Blocos da opção 17 (rodam em runspace próprio): só comandos de LEITURA (verbos Get/Test/Join e os de pipeline, New-Object e Start-Sleep), & só de blocos LOCAIS (literal atribuído no próprio bloco ou parâmetro [scriptblock] de um bloco interno — os literais também passam por esta verificação), nenhum método que grava ou apaga (Delete, SetValue, CreateSubKey, Kill, Put, Invoke...), nenhuma variável $Script: (nada do estado do módulo) e o parâmetro do prazo em todos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "L3",
+      "Tipo": "Positivo",
+      "Nome": "Get-SidContaSessao: identidade ausente, sessão não verificada ou sem conta = \"\" (a leitura usa a conta de execução); mesma conta = o SID da execução, sem consulta; conta que não se traduz = \"\" (nunca lança)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "O1",
+      "Tipo": "Positivo",
+      "Nome": "Start-AnaliseProblemas (original) com as leituras SIMULADAS: uma leitura, com o SID da sessão e a letra do sistema; o modelo vai para $Script:Estado.Analise com \"agora\" e os segundos medidos; o log recebe SÓ INFO — o teto anunciado (85 s em sequência; 25 s em paralelo), uma linha por achado que pede ação (texto GENÉRICO para dispositivo: o nome da câmera não vai ao log) e o resumo; nenhum módulo registrado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "O2",
+      "Tipo": "Regressao",
+      "Nome": "Falhas na opção 17 não viram erro nem aviso: leituras que lançam = modelo com as 5 fontes \"não verificado\" e a linha INFO do motivo; conta da sessão não identificada = INFO e leitura na conta de execução (SID vazio); pelo Write-Log REAL, $Script:Mensagens e os contadores de erro e aviso não mudam",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "O3",
+      "Tipo": "Positivo",
+      "Nome": "Tela da opção 17 (Add-LinhasAnalise) nas larguras 60, 80, 120 e 200: nenhuma linha passa de L-1 nos três cenários; título, saúde e as 7 áreas na ordem; sem leitura, UMA linha [SEM DADO] \"não verificado\" por área de fonte, nenhum [OK] e aplicativos e inicialização apontando a estabilidade; sem modelo, a linha \"não executada nesta sessão\"; Show-AnaliseProblemas escreve UMA tela (nada com -Silencioso)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "O4",
+      "Tipo": "Contrato",
+      "Nome": "Caminho único (AST): Start-AnaliseProblemas, Show-AnaliseProblemas, Start-ProgramasInicializacao, Show-ProgramasInicializacao, Show-MenuAtendimento e Show-GuiaOpcoes só por Invoke-OpcaoAnalista (que só o menu Técnico chama); as leituras (Invoke-LeiturasAnalise, Read-ProgramasInstalados, Read-ItensInicializacao) e o gravador dos CSV só pelo Start da sua opção; o histórico e os dados do atendimento só pelo submenu",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "H1",
+      "Tipo": "Positivo",
+      "Nome": "Índice = 100 − 15×falha − 5×aviso − 2×pendência; com falha, no máximo 84; piso 0; faixas Bom (85+), Atenção (60–84) e Crítico (< 60); as contagens das opções 7 e 17 SOMAM",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "H2",
+      "Tipo": "Regressao",
+      "Nome": "Cobertura: completa (10 de 10) = \"Bom\" e nível Conforme; parcial (uma opção ou fonte não lida) = \"Bom no que foi lido\" com nível NEUTRO (Info) e a opção que falta; itens não verificados citados; sem opção nenhuma = \"não avaliado\" (NaoConsultado); opções que rodaram SEM ler fonte nenhuma = índice NULO (SemDado) — nunca 100 por falta de leitura",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "H3",
+      "Tipo": "Positivo",
+      "Nome": "Linha de estado (Get-BlocoSaudeTela): sem índice calculado nada; não avaliada sem opções (NaoConsultado) ou sem fonte lida (SemDado); \"NN/100 · rótulo\" com \"(cobertura parcial: opção N)\" quando falta uma opção e \"(cobertura parcial)\" quando faltam fontes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "H4",
+      "Tipo": "Contrato",
+      "Nome": "Guia das opções ($Script:GuiaOpcoes): as 20 entradas = os números do menu Técnico (0–19), cada uma no MESMO grupo do menu, com Faz, NãoFaz, Tempo e risco (leitura 7, baixo 6, médio 4, alto 3); administrador \"sim\" exatamente nas opções [ADM] do menu; 7 e 17 somente leitura sem administrador",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "H5",
+      "Tipo": "Positivo",
+      "Nome": "Tela do guia (Add-LinhasGuia): sem número, as 20 opções por grupo; \"17\" só a 17 (faz, não faz, tempo e administrador); número fora do guia (\"99\") avisa e mostra TODAS; nenhuma linha passa de L-1 em 60, 80 e 120; o rodapé lembra que o guia só explica; Show-GuiaOpcoes: cabeçalho e UMA tela (nada com -Silencioso)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "R1",
+      "Tipo": "Contrato",
+      "Nome": "Snapshot ESQUEMA 7 (só acréscimos): Saude, Analise, Programas e Atendimento entre Equipamento e Privacidade, nulos sem as opções; no JSON, AUSENTES sem as opções e acrescentados NO FIM (nessa ordem) com elas; Saude só com a 7 ou a 17; cada seção = a conversão do modelo do estado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "R2",
+      "Tipo": "Contrato",
+      "Nome": "Seção Analise do relatório: campos na ordem (Versao … Achados), fontes com estado e erro, os achados de TODAS as áreas com área, nível, texto, evidência e próximo passo; o dispositivo com erro no campo Perifericos.ComErro[].Dispositivo; sem leitura, os 5 \"não verificado\" e NENHUMA medida inventada (nulos)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "R3",
+      "Tipo": "Contrato",
+      "Nome": "HTML: o painel (anel do índice) sempre no topo; as seções Análise, Programas e Atendimento SÓ com as opções; nenhum <script> novo (o único continua o da 7.3.7) e nenhum atributo on…= nas seções novas; texto de achado e do atendimento ESCAPADO; sem leitura, \"não verificado\" e o painel \"Não avaliada\" — \"sem problemas\" só aparece NEGADO (\"nunca como\", \"não é\") e nada diz \"nada a corrigir\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "R4",
+      "Tipo": "Contrato",
+      "Nome": "Telemetria (Get-PacoteTelemetria, com o relatório JSON da sessão na sandbox): o nome do dispositivo (no campo e no TEXTO do achado), o chamado, o técnico e a observação NÃO saem — viram pseudônimos h…; níveis, códigos e contagens continuam; o relatório LOCAL mantém tudo (controle)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "S1",
+      "Tipo": "Contrato",
+      "Nome": "Estrutura das partes da opção 17, do índice e do painel (28, 28b, 28c, 30 e 20c): até 600 linhas, UTF-8 com BOM e CRLF, o cabeçalho do projeto (\"# 8.0.0 — ...\"), \"Só definições\"; no nível superior só funções e as tabelas declaradas; toda função com a ajuda marcada (PURA, EFEITO, TELA, LEITURA DO ESTADO ou HTML); Write-Log só INFO; nenhum Write-Host",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "S2",
+      "Tipo": "Contrato",
+      "Nome": "Pureza: as funções declaradas \"pura:\" nessas partes estão em $Script:FuncoesPurasTela e passam por Get-ImpurezasFuncao (sem Windows, $Host nem estado global); as de HTML passam com o escape (ConvertTo-TextoHtml) e o .Append() do StringBuilder LOCAL, e ficam FORA da lista, como as leituras, a orquestração e as telas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "S3",
+      "Tipo": "Contrato",
+      "Nome": "Guardas do Harness: Invoke-LeiturasAnalise, Get-WinEvent e Get-CimInstance NÃO simulados lançam e registram violação (nada do Windows é lido por engano); estão nas listas de guarda",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Analise800",
+      "Id": "S4",
+      "Tipo": "Contrato",
+      "Nome": "Dublê padrão do Harness para Start-AnaliseProblemas: INERTE (não lê nada, devolve $null, registra \"Analise:Problemas\" e não toca $Script:Estado.Analise) — as suítes que despacham a opção 17 seguem sem leitura real; o original fica disponível por Use-Original",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

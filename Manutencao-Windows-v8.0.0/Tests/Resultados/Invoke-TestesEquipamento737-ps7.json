@@ -1,0 +1,434 @@
+{
+  "Suite": "Equipamento737",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T13:53:45.9725124Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 50,
+  "Falhou": 0,
+  "Total": 50,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "D",
+      "L",
+      "O",
+      "R",
+      "S",
+      "V"
+    ],
+    "GruposSolicitados": [
+      "D",
+      "L",
+      "O",
+      "R",
+      "S",
+      "V"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Equipamento737",
+      "Id": "D1",
+      "Tipo": "Contrato",
+      "Nome": "Datas: [datetime] UTC e local, ISO 8601, o formato do dsregcmd (\"... UTC\", com e sem milissegundos) e o do OMA-DM (\"yyyyMMddTHHmmssZ\") viram o MESMO instante em UTC; vazio, nulo, texto, dd/MM/aaaa e data impossível = $null (nunca \"agora\"); dias EXATOS (revisão 7.3.7: 6,9, 7 e 70 min = 0,0486…; sem arredondar), futuro = 0, ilegível = $null; ISO \"o\" em UTC",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D2",
+      "Tipo": "Contrato",
+      "Nome": "Estado de cada fonte: sem resultado = Falhou (\"não executada\"); com saída = Consultada (mesmo com erro junto); \"tempo limite\" = TempoEsgotado; acesso negado (pt e en), 0x80041003 e 0x80070005 = SemPrivilegio; outro erro = Falhou com a mensagem; nem erro nem saída = \"sem resposta\"; os textos \"não verificado — ...\" de cada estado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D3",
+      "Tipo": "Reproducao",
+      "Nome": "Windows: nome pelo CIM sem \"Microsoft\" (o ProductName do Registro diz \"Windows 10\" também no 11), 24H2 e build.UBR; último boot há 6,9 dias = Conforme e há 7 = Atencao \"ligado há 7 dias sem reiniciar\" com o passo Reiniciar (e o aviso da Inicialização Rápida, quando ligada); sem boot = SemDado; Inicialização Rápida: Hiberboot 1 com a hibernação ligada ou não informada = ligada, hibernação 0 ou Hiberboot 0 = desligada, sem valor = sem achado; reinício pendente DO WINDOWS: não lido = SemDado, nenhum = Conforme, os três sinais = Pendente nomeando cada um; Registro ausente e leitura parcial = SemDado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D4",
+      "Tipo": "Contrato",
+      "Nome": "Ficha: série útil (BIOS, depois chassi; genéricos do fabricante e curtos demais = nenhuma); portátil pelos tipos de chassi 8, 9, 10, 11, 14, 30, 31 e 32 (e só eles); pentes com o tipo SMBIOS (DDR4, DDR5), MHz e slot (o banco quando falta o slot); memória instalada = soma dos pentes; processador; fabricante, modelo e BIOS no achado informativo; ficha não lida = SemDado com o motivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D5",
+      "Tipo": "Reproducao",
+      "Nome": "Ficha nos LIMITES: memória utilizável abaixo de 75% da instalada = Atencao, exatamente 75% (ou sem pentes, ou sem a utilizável) = nada; volume com 9,9% livre = Atencao com o passo da Limpeza de Disco e 10% = Conforme, volume de 0 byte fora; bateria com 59% da capacidade de projeto = Atencao e 60% = Conforme, sem as capacidades = SemDado, sem bateria = não se aplica (sem achado), classe Win32_Battery NÃO lida = \"não verificada\" (Presente nulo), nunca \"sem bateria\"; certificados UEFI BloqueadoFirmware/KEKOEMAusente = Atencao com fabricante, modelo e BIOS no passo (outros resultados = nada); erros parciais = SemDado e lista com nulo = nada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D6",
+      "Tipo": "Reproducao",
+      "Nome": "Discos nos LIMITES: desgaste 69% = Conforme, 70% e 89% = Atencao, 90% = Falha; temperatura 69 °C = Conforme e 70 °C = Atencao; 1 erro de leitura ou de escrita NÃO corrigido = Atencao; saúde Warning (ou código 1) = Atencao, Unhealthy (ou código 2) = Falha, \"Predictive Failure\" = Falha, Degraded = Atencao; o nível do disco é o MAIS grave; tipo e barramento pelos códigos; passos de backup por nível",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D7",
+      "Tipo": "Reproducao",
+      "Nome": "Discos SEM contadores nunca viram \"sem erros\": sem administrador = \"exigem administrador\", administrador sem erro = \"(comum em USB, RAID e máquina virtual)\", acesso negado mesmo como administrador = exige administrador; Unhealthy sem contadores continua Falha; saúde desconhecida = SemDado; fonte não lida = SemDado (cmdlet ausente, consulta que falhou, tempo limite); nenhum disco = SemDado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D8",
+      "Tipo": "Contrato",
+      "Nome": "Dispositivos com erro: código 45 (desconectado agora) FORA, contado em Ignorados; 22 = Info (desativado); 14 = Pendente (reinício); os demais = Atencao com descrição e passo próprios (código sem tabela = \"código N\"); agrupados por nome (sem diferenciar maiúsculas) e código, com \"(3x)\"; ordem: gravidade e depois o nome; nenhum = Conforme \"nenhum dispositivo com erro\"; consulta que falhou = SemDado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D9",
+      "Tipo": "Contrato",
+      "Nome": "Rede da opção 7 (a situação do inventário da 7.3.6): conectada com gateway = Conforme \"rede local configurada: <tipo> com gateway (DHCP|IP fixo)\", APIPA e nenhuma placa física conectada = Falha, sem gateway = Atencao, inventário não lido = SemDado com o erro; Wi-Fi conectado = Info com o sinal, sem permissão de localização = Info, consulta que falhou = SemDado; nenhum texto com IP, MAC, SSID ou nome da placa; contas: sessão e execução diferentes = Atencao, iguais = nada, uma não verificada = não comparadas",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D10",
+      "Tipo": "Reproducao",
+      "Nome": "Entra ID pelo \"dsregcmd /status\": molduras e títulos fora, caracteres de controle removidos, o 1º valor de cada campo vale; junção Entra ID, híbrida, só AD e nenhuma; PRT = NO no Entra ID = Atencao com o texto exato (e \"— da conta de execução, não da sessão\" quando as contas diferem), YES = Conforme, ausente = SemDado, e nenhum achado de PRT fora do Entra ID; DeviceAuthStatus diferente de SUCCESS = Atencao; dsregcmd ausente, com erro ou não executado = SemDado; locatário, TenantId, DeviceId e domínio só nos campos, nunca nos textos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D11",
+      "Tipo": "Reproducao",
+      "Nome": "Intune (MDM): matrícula do provedor \"MS DM Server\" (as de outros provedores ficam fora) ou o MdmUrl = gerenciado; última sincronização OMA-DM, a mais recente entre as contas: exatamente 7 dias = Conforme e 7,1 = Atencao com o caminho de Sincronizar; sem data = SemDado; sem MDM com as matrículas LIDAS = Info \"sem gerenciamento por MDM (Intune)\"; matrículas NÃO lidas (Registro ausente ou erro em Enrollments) = SemDado e Mdm nulo, nunca \"sem gerenciamento\"; o UPN só no campo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D12",
+      "Tipo": "Reproducao",
+      "Nome": "Windows Update — política: WUServer com UseWUServer=1 = WSUS (o endereço só no campo WUServer), sem UseWUServer = a Microsoft; NoAutoUpdate=1 = Atencao; adiamentos (0 = nada), versão fixada, acesso à internet e botão escondidos, MDM (nomes vazios não contam) e \"sem política\" com o Registro LIDO e vazio; Registro NÃO lido = fonte NaoVerificada e SemDado, nunca \"padrão\" nem \"sem política\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D13",
+      "Tipo": "Reproducao",
+      "Nome": "Windows Update — histórico nos LIMITES: última instalação há 45 dias = Conforme e 45,1 = Atencao (a mais recente entre o histórico e a data do Windows; resultado 3 também é sucesso); falhas de INSTALAÇÃO (4 ou 5) nos últimos 30 dias (30 conta, 31 não) = Atencao com o código 0x… (HResult negativo vira 0x8…), sem a resolvida depois pela mesma atualização (maiúsculas não importam), sem as de desinstalação, mais de 3 títulos = \"e mais N\"; busca há 7 dias = nada e há 8 = anotada; reinício exigido = Pendente; disponíveis da última busca (baixadas e críticas contadas) = Pendente, nenhuma = Conforme, os dois com a data da busca; busca que falhou ou leitura parcial = SemDado sem afirmar \"nenhuma pendente\"; histórico não lido = SemDado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D14",
+      "Tipo": "Contrato",
+      "Nome": "Espaço do sistema (só contagem): pasta contada inteira, inexistente (\"não existe\"), não lida (\"não lido: …\") e contada em parte (tempo limite, pastas sem acesso, links não seguidos) = \"pelo menos\"; total = soma das existentes, \"pelo menos\" se alguma ficou em parte; Windows.old com o passo dos 10 dias; achados só Info, com a Limpeza de Disco em TEXTO; fonte não lida = SemDado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D15",
+      "Tipo": "Contrato",
+      "Nome": "Resumo: contagem por nível; nível geral = o mais grave; texto \"N falha(s) · N aviso(s) · N pendente(s) · N não verificado(s)\" só com os presentes (Atencao = [AVISO] na tela, revisão 7.3.7); \"nada a corrigir\" sem nenhum deles (nível Conforme ou Info); prioritários = Falha, Atencao e Pendente, nessa ordem, mantendo a ordem de chegada dentro do nível; nulos ignorados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D16",
+      "Tipo": "Positivo",
+      "Nome": "Modelo de um computador FICTÍCIO completo: versão 1, coletado no \"agora\" recebido (UTC), modo e segundos; as cinco fontes Consultadas; o resumo conta TODOS os achados das áreas; contas diferentes levam \"da conta de execução\" ao PRT; UEFI recusado chega à ficha; rede Wi-Fi com o SSID só no campo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "D17",
+      "Tipo": "Reproducao",
+      "Nome": "Modelo com TODAS as leituras perdidas (nenhum bloco, Registro, reinício, dsregcmd, rede nem identidade): cada área diz \"não verificado\" (11 SemDado) e NENHUM Conforme nem \"sem …\"/\"nenhum …\" é afirmado (sem MDM, sem política, sem bateria, nenhum pendente, nenhum dispositivo com erro); as fontes ficam Falhou; tempo limite e falta de privilégio dizem o motivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L1",
+      "Tipo": "Positivo",
+      "Nome": "Read-RegistroEquipamento com o Registro SIMULADO: versão (DisplayVersion, build, UBR), Inicialização Rápida e hibernação, política do Windows Update só com os nomes conhecidos (desconhecidos fora), AU (UseWUServer, NoAutoUpdate, AUOptions), as configurações do MDM sem PS*, *_ProviderSet e *_WinningProvider, matrículas COM provedor (as subchaves técnicas ficam fora) e a sincronização OMA-DM das contas que têm ConnInfo; só HKLM lido; nada gravado (guardas)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L2",
+      "Tipo": "Reproducao",
+      "Nome": "Read-RegistroEquipamento com FALHAS e chaves AUSENTES: a chave que falha vai para Erros (com o caminho) e o resto continua lido; Enrollments que falha = \"Enrollments: …\" (e a decisão diz \"MDM não verificado\", nunca \"sem gerenciamento\"); chaves ausentes NÃO são erro (política vazia, sem matrículas, versão e Inicialização Rápida não lidas)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L3",
+      "Tipo": "Contrato",
+      "Nome": "Read-EntraDsregcmd: sem o executável = Disponivel falso e NADA roda; com ele, Invoke-NativeCommand UMA vez com \"dsregcmd.exe\" e EXATAMENTE \"/status\" (nunca /join, /leave, /refreshprt); código diferente de 0 = \"dsregcmd retornou N\"; erro de inicialização vira o Erro; as linhas passam",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L4",
+      "Tipo": "Contrato",
+      "Nome": "Execução SEQUENCIAL (sem a coleta paralela): Invoke-BlocoParalelo uma vez por fonte, -Sequencial, cada uma com o SEU prazo (15, 20, 15, 30 e 20 s), na ordem; o bloco de cada item é o texto de Get-BlocoLeituraEquipamento; o espaço recebe as pastas como UM argumento e o prazo; saídas e erros passam por fonte; fonte sem resposta = \"sem resposta do bloco\"; -Fontes escolhe as fontes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L5",
+      "Tipo": "Contrato",
+      "Nome": "Execução PARALELA (coleta paralela ativa): UMA chamada com as cinco fontes, prazo = o maior (30 s) e limite = 5, sem -Sequencial; modo \"Paralelo\"; o item que não respondeu no prazo vira \"tempo limite\" e a decisão faz dele TempoEsgotado (\"não verificado — tempo limite esgotado\")",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L6",
+      "Tipo": "Positivo",
+      "Nome": "O despachante AUTÔNOMO recria o bloco a partir do texto e roda o bloco de ESPAÇO REAL numa árvore da SANDBOX: soma bytes e arquivos das subpastas (60 bytes em 3 arquivos), NUNCA segue a junção de dentro (o arquivo de 1000 bytes do destino não entra; contada em Links), a pasta que É uma junção não é seguida (Erro, parcial), a ausente = não existe, o caminho inválido = \"não lido\" com a mensagem ORIGINAL (sem o embrulho \"Exception calling .ctor\"); a decisão escreve \"pelo menos\" e o total",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L7",
+      "Tipo": "Positivo",
+      "Nome": "Bloco da FICHA com o CIM SIMULADO: cada classe com -OperationTimeoutSec (prazo - 2; 8.0.0+, B2: 12 classes — mais Win32_LogicalDiskToPartition, que marca a unidade virtual), textos aparados, datas em ISO UTC (1601 = nula), MHz configurado ou o nominal, slots só da memória do sistema (Use 3), só volumes fixos (DriveType 3), bateria e capacidades (root/wmi SÓ com bateria); classe que falha vai para Erros e o resto continua (e a decisão não afirma \"sem bateria\")",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L8",
+      "Tipo": "Positivo",
+      "Nome": "Blocos de DISCOS (Storage simulado) e de DISPOSITIVOS (CIM simulado): discos com nome aparado, tipo, barramento, tamanho, saúde e estado; contadores lidos (nulos ficam nulos) e o erro POR DISCO quando falham (o resto continua); Get-PhysicalDisk que falha = Erro; dispositivos pedidos SÓ com o filtro de erro e as propriedades Name, PNPClass e ConfigManagerErrorCode (o identificador da instância nunca é lido), com prazo; consulta que falha = Erro",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L9",
+      "Tipo": "Contrato",
+      "Nome": "Bloco do WINDOWS UPDATE com o COM SIMULADO (o Windows Update real nunca é tocado): histórico até 200 entradas (títulos aparados, data COM tratada como UTC; revisão 7.3.7: as categorias em minúsculas e o UpdateID aparado de cada entrada, o que faltar fica vazio); disponíveis pela busca OFFLINE (\"Online\" = falso ANTES de \"IsInstalled=0 and IsHidden=0\"); datas da última busca e instalação e o reinício exigido; histórico que falha, busca que falha (ErroPendentes, pendentes nulos) e sessão COM indisponível (só as datas e o reinício) — e a decisão não afirma \"nenhuma pendente\" sem a busca",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L10",
+      "Tipo": "Contrato",
+      "Nome": "Contrato ESTÁTICO dos blocos (AST): autônomos (nenhuma variável $Script:/$Global:/$using: nem função do módulo), só os comandos revisados (CIM, Storage, Get-Command, New-Object e o pipeline), todo Get-CimInstance com -OperationTimeoutSec, \"Online\" só recebe $false, nenhum método de instalação/download/alteração; dispositivos sem o identificador da instância; nas três partes, SÓ o que foi revisado (revisão 7.3.7: comandos e funções do módulo, \"&\" com variável local, métodos, chamadas estáticas e tipos do New-Object; atribuição só a variável local, exceto a tabela $Script:FontesEquipamento e $Script:Estado.Equipamento; nenhum redirecionamento) — e o verificador acusa as 11 violações de um trecho de controle —, Invoke-NativeCommand só com dsregcmd.exe e /status, nenhum argumento /join, /leave ou /refreshprt e nenhum BSSID lido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "L11",
+      "Tipo": "Contrato",
+      "Nome": "Pastas da estimativa de espaço (Get-AlvosEspacoEquipamento): da mais leve à mais pesada — cache do Windows Update (pela raiz do Windows), relatórios de erro (ProgramData\\Microsoft\\Windows\\WER), Lixeira e Windows.old na unidade do Windows",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O1",
+      "Tipo": "Positivo",
+      "Nome": "Start-DiagnosticoEquipamento com TODAS as leituras simuladas: cada leitura uma vez (o Wi-Fi porque há placa Wi-Fi), as pastas do espaço chegam às leituras com prazo, o modelo vai para $Script:Estado.Equipamento com \"agora\" e os segundos medidos; o log recebe SÓ INFO (início com o teto do modo usado — em sequência a soma dos prazos, 100 s; em paralelo o maior, 30 s —, um por achado prioritário com o marcador e o fim com o resumo), sem série, MAC, SSID, locatário, conta nem domínio; nenhum módulo registrado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O2",
+      "Tipo": "Reproducao",
+      "Nome": "Diagnóstico pelo Write-Log REAL: nenhum aviso nem erro em $Script:Mensagens (o que vai para o JSON e a telemetria) e os contadores de erro/aviso não mudam — o status final e o código de saída não dependem da opção 7; o diagnóstico também não registra módulo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O3",
+      "Tipo": "Reproducao",
+      "Nome": "Cada leitura que FALHA (Registro, reinício, dsregcmd, rede, pastas do espaço e as leituras com prazo) vira uma linha INFO \"<leitura> falhou (…)\" e \"não verificado\" no modelo; nada escapa, o modelo é gravado e nenhuma afirmação \"sem problemas\" sai das leituras perdidas; o Wi-Fi não é lido sem o inventário",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O4",
+      "Tipo": "Positivo",
+      "Nome": "Sem placa Wi-Fi o Wi-Fi NÃO é consultado (nada roda) e o modelo leva o estado \"sem Wi-Fi\"; inventário NÃO consultado = rede \"não verificada\" com o erro e sem Wi-Fi; certificados UEFI do diagnóstico (consulta realizada, KEKOEMAusente) chegam à ficha e a consulta NÃO realizada não; sem administrador, os contadores dos discos dizem \"exigem administrador\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O5",
+      "Tipo": "Positivo",
+      "Nome": "Tela da opção 7 (Add-LinhasEquipamento) nas larguras 120, 80, 60 e 40: nenhuma linha passa de L-1; com o modelo, os títulos das áreas, o resumo, a ficha (série, processador, memória, pentes, unidades, bateria), \"e mais N (o relatório lista todos)\" depois de 12 dispositivos, os desconectados (código 45), locatário/domínio/matrícula na linha de detalhe, a fonte do Windows Update, o espaço \"pelo menos\", os próximos passos \"->\" e o rodapé \"Somente leitura\"; sem BSSID; sem modelo = \"[--] … não executado nesta sessão\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O6",
+      "Tipo": "Contrato",
+      "Nome": "Opção 7 do menu Técnico: identidade, IP, diagnóstico, o diagnóstico do EQUIPAMENTO (uma vez) e só então os detalhes e a pausa, nessa ordem; o diagnóstico do equipamento que lança é contido por Invoke-ComProtecao (ERRO no log com o nome do módulo, como qualquer falha interna) e os detalhes aparecem mesmo assim",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "O7",
+      "Tipo": "Positivo",
+      "Nome": "Detalhes da opção 7 (Show-DetalhesDiagnostico): o bloco \"Equipamento e Windows\" do estado vem depois dos detalhes do diagnóstico e antes de \"Políticas de perfis\"; sem o diagnóstico do equipamento, a linha \"[--]\"; nada é coletado aqui (só leitura do estado)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "R1",
+      "Tipo": "Contrato",
+      "Nome": "Seção Equipamento do snapshot e do JSON (ConvertTo-EquipamentoRelatorio): sem modelo = nula; as áreas na ordem; da rede só a situação, as contagens, a placa principal (tipo, DHCP, gateway, APIPA e MAC) e o Wi-Fi (estado, SSID e sinal) — NENHUM endereço IP, gateway, servidor DNS, nome nem descrição de placa e nenhum BSSID; os identificadores só nos campos próprios; os achados de todas as áreas com Área, Nível, Texto e Próximo passo; os textos dos achados genéricos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "R2",
+      "Tipo": "Contrato",
+      "Nome": "Snapshot ESQUEMA 6 (só acréscimos; 8.0.0+: ESQUEMA 7, também só acréscimos — com a opção 7, o índice de saúde Saude vem depois de Equipamento): com o diagnóstico da opção 7, a seção Equipamento (a mesma do ConvertTo-EquipamentoRelatorio) no snapshot e no objeto do JSON; sem ele, Equipamento nulo no snapshot e AUSENTE do JSON; as chaves do JSON são EXATAMENTE as da 7.3.6, na mesma ordem, mais Equipamento no fim (revisão 7.3.7: o objeto é um dicionário ordenado — PSObject.Properties não enxergava a chave)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "R3",
+      "Tipo": "Contrato",
+      "Nome": "HTML (ConvertTo-SecaoHtmlEquipamento e o relatório): tudo escapado (fabricante, dispositivo e disco hostis), classes ok/warn/bad pelos níveis, \"não verificado\" para o que não foi lido (ficha, bateria não lida, MDM não verificado, política não lida), \"sem bateria (não se aplica)\" só com a classe lida, \"nenhum\" MDM só com as matrículas lidas, a fonte \"política não verificada\"; sem seção = texto vazio; o relatório inteiro leva a seção só quando houve diagnóstico",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "R4",
+      "Tipo": "Contrato",
+      "Nome": "Telemetria (Get-PacoteTelemetria, com o relatório JSON da sessão na sandbox): série, MAC, SSID, locatário, TenantId, DeviceId, UPN da matrícula, servidor WSUS, domínio e as contas da sessão e da execução NÃO saem (viram pseudônimos h…); os códigos (níveis, estados, situação) ficam como estão; o relatório LOCAL guarda os valores (controle)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V1",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P1): na tela da opção 7, TODO marcador é um achado contado no resumo — por nível, as linhas [FALHA], [AVISO], [ATENÇÃO], [SEM DADO], [OK] e [INFO] somam exatamente as contagens do resumo, sem nenhum outro marcador, nas larguras 120 e 60 (Ethernet, nenhuma placa conectada, APIPA, Wi-Fi sem permissão de localização, tudo perdido e o computador completo), e cada achado aparece com o seu texto; \"nenhuma placa de rede física conectada\" sai como [FALHA] seguido de \"-> Confira o cabo ou o Wi-Fi.\"; as placas conectadas (IPv4, gateway e DNS) e a rede Wi-Fi ficam SEM marcador (antes a tela da opção 15 entrava inteira, com um marcador por placa, e o [FALHA] do resumo não aparecia)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V2",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P2): classe do CIM que FALHA não vira item \"fantasma\" — sem Win32_Processor, Win32_PhysicalMemory e Win32_PhysicalMemoryArray o bloco devolve listas VAZIAS e SlotsTotal nulo (antes: 1 processador sem nome, 1 pente de 0 byte e 0 slot); a decisão deixa processadores, memória instalada e slots NULOS e diz por quê; tela e HTML mostram \"n/d\"; sem BatteryStaticData a bateria fica \"capacidade não verificada — a consulta ao firmware falhou\", nunca \"não informada pelo firmware\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V3",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P3): as DEFINIÇÕES do antivírus (a categoria E0789628-…, em qualquer caixa, ou o título/KB das definições) não contam como \"última atualização instalada\" — com elas recentes e a última atualização de verdade há 60 dias = Atencao (a data do próprio Windows, que conta as definições, só vale sem elas no histórico); histórico só de definições desde 92 dias = Atencao \"há pelo menos 92 dias\", desde 20 dias = SemDado, nunca Conforme; a falha se resolve com um sucesso POSTERIOR do mesmo UpdateID (caixa não importa), do mesmo KB ou do mesmo título sem a \"(Versão …)\" — a definição 1.421.5.0 que falhou some com a 1.421.6.0 instalada depois; sem nada em comum, continua falha",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V4",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P4): contadores do disco com TODOS os valores nulos (comum sem administrador, em USB e em VM) = \"não verificado\", nunca \"saudável\" com 0 erro: com administrador \"(comum em USB, RAID e máquina virtual)\", sem ele \"exigem administrador\"; erros, desgaste e temperatura NULOS no modelo e no JSON e \"não verificado\" no HTML; um valor lido basta para \"Lidos\", e o que faltar fica nulo (\"n/d\" no HTML), sem inventar 0 erro",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V5",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P5 e a matrícula engolida): a chave da política do Windows Update que FALHA deixa PoliticaWU NULA — a fonte fica \"não verificada\", nunca \"sem política\"/\"padrão\" —, e as chaves AUSENTES continuam política vazia (\"sem política\"); a matrícula de MDM cuja subchave não pôde ser lida vai para Erros (\"Enrollments: …\") e o Intune fica \"não verificado\", nunca \"sem gerenciamento\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V6",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P6 e P9): as pendentes dizem DE QUANDO é a última busca (\", em <data>\"; sem a data, \"(o Windows não informou a data dela)\") e o HTML traz a \"última busca\" ao lado da última instalação; o resumo e o HTML chamam o nível Atencao de \"aviso\" — o mesmo [AVISO] da tela —, nunca \"atenção\" (o [ATENÇÃO] é o das pendentes)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "V7",
+      "Tipo": "Reproducao",
+      "Nome": "Revisão 7.3.7 (P7 e P8): os limites e as idades usam os dias EXATOS (antes, arredondados a 1 casa): ligado há 70 min = \"há 1 h 10 min\" (não \"há menos de 1 min\"), há 6,96 dias = Conforme (não \"7 dias sem reiniciar\"); última atualização há 45,04 dias = Atencao; Intune sem sincronizar há 7,04 dias = Atencao; o HTML conta os dias COMPLETOS do último reinício (6,96 = 6); a data da BIOS é o DIA em UTC, sem converter para o fuso (meia-noite e 23h30 UTC de 01/03/2025 = 01/03/2025) — nos achados, na tela e no HTML",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "S1",
+      "Tipo": "Contrato",
+      "Nome": "Estrutura: 27-Equipamento-Leituras, 27b-Equipamento-Decisoes e 27c-Equipamento-Tela-Relatorio (8.0.0+: e a 27d, que recebeu funções delas; contagens com as movidas e as novas declaradas) com no máximo 600 linhas, UTF-8 com BOM e CRLF, cabeçalho do projeto e \"Só definições\"; no nível superior só funções e a tabela $Script:FontesEquipamento; toda função com a ajuda PURA/EFEITO; carregadas pelo .psm1 logo depois da 26b (27, 27b, 27c); 5 + 22 + 6 = 33 funções; todo Write-Log das três partes em INFO (o diagnóstico não muda o status final)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "S2",
+      "Tipo": "Contrato",
+      "Nome": "Pureza: as 26 funções PURAS da 7.3.7 (22 da 27b e 4 da 27c) estão em $Script:FuncoesPurasTela e passam por Get-ImpurezasFuncao (sem Windows, $Host nem estado global); a seção HTML passa com ConvertTo-TextoHtml e fica FORA da lista (como as do relatório); o bloco de leitura e as funções EFEITO ficam fora",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "S3",
+      "Tipo": "Contrato",
+      "Nome": "Guardas do Harness: Get-PhysicalDisk, Get-StorageReliabilityCounter, Get-Disk, Get-Volume, Get-PnpDevice, Get-ScheduledTaskInfo, Get-CimInstance, Invoke-LeiturasEquipamento, Read-RegistroEquipamento e Read-EntraDsregcmd NÃO simulados lançam e registram violação (nada real é lido pelos testes); estão nas listas GuardasBloqueio e FuncoesComEfeito",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Equipamento737",
+      "Id": "S4",
+      "Tipo": "Contrato",
+      "Nome": "Dublê padrão do Harness para Start-DiagnosticoEquipamento: INERTE (não lê nada, devolve $null, registra \"Equipamento:Diagnostico\" e não toca $Script:Estado.Equipamento) — as suítes antigas que despacham a opção 7 continuam sem leitura real; o original fica disponível por Use-Original",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

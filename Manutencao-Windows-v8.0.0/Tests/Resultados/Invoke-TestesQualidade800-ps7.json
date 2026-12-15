@@ -1,0 +1,112 @@
+{
+  "Suite": "Qualidade800",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T13:53:22.6058610Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 10,
+  "Falhou": 0,
+  "Total": 10,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "F",
+      "T",
+      "R",
+      "C",
+      "W"
+    ],
+    "GruposSolicitados": [
+      "F",
+      "T",
+      "R",
+      "C",
+      "W"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Qualidade800",
+      "Id": "F1",
+      "Tipo": "Contrato",
+      "Nome": "Medida pelo parser (Tools\\Measure-QualidadeCodigo.ps1, limites 600/150/25/6): 69 arquivos — a entrada, o módulo raiz e as 67 partes da lista do módulo, nenhuma a mais nem a menos —, 655 funções sem nome repetido, nenhum erro de parser; no pacote, a medida é a da fonte reconstruída das regiões do .psm1 empacotado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "F2",
+      "Tipo": "Contrato",
+      "Nome": "Formato: todo arquivo com BOM e CRLF, sem tabulação e sem espaço no fim da linha (7.3.7: 1 linha); linhas com mais de 200 caracteres não crescem (8.0.0: 816; 7.3.7: 631 — as tabelas das partes novas; declarado no CHANGELOG); no pacote, o .psm1 empacotado também com BOM e só CRLF",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "T1",
+      "Tipo": "Contrato",
+      "Nome": "Tamanho: nenhuma parte do módulo acima de 600 linhas (7.3.7: 10); funções acima de 150 linhas só as 6 da lista fechada (7.3.7: 10), cada uma sem crescer — o núcleo destrutivo (backup, remoção, revalidação e decisão de política, que a 8.0.0 só mudou por estrutura, ajuda e comentários) e a configuração",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "T2",
+      "Tipo": "Contrato",
+      "Nome": "Ajuda e catch: toda função com ajuda (7.3.7: 28 sem), nenhuma só com comentário de linha no lugar da ajuda (7.3.7: 1), nenhum catch vazio sem dizer por quê (7.3.7: 104)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "R1",
+      "Tipo": "Contrato",
+      "Nome": "Regras proibidas na entrada e no módulo: nenhum apelido de comando, nenhum Invoke-Expression, nenhuma atribuição em $global:, nenhum $ErrorActionPreference fora de função, nenhum arquivo longo nem erro de parser — só as regras de MEDIDA (complexidade, função longa e Write-Host fora da tela) aparecem nos achados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "C1",
+      "Tipo": "Contrato",
+      "Nome": "Complexidade agregada não cresce: funções acima de 25 até 84 (7.3.7: 87); máxima até 86 (7.3.7: 121); mediana até 8 (7.3.7: 8); aninhamento até 8 (7.3.7: 9)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "C2",
+      "Tipo": "Contrato",
+      "Nome": "Teto por função: toda função acima de 25 está na lista fechada (84, com o valor desta entrega) e não passa do seu teto — função nova ou alterada que cruza 25, ou que cresce, reprova; a lista só diminui",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "C3",
+      "Tipo": "Contrato",
+      "Nome": "As 3 funções da 7.3.7 que cresceram na 8.0.0, com o motivo: Write-JsonReport 24 → 25 e Write-FinalReport 13 → 14 (E11: o relatório sai com dados do atendimento mesmo sem pedido) e ConvertTo-ObjetoRelatorioJson 9 → 12 (esquema 7) — não passam desses valores",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "C4",
+      "Tipo": "Contrato",
+      "Nome": "Duplicação não cresce: janelas de 6 linhas iguais até 12 (7.3.7: 13) e ocorrências até 26 (7.3.7: 29)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Qualidade800",
+      "Id": "W1",
+      "Tipo": "Contrato",
+      "Nome": "Write-Host fora das partes de tela: lista FECHADA por arquivo, 38 (7.3.7: 37) — o +1 é a pergunta do atendimento (29b); as outras são as mensagens de console da 7.3.7, só que a divisão mudou a parte de duas (o aviso do CHKDSK foi de 13 para 13b; o \"Operação IRREVERSÍVEL\" de 23 para a tela 23b)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

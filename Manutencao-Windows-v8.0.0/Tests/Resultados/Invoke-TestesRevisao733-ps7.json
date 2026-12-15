@@ -1,0 +1,256 @@
+{
+  "Suite": "Revisao733",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T13:58:59.9688612Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 28,
+  "Falhou": 0,
+  "Total": 28,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "V",
+      "L",
+      "T",
+      "D",
+      "A"
+    ],
+    "GruposSolicitados": [
+      "V",
+      "L",
+      "T",
+      "D",
+      "A"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Revisao733",
+      "Id": "V1",
+      "Tipo": "Contrato",
+      "Nome": "Todas as 452 funções da 7.3.2 continuam presentes; assinaturas IGUAIS, salvo exatamente as declaradas com \"ASSINATURA:\" (Get-DecisaoFundoAzul e Set-CoresConsole, parâmetros novos e opcionais)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "V2",
+      "Tipo": "Contrato",
+      "Nome": "Corpos alterados e funções novas contra a 7.3.2 = EXATAMENTE os declarados para 7.3.3-tela-imagem (11 alteradas, 3 novas), cada um com motivo; 455 funções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "V3",
+      "Tipo": "Contrato",
+      "Nome": "Constantes de primeiro nível: nenhuma removida; alteradas/novas = exatamente as declaradas ($Script:Versao, $Script:Schema e $Script:FuncoesPurasTela)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "V4",
+      "Tipo": "Contrato",
+      "Nome": "As três funções puras novas (Get-ModeloEstadoTela, Format-TelaPrincipalEnxuta, Get-SequenciaPaletaConsole) estão em $Script:FuncoesPurasTela e não têm I/O, host nem estado global (parser)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "V5",
+      "Tipo": "Reproducao",
+      "Nome": "Esquema: as MESMAS 67 chaves e os mesmos valores de TemaCores; o PADRÃO passa a Azul (decisão do usuário) no esquema, no config.json e no config.schema.json (7.3.6+: 71 chaves — as 67 e, pelo nome, as quatro da Rede e Impressão)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "L1",
+      "Tipo": "Contrato",
+      "Nome": "Linhagem: 7.3.3-tela-imagem (pai 7.3.2-ajustes-visuais) no manifesto; o atual é ele ou um descendente estrito; com a 7.3.3 atual, a origem é o ZIP da 7.3.2 com hash exato; descende da 7.3.1, da 7.3.0-refatoracao e da 7.12.0",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "L2",
+      "Tipo": "Contrato",
+      "Nome": "Versão do release atual (7.3.3 ou descendente) coerente: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -> CHANGELOG existente), .bat (2x), config.json, README e .NOTES",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T1",
+      "Tipo": "Reproducao",
+      "Nome": "Tela principal REAL (Show-TelaPrincipal) em 120x50: moldura de 64 \"=\" em ciano, faixa e versão, \"PC:\" e \"Usuário logado:\", linha de estado; SEM os painéis de segurança e de políticas; seções na ordem aprovada com linha em branco entre elas; opções na ordem da tela aprovada; \"[ 0] Sair\" separado (7.3.4+: cabeçalho COMPLETO de antes — moldura na largura, versão na linha do PC, \"Conta (sessão e execução):\", sem \"Privilégio:\" no estado; 7.3.6+: seis seções — \"--- REDE E IMPRESSÃO ---\" antes de \"--- CONFIGURAÇÃO ---\" — e 15 e 16 antes de 10 na ordem)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T2",
+      "Tipo": "Positivo",
+      "Nome": "Linha de estado FAIL-CLOSED (modelo puro): \"Segurança: OK\" SÓ com os três itens conformes numa consulta recente e completa; sem consulta, falha, antiga, incompleta, item em atenção/pendente/sem dado ou painel ausente => nunca OK, sempre com \"(opção 7)\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T3",
+      "Tipo": "Positivo",
+      "Nome": "Alertas na linha de estado SÓ quando há alerta: consulta AD indisponível, disco com pouco espaço, relatório sem destino, simulação ligada, sessão sem elevação (\"[ADM] = requer administrador\") e configuração inválida; sem alerta, nenhum desses blocos",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T4",
+      "Tipo": "Regressao",
+      "Nome": "Identidade nunca omitida nem cortada: mesma conta = \"Usuário logado:\"; contas diferentes e sessão 0 com os rótulos inequívocos; contas longas (CJK) inteiras em pedaços de 20 a 160 colunas (7.3.4+: mesma conta = \"Conta (sessão e execução):\")",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T5",
+      "Tipo": "Contrato",
+      "Nome": "Larguras 20–160 x alturas 14–50 (oito fixturas, com e sem elevação): nenhuma linha passa da janela; opções 0–14 sempre — 7.3.6+: 0–16 — (nas páginas quando não cabe, cada página cabe); \"SEM BACKUP\" e \"próximo início\" nunca partidos; identidade presente",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T6",
+      "Tipo": "Positivo",
+      "Nome": "Ordem de compactação: 120x50 completa (nível 0); 120x30 com e sem elevação mantém a moldura e as linhas em branco ENTRE as seções (nível 3); 80x25 sem moldura mas com as 15 opções; 80x14 em páginas com o cabeçalho, a linha de estado e \"Página n/N\" em cada uma (7.3.4+: cabeçalho completo — 120x30 no nível 4, com a moldura; páginas com o cabeçalho numa linha; 7.3.6+: 120x30 no nível 6 — sem a dica e os separadores do bloco, cabeçalho e os 5 itens inteiros —; 120x50 com as seis seções; 80x25 com as 17 opções)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T7",
+      "Tipo": "Reproducao",
+      "Nome": "Estado curto da opção entre parênteses, na cor do estado (motivo completo na opção 7): 12 \"(bloqueada)\", 5 e 13 \"(só avaliação)\", simulação \"(simulada)\", \"(HABILITADA)\"; sem elevação \"[ADM]\" só nas opções que exigem administrador e sem \"(…)\" de acesso (7.3.4+: 5 e 13 \"(HABILITADA)\"; \"(só avaliação)\" com a trava destrutiva da execução)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T8",
+      "Tipo": "Regressao",
+      "Nome": "Modo silencioso: só o menu (sem moldura, faixa, identidade nem linha de estado); opções 0–14 (7.3.6+: 0–16) com o rótulo da 13; sem elevação, a legenda [ADM] completa numa linha",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T9",
+      "Tipo": "Regressao",
+      "Nome": "Menu técnico REAL: 5 redesenhos sem NENHUMA consulta ao Windows, a linha de estado em todos, opção inválida na tela seguinte; em 80x14 \"P\" mostra a página 2 sem despachar opção",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "T10",
+      "Tipo": "Contrato",
+      "Nome": "Sem escape nem cor sem texto: nenhum segmento com ESC; ciano só na moldura, na faixa e nos títulos de seção; amarelo/vermelho sempre com o texto do estado (em 12 fixturas, 80 e 120 colunas)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "D1",
+      "Tipo": "Reproducao",
+      "Nome": "Opção 7 (Show-DetalhesDiagnostico): o painel de segurança E o de políticas (saíram da tela principal) e a nota COMPLETA de toda opção com estado (12, 5 e 13), cada uma uma vez",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "D2",
+      "Tipo": "Contrato",
+      "Nome": "Rótulo da 7 = \"Diagnóstico e detalhes\" (tela aprovada) no modelo e na tela; o despacho da 7 continua só a NOVA CONSULTA (Start-SystemDiagnostics), nunca a atualização de certificados (parser)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A1",
+      "Tipo": "Positivo",
+      "Nome": "Decisão PURA: com VT, console clássico e Windows Terminal => azul-marinho #012456 pela paleta (13,51:1); terminal padrão do Windows (pseudoconsole) => DarkBlue do esquema (regra da 7.3.2, motivo dito); fundo já azul, saída redirecionada, NO_COLOR, silencioso, alvo não azul e branco fraco => nada; sem VT = 7.3.2",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A2",
+      "Tipo": "Reproducao",
+      "Nome": "PADRÃO: com a configuração padrão (TemaCores=Azul) num console clássico com VT, a inicialização pinta UMA vez o azul-marinho (Set-CoresConsole DarkBlue/White com a cor 1,36,86) e limpa a tela; o mapa de cores é validado contra o azul-marinho (toda cor usada >= 4,5:1)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A3",
+      "Tipo": "Positivo",
+      "Nome": "Devolver: trocar para Auto devolve UMA vez as cores originais E a cor DarkBlue original (0,55,218) com OSC 104 (cor do esquema); Restore de novo não toca o console; sem tema aplicado, nada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A4",
+      "Tipo": "Positivo",
+      "Nome": "Windows Terminal (WT_SESSION; esquema ilegível): pinta o azul-marinho pela paleta; o mapa é validado contra a Campbell com o fundo azul-marinho (motivo dito); ao devolver, só o OSC 104 (sem cor \"original\" inventada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A5",
+      "Tipo": "Positivo",
+      "Nome": "Terminal padrão do Windows (pseudoconsole sem WT_SESSION): DarkBlue pelos atributos, sem cor de paleta (a ponte do Windows não a repassaria) e o motivo diz como ter o azul-marinho exato",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A6",
+      "Tipo": "Contrato",
+      "Nome": "Get-SequenciaPaletaConsole: exatamente \"ESC]4;4;rgb:01/24/56 ESC\\\" e, com -Repor, \"ESC]104;4 ESC\\\" depois da cor; RGB inválido ou ausente => nenhuma cor",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A7",
+      "Tipo": "Contrato",
+      "Nome": "Parser: a ÚNICA sequência de escape do código está em Get-SequenciaPaletaConsole (ESC só lá), chamada só por Set-CoresConsole, que é o único que escreve no [Console] e só é chamada por Enable-FundoAzul/Restore-CoresConsole; nada de SetConsole*; o harness guarda Set-CoresConsole e Read-PaletaConsole e trata a saída como redirecionada por padrão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A8",
+      "Tipo": "Positivo",
+      "Nome": "Saída do menu com o azul-marinho: Invoke-Main devolve as cores e a cor da paleta e limpa a tela ANTES do relatório final",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao733",
+      "Id": "A9",
+      "Tipo": "Regressao",
+      "Nome": "Determinismo dos testes: com o PADRÃO Azul e sem dublê da saída, a inicialização não pinta (o harness trata a saída como redirecionada, como no gate) e diz por quê",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+﻿{
+    "Suite":  "Revisao735",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-09T23:48:41.9819152Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  43,
+    "Falhou":  0,
+    "Total":  43,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "V",
+                                               "L",
+                                               "H",
+                                               "S",
+                                               "E"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "V",
+                                               "L",
+                                               "H",
+                                               "S",
+                                               "E"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "V1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Todas as 455 funções da 7.3.4 continuam presentes, com as assinaturas IGUAIS (nenhuma declarada com \"ASSINATURA:\" na 7.3.5)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "V2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Corpos alterados contra a 7.3.4 = EXATAMENTE os 15 declarados para 7.3.5-cabecalho-proposta, cada um com motivo; funções novas = exatamente as 2 declaradas; 457 funções",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "V3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Constantes de primeiro nível: nenhuma removida nem nova; alteradas = exatamente as três declaradas ($Script:Versao, $Script:PainelMarcadores, $Script:FuncoesPurasTela)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "V4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Estrutura: Format-TelaConfiguracoes e Format-TelaPrincipal MOVIDAS para a 14g com o texto IGUAL ao da 7.3.4 (declaradas); as duas funções novas na 14c e na lista de pureza; 39 arquivos; as partes tocadas (14, 14b, 14c, 14d, 14g, 20) com no máximo 600 linhas (7.3.6+: Format-TelaPrincipal só com a troca declarada na 7.3.6 — o comentário de contrato \"Opções 0–14\" passou a \"Opções 0–16\"; desfeita essa troca, o texto é o da 7.3.4 —; 43 arquivos, os 39 e as quatro partes da Rede e Impressão)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "L1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Linhagem: 7.3.5-cabecalho-proposta (pai 7.3.4-sem-travas) no manifesto; o atual é ele ou um descendente estrito; com a 7.3.5 atual, a origem é o ZIP da 7.3.4 com hash; descende da 7.3.4, 7.3.3, 7.3.0-refatoracao e 7.12.0",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "L2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Versão do release atual (7.3.5 ou descendente) coerente: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -\u003e CHANGELOG existente), .bat (2x), config.json, README e .NOTES",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "H1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Tela principal REAL (Show-TelaPrincipal) 120x40: \"Manutenção Windows\" ciano e \"v\u003cversão\u003e · Interface técnica · Interativo\" cinza terminando na margem; \"Windows 11 | PC-EXEMPLO | IP 192.168.0.10 | Administrador\"; conta e contexto em CINZA; separadores \"─\"; \"Segurança do sistema\" ciano com \"Última consulta: … · há 3 min; válida até …\" cinza na margem; os 5 itens \"[marcador] rótulo estado\"; a dica; estado SEM \"Segurança:\"; sem moldura nem faixa; seções do menu",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "H2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Tamanho mais comum (120x30): o cabeçalho e o bloco ficam INTEIROS (5 itens, dica e separadores); o menu perde só os títulos de seção; nenhuma linha passa da janela e a tela cabe sem páginas (7.3.6+: com 15 e 16 a tela vai ao nível 6 — cabeçalho e os 5 itens INTEIROS, sem a dica \"7: nova consulta\" e sem os dois separadores —; cabe sem páginas, com as opções 0–16)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "H3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Larguras 20–160 x alturas 14–50 (seis fixturas, com e sem elevação): nenhuma linha passa da janela (largura de exibição); opções 0–14 sempre — 7.3.6+: 0–16 — (páginas quando não cabe, cada página cabe); identidade e versão presentes; \"Segurança do sistema\" presente; \"SEM BACKUP\" nunca partido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "H4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Cinza com alerta amarelo: \"Sem elevação\" amarelo na linha do sistema; \"Consulta AD: indisponível\" com o rótulo cinza e o valor amarelo; conta \"Não identificado\" amarela; \"[ADM] = requer administrador\" amarelo na linha de estado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "H5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Telas secundárias (Show-Cabecalho: Configurações e menu doméstico) com o MESMO cabeçalho: título e versão na mesma linha, \"Windows 11 | PC-EXEMPLO | …\", conta em cinza e \"Log: \u003cnome\u003e\"; sem moldura nem faixa",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "H6",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "A linha de estado não repete o bloco: o modelo marca Origem \"Painel\" em Segurança/disco/relógio e devolve o Painel; com o bloco na tela, nenhum \"Segurança:\", \"Disco C:\" ou \"Data e hora:\" no estado — a disco e relógio em alerta aparecem só no bloco",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Pendência = \"[ATENÇÃO]\" (amarelo) com \"Aguardando reinício\" (amarelo), no cabeçalho E na opção 7; o título é \"Segurança do sistema\" no modelo e \"--- SEGURANÇA DO SISTEMA ---\" na opção 7; os demais marcadores continuam ASCII",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Recurso ASCII: \"[ATENÇÃO]\" vira \"[ATENCAO]\" com a MESMA largura; os símbolos continuam trocados e as demais letras mantêm os acentos (\"Domínio da máquina:\")",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Situação da consulta na margem por estado: recente \"Última consulta: HH:mm · há N min; válida até HH:mm\" (cinza); INCOMPLETA, ANTIGA e FALHOU em AMARELO, sem \"Última consulta\" nos dois últimos; não consultado em cinza",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Horário pela idade MONOTÔNICA sobre o relógio ATUAL (-AgoraUtc): depois de um ajuste do relógio, \"Última consulta\" e \"válida até\" acompanham o relógio novo (coleta há 3 min =\u003e agora − 3 min e agora + 27 min), não o horário gravado na coleta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Firmware sem UEFI (Secure Boot \"não suportado\"): certificados \"Não se aplica (firmware sem UEFI)\" em [INFO], não \"[AVISO] Migração 2023 não iniciada\"; com UEFI, a migração não iniciada continua aviso",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S6",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Pedido da opção 12 POSTERIOR a uma coleta ANTIGA: o item de certificados (o pedido) não é \"(anterior)\"; TPM e Secure Boot da coleta antiga continuam \"(anterior)\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S7",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Data e hora: sem sincronização \"Não sincronizado nesta execução\" (sem \"(opção 8)\", que não existe no menu doméstico nem na Auditoria); sincronizado com a DATA (\"Sincronizado às HH:mm de dd/MM (fonte)\")",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S8",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Compactação do bloco: -SoAlertas deixa disco e data/hora só com alerta (SEM DADO e AVISO ficam; INFO e OK saem); -UmaLinha mostra título, situação curta e todos os itens com o marcador na cor do nível; -SemDica tira só a dica",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S9",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Estado FALHOU pela idade MONOTÔNICA: depois de um ajuste do relógio, \"Atualização FALHOU — dados de dd/MM HH:mm (há N)\" acompanha o relógio novo (não o horário gravado na coleta); sem dados, \"Consulta FALHOU — sem dados\", sem horário",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S10",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Sem coleta (verificação inicial desligada; 1ª consulta que falhou sem dados) o bloco continua com os CINCO itens: \"Disco do sistema\" como os demais itens sem dado ([--] \"Não consultado\" / [SEM DADO])",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "S11",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Disco ilegível (a leitura do disco falhou, com a coleta feita): \"Disco C:\" com \"[SEM DADO]\" amarelo fica no bloco também quando disco e data/hora só entram com alerta (120x30 e 80x25), uma vez só — a 7.3.4 o tirava da tela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Linha fluida: bloco maior que a linha quebra MANTENDO a cor de cada segmento (rótulo na cor padrão, valor de alerta AMARELO em todas as linhas); nenhuma linha começa com \"·\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Linha fluida mede pela LARGURA DE EXIBIÇÃO: blocos com caracteres largos (CJK) não passam da janela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Páginas: com 10 páginas ou mais o rodapé \"[Página 10/10]\" é medido de verdade — nenhuma página (mais o prompt) passa da altura",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Páginas: trecho fixo grande demais fica fixo EM PARTE — o título continua em TODAS as páginas (antes só na 1ª); nada é omitido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Páginas: nenhuma página começa com a CONTINUAÇÃO de um item (linha recuada sem número, ex.: \"(bloqueada)\") — o item vai inteiro para a página seguinte",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E6",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Título de seção sem espaço ao lado: abaixo vai o texto COMPLETO se couber numa linha, senão o MÉDIO — nunca o completo quebrado com \"·\" pendurado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E7",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Conta longa no cabeçalho: sem espaço ao lado do rótulo, a conta vai INTEIRA para a linha de baixo (antes era partida no meio do nome); nenhuma linha passa da janela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E8",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Última consulta AD: rodada da seleção que não consultou NENHUMA conta (ADConsultado pedido, StatusConsultaAD NaoConsultada) não substitui a avaliação anterior \"Indisponivel\" — o alerta continua",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E9",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Recurso ASCII automático: Test-TelaAscii usa a página de código ORIGINAL do console (guardada antes da troca para UTF-8): 1252 (sem \"─\") liga; 850 não liga",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E10",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Windows Server pelo nome do produto: Edição \"Windows Server 2022 Standard\" (geração deduzida \"Windows 10\") =\u003e \"Windows Server 2022\" no cabeçalho e no Sistema da opção 7",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E11",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Relatório final: certificados UEFI aguardando reinício DETECTADOS pelo diagnóstico (sem a opção 12) contam como reinício pendente — o relatório não diz mais \"não\" enquanto a tela diz \"Aguardando reinício\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E12",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Relatório final: inventário dos certificados INCOMPLETO (tela \"[SEM DADO] Não foi possível verificar\"), mesmo com o Registro em 0x4100, NÃO conta como reinício pendente — o relatório não diz \"SIM … detectado pelo diagnóstico\" enquanto a tela diz que não verificou",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E13",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Linha fluida: o marcador entre colchetes (\"[SEM DADO]\") não se parte e fica AMARELO quando o bloco quebra; na tela (bloco numa linha, 20–28 colunas) nenhuma linha termina em \"[SEM\" nem começa com \"DADO]\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E14",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Páginas abaixo de 24 colunas (a continuação do menu tem recuo 2): nenhum item do menu é partido entre páginas e cada página cabe na janela (20–23 colunas, alturas 20/30/40, com e sem elevação)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E15",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Páginas: com um item do menu maior que o corpo que sobraria, o trecho fixo DIMINUI até o item caber (antes ia a zero): o título fica em TODAS as páginas, nenhum item é partido, nada é omitido e cada página cabe",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E16",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Linha fluida: o \"·\" solto só fica com a palavra anterior quando CABE nela — palavra com a largura útil (ou útil − 1) seguida de \" · \" não gera linha maior que a janela; nada se perde",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E17",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Cabeçalho compacto com UM bloco de contexto (SYSTEM na sessão 0, grupo de trabalho): rótulo e valor juntos e em cinza — \"Domínio da máquina: grupo de trabalho WORKGROUP\", nunca \"Domínio da máquina:  | grupo de trabalho\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E18",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Páginas: com o cabeçalho INTEIRO cabendo no trecho fixo mas o maior item do menu maior que o corpo que sobraria, o fixo também diminui até o item caber — nenhum item partido (ModoSimulacao 20x40, IdentidadeLonga 24x40; com e sem elevação)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E19",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Linha fluida: texto entre colchetes MAIOR que a linha quebra por palavra, sem partir palavra no meio (a 7.3.4 cortava assim a frase entre colchetes), e \"[\" sem \"]\" no mesmo segmento não cola o resto; nenhuma linha passa da janela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao735",
+                      "Id":  "E20",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Abaixo de 40 colunas o aviso de janela estreita vem DEPOIS do título: o trecho fixo das páginas, quando existe, começa pelo título (nunca só o aviso, que repetia 2 linhas e criava páginas sem ganho); o aviso continua na tela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

@@ -1,0 +1,214 @@
+{
+  "Suite": "Revisao732",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "FD89308E00CB6ECEF3D9761E32019A03DCD634BF08A1F7E910093CCC5C41B89F",
+  "DataUtc": "2026-11-20T16:55:01.0060826Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.0",
+  "Edicao": "Core",
+  "Passou": 1,
+  "Falhou": 22,
+  "Total": 23,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "V",
+      "L",
+      "C",
+      "A"
+    ],
+    "GruposSolicitados": [
+      "V",
+      "L",
+      "C",
+      "A"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Revisao732",
+      "Id": "V1",
+      "Tipo": "Contrato",
+      "Nome": "Todas as 442 funções da 7.3.1 continuam presentes com as MESMAS assinaturas (inclusive a aninhada New-DefNavegador)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "V2",
+      "Tipo": "Contrato",
+      "Nome": "Corpos alterados e funções novas contra a 7.3.1 = EXATAMENTE os declarados para 7.3.2-ajustes-visuais (5 alteradas, 10 novas), cada um com motivo; 452 funções",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "V3",
+      "Tipo": "Contrato",
+      "Nome": "Constantes de primeiro nível: nenhuma removida; alteradas/novas = exatamente as declaradas ($Script:Versao, $Script:Schema e $Script:FuncoesPurasTela)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "V4",
+      "Tipo": "Contrato",
+      "Nome": "As três funções puras novas (Add-LinhasTextoTela, Format-TelaConfiguracoes, Get-DecisaoFundoAzul) estão em $Script:FuncoesPurasTela e não têm I/O, host nem estado global (parser)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "V5",
+      "Tipo": "Reproducao",
+      "Nome": "Esquema: as MESMAS 67 chaves; TemaCores com padrão Auto e o valor novo Azul (\"azul\" vira a forma canônica); config.json continua Auto; config.schema.json lista Azul",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "L1",
+      "Tipo": "Contrato",
+      "Nome": "Linhagem: 7.3.2-ajustes-visuais (pai 7.3.1-tela-referencia) no manifesto; o atual é ele ou um descendente estrito; com a 7.3.2 atual, a origem é o ZIP da 7.3.1 com hash exato; descende da 7.3.0-refatoracao e da 7.12.0",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "L2",
+      "Tipo": "Contrato",
+      "Nome": "Versão do release atual (7.3.2 ou descendente) coerente: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -> CHANGELOG existente), .bat (2x), config.json, README e .NOTES",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C1",
+      "Tipo": "Reproducao",
+      "Nome": "Em 80 colunas NENHUMA linha da tela de Configurações (cabeçalho + corpo, medida nos registros do console) passa de 79 colunas, em cinco estados que alongam a tela (na 7.3.1 o rodapé tinha ~100 colunas)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C2",
+      "Tipo": "Reproducao",
+      "Nome": "Detalhes na LINHA DE BAIXO (recuo 9): ressalva do Entra (9), motivo do destino ausente (11) e destino do relatório (19, \"destino \" + começo do caminho na mesma linha); a linha do item fica só com o valor",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C3",
+      "Tipo": "Positivo",
+      "Nome": "Larguras 20–160 x cinco estados: nenhuma linha passa de Largura-1; cada número de item (1–19, 4b) aparece UMA vez abrindo a sua linha; cada chave SOMENTE LEITURA também, a partir de 50 colunas (abaixo disso a chave de 35 letras é partida, como toda palavra maior que a linha); \"[ 0] Voltar\" uma vez",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C4",
+      "Tipo": "Contrato",
+      "Nome": "Uma linha = UM segmento (um registro no console, como na 7.3.1), exceto o título com a nota à direita; títulos \" --- TÍTULO ---\" num segmento só, na cor da seção",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C5",
+      "Tipo": "Positivo",
+      "Nome": "Desenho por largura: a partir de 67 colunas \"[ n] Rótulo ..... valor\" com o valor na coluna 50 (pontos como na 7.3.1); até 66 colunas, rótulo numa linha e valor na de baixo com recuo 9 (sem pontos)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C6",
+      "Tipo": "Reproducao",
+      "Nome": "Avisos das opções quebrados por PALAVRA na largura (item 15 em 60 colunas): cada registro cabe em 59 colunas e só tem palavras inteiras do texto (na 7.3.1, uma linha de ~150 colunas partida pelo console)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C7",
+      "Tipo": "Regressao",
+      "Nome": "Contrato de registros da 7.3.1 mantido em 80 e 120 colunas: títulos num registro, \"[19] Relatório final ao sair (JSON / HTML) ....\" num registro, \"[ 0] Voltar\", chaves SOMENTE LEITURA \"CHAVE ....\"; \"destino \" com o começo do caminho no MESMO registro mesmo com caminho longo em 80 colunas",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "C8",
+      "Tipo": "Reproducao",
+      "Nome": "Item 4b: o catálogo de navegadores vai para o DETALHE quebrado por palavra (na 7.3.1, \"[...]\" num token só, partido no meio de nomes pelo console)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A1",
+      "Tipo": "Positivo",
+      "Nome": "Decisão PURA (matriz): só pinta com tela interativa, sem NO_COLOR, saída no console e paleta efetiva com DarkBlue escuro e texto branco >= 4,5:1; Windows Terminal (sem paleta), fundo já azul, DarkBlue claro e branco fraco NÃO pintam",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A2",
+      "Tipo": "Contrato",
+      "Nome": "PADRÃO (Auto) e os temas Claro, Escuro e SemCores NUNCA tocam o console, mesmo num console clássico interativo com paleta legível (nenhuma troca de cores, nenhuma limpeza de tela)",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A3",
+      "Tipo": "Positivo",
+      "Nome": "TemaCores=Azul num console clássico (Campbell, Black/Gray): pinta UMA vez (DarkBlue/White) e limpa a tela; o mapa de cores é validado contra o azul EFETIVO (toda cor usada >= 4,5:1; vermelho e verde viram a cor do texto); repetir não pinta de novo",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A4",
+      "Tipo": "Positivo",
+      "Nome": "Devolver: com o azul aplicado, trocar para Auto devolve as cores ORIGINAIS (Black/Gray) uma vez; Restore-CoresConsole de novo não toca o console; sem azul aplicado, Restore não faz nada",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A5",
+      "Tipo": "Positivo",
+      "Nome": "TemaCores=Azul SEM pintar: Windows Terminal (paleta não verificável) => Auto sem cores e o motivo; NO_COLOR, execução silenciosa, modo Auditoria e saída redirecionada => nenhuma troca de cores",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A6",
+      "Tipo": "Positivo",
+      "Nome": "Configurações, item 13: \"[5] Azul\" liga o tema NESTA sessão e pinta (console clássico); voltar a \"[1] Auto\" devolve as cores; no Windows Terminal nada é pintado e a tela seguinte diz por quê",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A7",
+      "Tipo": "Positivo",
+      "Nome": "Saída do menu: com o azul aplicado, Invoke-Main devolve as cores e limpa a tela ANTES do relatório final (que sai nas cores do operador); sem azul, nada é tocado",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    },
+    {
+      "Suite": "Revisao732",
+      "Id": "A8",
+      "Tipo": "Contrato",
+      "Nome": "Parser: Enable-FundoAzul só é chamada por Initialize-TemaCores, dentro do ramo TemaCores=Azul; Restore-CoresConsole só por Initialize-TemaCores, Invoke-Main e o FINALLY de Invoke-ManutencaoWindows; a inicialização pinta ANTES do log; Set-CoresConsole é função com efeito na sandbox",
+      "Resultado": "FAIL",
+      "Detalhe": "condição falsa"
+    }
+  ]
+}

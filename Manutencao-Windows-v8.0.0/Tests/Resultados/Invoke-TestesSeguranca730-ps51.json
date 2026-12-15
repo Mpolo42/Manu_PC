@@ -1,0 +1,114 @@
+﻿{
+    "Suite":  "Seguranca730",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-10T00:02:47.8692018Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  11,
+    "Falhou":  0,
+    "Total":  11,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "C",
+                                               "F"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "C",
+                                               "F"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "C1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Contadores vazios mantem todos os campos, a ordem e inteiros zero; nulos/falsos sao ignorados",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "C2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Plano misto distingue regras legadas, estados, simulacao exata, ja ausente e efeito nao confirmado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "C3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Selecao distingue elegiveis por ramo, omitidos por categoria, AD, residuos e resultados",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "C4",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Contadores preservam os itens e omitidos, incluindo resultado tipado e escolhas do operador",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F1",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Fallback: operacao negada preserva o DTO incompleto e nao le nem remove a arvore",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F2",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Fallback: caminho, reparse e cadeia negados impedem qualquer efeito e leitura final",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F3",
+                      "Tipo":  "Regressao",
+                      "Nome":  "Fallback: simulacao mantem Completo tipado e nao consulta nem remove a arvore",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F4",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Fallback: ausencia comprovada marca Completo e conserva as quantidades retornadas pelo mecanismo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F5",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Fallback: pasta presente impede Completo nas preferencias Continue e Stop",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F6",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Fallback: PermissionDenied nao terminante com Continue nao e ausencia; DTO incompleto com diagnostico",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Seguranca730",
+                      "Id":  "F7",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Fallback: PermissionDenied com Stop e capturado localmente; DTO incompleto e diagnostico, sem excecao",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

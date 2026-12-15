@@ -1,0 +1,31 @@
+{
+  "Esquema": 1,
+  "Atual": { "Id": "8.0.0-analista-suporte", "Versao": "8.0.0", "Pai": "7.3.7-diagnosticos-leitura" },
+  "Origem": { "Versao": "7.12.0", "ZipSha256": "942C221CAAD58C555898C763B18BFAD71FD7FA4F6FA138C6AFEEB890E3A7F8E7", "Motivo": "Versao publica 7.3 solicitada pelo usuario; refinamento da 7.12, sem retorno ao codigo da 7.3 historica." },
+  "OrigemAtual": { "Id": "7.3.7-diagnosticos-leitura", "Versao": "7.3.7", "Arquivo": "Manutencao-Windows-v7.3.7.zip", "ZipSha256": "9AA053E961D4159D4091812279058F697F18445F6E2CC0B7B112244F965A5F2E", "Motivo": "Pedido do usuario: analisar o StationCare Enterprise e o painel-suporte-ti e incluir os elementos como versao 8, refatorando o codigo (visual, qualidade e funcoes para o analista de suporte) sem retirar nenhuma funcao; mais os achados da opcao 7 real de 08/12 e as pendencias da 7.3.7; fonte modular da pasta Manutencao-Windows-v7.3.7, a mesma do pacote entregue (o ZIP leva o modulo empacotado)." },
+  "Releases": [
+    { "Id": "7.2.2", "Versao": "7.2.2", "Pai": null },
+    { "Id": "7.3.0-historica", "Versao": "7.3.0", "Pai": "7.2.2" },
+    { "Id": "7.4.0-rc8", "Versao": "7.4.0-rc8", "Pai": "7.3.0-historica" },
+    { "Id": "7.5.0", "Versao": "7.5.0", "Pai": "7.4.0-rc8" },
+    { "Id": "7.6.0", "Versao": "7.6.0", "Pai": "7.5.0" },
+    { "Id": "7.7.0", "Versao": "7.7.0", "Pai": "7.6.0" },
+    { "Id": "7.8.0", "Versao": "7.8.0", "Pai": "7.7.0" },
+    { "Id": "7.9.0", "Versao": "7.9.0", "Pai": "7.8.0" },
+    { "Id": "7.9.1", "Versao": "7.9.1", "Pai": "7.9.0" },
+    { "Id": "7.10.0", "Versao": "7.10.0", "Pai": "7.9.1" },
+    { "Id": "7.10.1", "Versao": "7.10.1", "Pai": "7.10.0" },
+    { "Id": "7.11.0", "Versao": "7.11.0", "Pai": "7.10.1" },
+    { "Id": "7.11.1", "Versao": "7.11.1", "Pai": "7.11.0" },
+    { "Id": "7.12.0", "Versao": "7.12.0", "Pai": "7.11.1" },
+    { "Id": "7.3.0-refatoracao-7.12.0", "Versao": "7.3.0", "Pai": "7.12.0" },
+    { "Id": "7.3.1-tela-referencia", "Versao": "7.3.1", "Pai": "7.3.0-refatoracao-7.12.0" },
+    { "Id": "7.3.2-ajustes-visuais", "Versao": "7.3.2", "Pai": "7.3.1-tela-referencia" },
+    { "Id": "7.3.3-tela-imagem", "Versao": "7.3.3", "Pai": "7.3.2-ajustes-visuais" },
+    { "Id": "7.3.4-sem-travas", "Versao": "7.3.4", "Pai": "7.3.3-tela-imagem" },
+    { "Id": "7.3.5-cabecalho-proposta", "Versao": "7.3.5", "Pai": "7.3.4-sem-travas" },
+    { "Id": "7.3.6-rede-impressao", "Versao": "7.3.6", "Pai": "7.3.5-cabecalho-proposta" },
+    { "Id": "7.3.7-diagnosticos-leitura", "Versao": "7.3.7", "Pai": "7.3.6-rede-impressao" },
+    { "Id": "8.0.0-analista-suporte", "Versao": "8.0.0", "Pai": "7.3.7-diagnosticos-leitura" }
+  ]
+}

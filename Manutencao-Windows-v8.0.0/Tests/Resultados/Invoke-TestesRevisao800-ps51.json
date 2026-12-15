@@ -1,0 +1,240 @@
+﻿{
+    "Suite":  "Revisao800",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-10T01:17:21.7985157Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  26,
+    "Falhou":  0,
+    "Total":  26,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "V",
+                                               "L",
+                                               "M",
+                                               "C",
+                                               "B"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "V",
+                                               "L",
+                                               "M",
+                                               "C",
+                                               "B"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "V1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Nenhuma das 527 funções da 7.3.7 foi retirada; as assinaturas IGUAIS menos UMA, declarada com \"ASSINATURA:\" — Get-ModeloEstadoTela, com os parâmetros da 7.3.7 (o mesmo texto) seguidos SÓ do -Saude novo, opcional ($null): as chamadas antigas continuam valendo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "V2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Corpos alterados contra a 7.3.7 = EXATAMENTE os 94 declarados para 8.0.0-analista-suporte, cada um com motivo: os 65 \"documentação:\" com o CÓDIGO igual (a mesma sequência de tokens sem comentários: só ajuda e o motivo dos catch vazios) e os 29 outros com o código de fato alterado; funções novas = exatamente as 128 declaradas; 655 funções",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "V3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Constantes de primeiro nível: nenhuma removida; alteradas ou novas = exatamente as 14 declaradas — 5 alteradas ($Script:Versao, $Script:Estado, $Script:EsquemaSnapshot, $Script:FuncoesPurasTela e $Script:CamposIdentidadeTelemetria) e 9 novas (as declaradas \"nova\") —; os códigos de saída ($Script:ExitCode), as tarefas e o resto IGUAIS; a lista de pureza com 241 nomes = 76 novos + 165 da 7.3.7",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "V4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Estrutura: 67 partes; as 21 novas, cada uma LOGO DEPOIS da parte declarada (EstruturaPorVersao, com motivo), na ordem de carga; as 101 funções movidas na parte de destino e não mais na de origem; cada função definida UMA vez; as 128 novas presentes; os \"pura:\" na lista de pureza e as demais novas fora dela; TODA parte com no máximo 600 linhas",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "V5",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Manifesto do módulo: na FONTE, FileList = ManutencaoWindows.psd1, ManutencaoWindows.psm1 e as 67 partes de Privado na ordem de carga do .psm1, iguais ao disco (as 21 novas nas posições declaradas); no PACOTE (um .psm1 só), FileList = .psd1 + .psm1",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "L1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Linhagem: 8.0.0-analista-suporte (pai 7.3.7-diagnosticos-leitura) no manifesto; o atual é ele ou um descendente estrito; com a 8.0.0 atual, a origem é o ZIP da 7.3.7 com o hash EXATO; descende da 7.3.7, 7.3.6, 7.3.5, 7.3.4, 7.3.0-refatoracao e 7.12.0",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "L2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Versão do release atual (8.0.0 ou descendente) coerente em TODAS as fontes: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -\u003e CHANGELOG existente), .bat (2x), config.json, README, .NOTES, config.schema.json ($id) e Tools\\pontos-de-mutacao.json (Versao e ReleaseIdentity)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "L3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Documentação da 8.0.0 na entrega: README com a seção \"Versão 8.0.0\" (17, 18, 19, o guia \"?\", o índice de saúde e \"sem retirar nenhuma função\"); CHANGELOG-v8.0.0.md com B1–B9, Validação e NÃO TESTADO; Tests\\TESTES-MANUAIS.md com o roteiro AN (17, 18 e 19; VM descartável para o que provoca problema); GUIA-DO-ANALISTA.md com as opções 17, 18 e 19 e o \"?\", citado pelo rodapé do guia da tela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "L4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Base de paridade da 8.0.0: Tests\\impressao-funcoes-v7.3.7.json (527 funções, com o Codigo sem comentários) e Tests\\baseline-funcoes-v7.3.7.txt (527 nomes) gerados do MESMO ZIP da 7.3.7 que a linhagem registra; cada nome da lista existe no código testado (em qualquer nível)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "M1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Modelo do menu Técnico — MUDANÇA DE CONTRATO declarada (opções e grupo novos): sete grupos na ordem, com \"Atendimento\" na coluna 1 antes de \"Configuração\"; opções 0–19 uma vez cada; \"Atendimento\" = [17] Análise de problemas, [18] Programas e inicialização e [19] Atendimento, SEM [ADM] (com e sem elevação); as [ADM] continuam 5, 8, 11, 12, 13 e 14",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "M2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Menu Técnico REAL, opções 17, 18 e 19, com e sem elevação: 17 = cabeçalho, \"Análise de problemas\" protegida (identidade e a leitura), a tela da análise e UMA pausa; 18 = o mesmo com \"Programas e inicialização\"; 19 = o submenu do atendimento no SEU Invoke-ComProtecao; nenhum UAC, nenhuma solicitação, nenhuma mensagem; \"0\" sai; nenhuma leitura a mais",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "M3",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Menu Técnico REAL, guia e opção inválida (sem elevação): \"?\" = o guia inteiro, \"?7\" e \"? 7\" = só a 7, \"?17\" = só a 17 (cada um com UMA pausa, sem UAC); \"?100\", \"20\" e \"-1\" = \"Opção inválida: \u0027\u003cop\u003e\u0027. Digite um número de 0 a 19 (ou ? para o guia das opções).\" na tela seguinte, nada executado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "M4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Linha de comando e menu Doméstico SEM mudança: os 14 parâmetros de Manutencao-Windows.ps1 com o texto IGUAL ao da 7.3.7 (hash do bloco param); o menu Doméstico com as opções 1–6 e 0 da 7.3.7 e a mensagem \"Digite um número de 0 a 6.\"; os códigos de saída e as tarefas são constantes do módulo (V3)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "M5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Renderizador ANTIGO (Format-TelaPrincipal; a tela real é a do M6) em 80 colunas — MUDANÇA DE CONTRATO declarada (as três opções novas ocupam uma linha cada na coluna única): a tela completa precisa de 25 linhas (antes 22); em 80x25 cabe sem aviso; em 80x24 ela é PAGINADA — cada página com o prompt cabe na janela, as páginas juntas trazem 0–19 uma vez cada e o rodapé de cada página diz \"as opções 1–19 valem em qualquer página\" (na 8.0.0 antes desta correção: \"1–16\"); em 100x24 e 120x24 cabe sem aviso (duas colunas)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "M6",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Tela principal REAL (Show-TelaPrincipal: estado com o índice de saúde e o renderizador enxuto) — MUDANÇA DE CONTRATO medida (17, 18 e 19, o título \"--- ATENDIMENTO ---\" e o bloco \"Saúde:\"), exata nas fronteiras da escada: completa a partir de 120x51 (120x50 no nível 1) e de 80x52; os sete títulos de seção a partir de 120x42 (nível 3; 120x41 no nível 4, sem títulos); os cinco itens de segurança a partir de 120x32 (nível 6, com e sem elevação); em 120x31 e 120x30, nível 8, só TPM 2.0, Secure Boot e Certificados UEFI; sem páginas a partir de 120x26 (nível 10), 100x26 (sem elevação, 100x27) e 80x28 (nível 9; 29 com simulação, acesso negado, outra conta ou identidade longa) — abaixo, PAGINADA, cada página com o prompt cabendo, o rodapé das páginas e as opções 0–19 uma vez; a ordem das opções; \"Saúde: não avaliada (opções 7 e 17)\" abre a linha de estado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "C1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Esquema: as 71 chaves da 7.3.7 com a definição IGUAL (impressão canônica de cada uma); a 8.0.0 não acrescenta chave (nenhuma outra, fora o que um release posterior declarar); Get-DefaultConfig com as mesmas chaves",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "C2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Config\\config.json da entrega: \"_esquema\" com a versão; toda chave do arquivo (fora as notas \"_\") existe no esquema — nenhuma chave nova nem órfã —; carregado por Import-AppConfig SEM erro e SEM aviso",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B1 — aplicativos da Microsoft Store no histórico do Windows Update (pelo serviço da Store, pelo cliente ou pelo título de pacote) ficam FORA da última instalação e das falhas, contados à parte (AppsStore e um achado Info); antes, o app instalado ontem virava a \"última atualização\" e as tentativas abortadas de apps viravam falhas; o bloco de leitura grava o serviço (ServiceID) e o cliente (ClientApplicationID) de cada registro",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B2 — unidade virtual (sem partição em disco, como a do Google Drive) fica FORA dos volumes da ficha e é contada num achado Info; a que não pôde ser conferida (Virtual nulo: as partições não foram lidas) continua na ficha; o bloco de leitura marca Virtual por Win32_LogicalDiskToPartition",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B3 — bateria numa linha só: com BatteryStaticData falhando, UMA linha da bateria (\"capacidade da bateria não verificada — a consulta ao firmware falhou (\u003cmotivo\u003e)\", motivo sem espaço nas pontas) e a \"leitura parcial da ficha\" só com as OUTRAS classes (antes: duas linhas para a mesma causa, uma delas com espaço no fim); sem erro e sem capacidade: \"não informada pelo firmware\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B4 — servidores DNS de uma placa sem repetição (sem diferenciar maiúsculas), sem espaço nas pontas, na ordem em que vieram e sem os fec0:0:0:ffff:: (Get-ServidoresDnsUnicos); ConvertTo-InventarioRede usa essa função (antes: o mesmo servidor repetido na linha da placa)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B5 — política que SÓ agenda (AUOptions=4 e NoAutoRebootWithLoggedOnUsers=1) = fonte \"Agendamento\" (\"Microsoft, com agendamento por política\") e um achado Info com o modo, nunca \"política de grupo\"; com outra chave = política de grupo; WSUS, MDM, Registro não lido e padrão como antes; Read-RegistroEquipamento lê NoAutoRebootWithLoggedOnUsers, ScheduledInstallDay e ScheduledInstallTime",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B6",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B6 — Write-ResumoSuite (Harness) devolve 1 quando NÃO consegue gravar o -ArquivoResultado (pasta inexistente na sandbox), mesmo sem caso reprovado (antes: 0, e o gate lia um resultado que não existia); gravando, devolve 0 e o JSON tem a suíte e as contagens",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B7",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B7 — [Math]::Max(0, \u003cdouble\u003e) escolhe a sobrecarga INTEIRA (1,234 vira 1); com [Math]::Max(0.0, …), Add-OperacaoRegistro guarda a duração com 2 casas (10,567 − 10,0 = 0,57 s, antes 1) e Get-TimeoutEtapaAD diz \"saldo 0.4 s\" (antes \"saldo 0 s\"); nenhum [Math]::Max(0, …) nas duas funções",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B8",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B8 — Tools\\New-Pacote.ps1: a função de cada etapa grava a saída INTEIRA no -ArquivoLog (inclusive as linhas que a tela não mostra) e o código de saída; a tela mostra só as linhas de resultado; etapa com código diferente de 0 reprova e o código fica no log; TODA execução externa passa pelo Invoke-Etapa (inclusive o gate na cópia extraída do ZIP) e as etapas internas (SHA256SUMS, ZIP, reextração, resultado e erro) gravam a própria linha no log — executadas as funções do PRÓPRIO New-Pacote (AST) com um executável de teste em processo",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao800",
+                      "Id":  "B9",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "B9 — Tools\\New-BundleModulo.ps1 diz o que faz: cada região guarda o texto NORMALIZADO (sem BOM, CRLF, sem linhas em branco no fim) e o hash é desse texto — a ajuda não diz mais \"texto INALTERADO\"; Get-TextoNormalizado faz exatamente isso",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

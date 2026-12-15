@@ -1,0 +1,106 @@
+{
+  "_esquema": "Manutencao Windows Unificada v8.0.0 - todas as chaves abaixo sao efetivamente consumidas pelo codigo. Booleanos precisam ser true/false SEM aspas; numeros sem aspas; listas em colchetes. Chave desconhecida = ERRO no modo Corporativo (fail-closed) e AVISO nos demais. Os valores deste arquivo sao IGUAIS aos padroes internos (config ausente = mesmo comportamento).",
+
+  "_versao": "7.5: VersaoConfig=2 e o formato atual. Arquivo SEM VersaoConfig e lido como versao 1 e tudo funciona (7.3.4: a versao 1 nao bloqueia mais nada). Chaves LEGADAS sao aceitas com aviso e NAO tem efeito: DiasInatividade, CriarBackupPerfil, ExcluirInativos365SemBackup, PermitirRemoverPerfisInativosAD, PerfisInativosADSemBackup e, desde a 7.3.4 (exclusao de perfis SEM TRAVAS e SEM BACKUP), ExcluirContasLocais, PermitirPoliticaLocal180, PermitirPoliticaAD9Meses, PermitirPoliticaLocal365, PermitirSelecaoSemBackup, VersaoRegraSelecaoSemBackup, PermitirRemoverPerfilDominio, PermitirRemoverContaLocal, PermitirRemoverPerfilEntraID, DestinoBackup e VerificarIntegridadeBackupPorHash. Esquema para editores: Config\\config.schema.json.",
+  "VersaoConfig": 2,
+
+  "_limpeza": "7.4.0: LimparPrefetch voltou a FALSE por padrao (nao e recomendado como rotina; o Windows recria o cache e a primeira abertura de cada aplicativo fica mais lenta). Continua disponivel como opt-in.",
+  "LimparWindowsTemp": true,
+  "LimparPrefetch": false,
+  "LimparUserTemp": true,
+  "IdadeMinimaArquivoHoras": 0,
+  "ProfundidadeMaxima": 12,
+
+  "_navegadores": "Chrome, Edge e Firefox mantem chaves proprias (compatibilidade 7.1.x). Os demais entram pelo catalogo, somente CACHE - senhas, cookies, favoritos, historico, extensoes e sessoes nunca sao tocados. Valores aceitos: Brave, Opera, OperaGX, Vivaldi, Chromium, Yandex, Waterfox, LibreWolf, PaleMoon, TorBrowser, AvastSecure, AVGSecure.",
+  "LimparChrome": true,
+  "LimparEdge": true,
+  "LimparFirefox": true,
+  "LimparOutrosNavegadores": true,
+  "NavegadoresAdicionaisHabilitados": [
+    "Brave",
+    "Opera",
+    "OperaGX",
+    "Vivaldi",
+    "Chromium",
+    "Yandex",
+    "Waterfox",
+    "LibreWolf",
+    "PaleMoon",
+    "TorBrowser",
+    "AvastSecure",
+    "AVGSecure"
+  ],
+  "IgnorarNavegadoresEmUso": true,
+
+  "_portateis": "Navegadores portateis NUNCA sao descobertos por varredura. TorBrowser aparece em NavegadoresAdicionaisHabilitados, mas a trava REAL de ativacao e a raiz explicita: com as duas listas abaixo vazias, ele nao e procurado nem limpo. Prefira o formato estruturado NavegadoresPortateisConfigurados. RaizesNavegadoresPortateis continua aceito como formato legado.",
+  "NavegadoresPortateisConfigurados": [],
+  "RaizesNavegadoresPortateis": [],
+
+  "_avancado_dados_pessoais": "Somente Firefox. places.sqlite contem HISTORICO e FAVORITOS; cookies.sqlite encerra sessoes abertas. Senhas (logins.json/key4.db) NUNCA sao removidas. Exige confirmacao digitada, nao roda com o Firefox aberto, nunca em modo Corporativo e nunca faz parte de 'Tudo'.",
+  "LimparDadosPessoaisFirefox": false,
+
+  "_avancado_perfis": "7.3.4 - exclusao de perfis SEM TRAVAS de configuracao e SEM BACKUP (nenhuma regra copia o perfil antes de remover). Perfis de conta de DOMINIO e de contas LOCAIS (conta e perfil) podem ser removidos pelas regras; perfis Microsoft Entra ID ficam SEMPRE preservados (papeis nao verificaveis localmente). Continuam: administradores e contas privilegiadas sempre protegidos (inclusive por grupo aninhado), sessoes, perfis carregados, processos, SIDs protegidos, prova de idade, revalidacao de cada alvo, plano + EXCLUIR <n> no menu, modo Auditoria e configuracao invalida (so avaliam). ForcarEncerramentoProcessos: so na Local >180 dias, com operador e ENCERRAR digitado; sem backup, o que estiver aberto se perde.",
+  "ForcarEncerramentoProcessos": false,
+
+  "_execucao_e_log": "PastaLogs vazio = Downloads (interativo) ou %ProgramData%\\Manutencao-Windows\\Logs (corporativo; criada com ACL protegida quando o processo e elevado). LimiteDetalhamentoLogMB desliga o detalhamento item a item ao ser atingido; NAO trunca nem rotaciona.",
+  "ModoSimulacao": false,
+  "PastaLogs": "",
+  "DetalharItensNoLog": true,
+  "GerarRelatorioJson": false,
+  "GerarRelatorioHtml": true,
+  "TelaAscii": false,
+  "ExigirRelatorioJsonNoCorporativo": false,
+  "RetencaoLogsDias": 30,
+  "LimiteDetalhamentoLogMB": 10,
+
+  "_assinatura": "Opcional e corporativo. Com true, assinatura Authenticode invalida ou ausente encerra a execucao com codigo 9. Mantido false por padrao para nao quebrar o uso domestico/portatil.",
+  "ExigirAssinaturaValida": false,
+
+  "_cores": "7.5: TemaCores = Auto (valida a paleta EFETIVA do console classico e so usa cores com contraste >= 4,5:1; sem paleta verificavel, como no Windows Terminal, usa a cor padrao do tema), Claro, Escuro, SemCores ou Azul. NO_COLOR tambem desliga as cores. Esses temas nunca alteram o terminal; 7.3.2: Azul pinta o fundo do console enquanto o menu esta aberto e devolve as cores originais ao sair; 7.3.3: Azul e o PADRAO (tela igual a imagem de referencia): com VT o fundo e o azul-marinho #012456 (cor DarkBlue redefinida, tambem no Windows Terminal) com texto branco; sem VT, so no console classico com o contraste comprovado. Para nao alterar o terminal, use Auto. O estado sempre aparece em marcadores de texto.",
+  "TemaCores": "Azul",
+
+  "_horario": "Em maquinas de dominio a hierarquia de tempo do AD e respeitada. MarcarComoFonteConfiavel so e aceito em controlador de dominio. A hora e sincronizada no inicio de cada execucao operacional SEM reescrever peers; ServidoresNTP so e aplicado com ReconfigurarPeersNTP=true e nunca sobre GPO (politica ilegivel = tratada como GPO).",
+  "ServidoresNTP": "pool.ntp.org,0x8 time.windows.com,0x8",
+  "SincronizarHoraNoInicio": true,
+  "ReconfigurarPeersNTP": false,
+  "ConfigurarNTPEmDominio": false,
+  "MarcarComoFonteConfiavel": false,
+
+  "_evidencia_temporal": "7.4.0: toda exclusao POR IDADE exige evidencia temporal VIGENTE: sincronizacao realizada nesta execucao ou desvio medido (w32tm /stripchart, somente leitura) dentro do limite. Fonte configurada nao basta. Validade medida em tempo monotonico.",
+  "LimiteDesvioRelogioSegundos": 300,
+  "ValidadeEvidenciaTemporalMinutos": 60,
+
+  "_seguranca": "Verificacao inicial de TPM, Secure Boot e certificados UEFI (somente leitura). A ATUALIZACAO dos certificados e um modulo separado e OPT-IN (menu Tecnico 12 / tarefa AtualizarCertificadosUEFI), pelo procedimento oficial (AvailableUpdates=0x5944 + tarefa Secure-Boot-Update); nunca reinicia a maquina. Com BitLocker ativo, o modo Corporativo so solicita com AtestarRecuperacaoBitLockerExterna=true (o administrador declara que a senha de recuperacao esta custodiada fora da maquina).",
+  "VerificarSegurancaNoInicio": true,
+  "PermitirAtualizacaoCertificadosUEFI": false,
+  "AtestarRecuperacaoBitLockerExterna": false,
+
+  "_servicing": "Manutencao completa (interface Tecnica): CHKDSK /scan -> DISM RestoreHealth -> SFC -> DISM Analyze/StartComponentCleanup. Com LimparComponentesSomenteSeRecomendado=true a limpeza so roda se a analise recomendar.",
+  "ExecutarServicingNaManutencaoCompleta": true,
+  "LimparComponentesSomenteSeRecomendado": true,
+
+  "_politicas_perfis": "7.5 - DECISAO UNICA. Precedencia: Local >365 dias (uso local ha mais de 365 dias) > AD >9 meses (ultimo logon no AD, em TODOS os DCs do dominio do SID, ha mais de 9 meses de CALENDARIO, independente do uso local; remove so o perfil local; a conta no AD e preservada) > Local >180 dias (uso local ha mais de 180 dias) > preservar. Periodos FIXOS. 7.3.4: as tres regras SEM BACKUP e SEM chave de autorizacao; identidade LOCAL: a exclusao remove a conta E o perfil (as duas acoes aparecem no plano). Administradores, contas privilegiadas no AD (associacao transitiva a grupos protegidos; adminCount so veta), sessoes, perfis carregados e processos sempre bloqueiam. AD indisponivel NAO e AD inativo. Nada e gravado no AD. Tarefas: AvaliarPerfisInativos, RemoverPerfisLocal180, RemoverPerfisAD9Meses, RemoverPerfisLocal365 (legadas ExcluirInativos365 e RemoverPerfisInativosAD mapeadas): a tarefa explicita basta para remover. SidsProtegidosAdicionais: SIDs de contas/grupos sempre protegidos. 7.9: no MENU (opcoes 5 e 13) a exclusao sem backup e a selecao descrita em _selecao_sem_backup; AD >9 meses e Local >365 dias continuam so pelas tarefas acima (CLI/RMM).",
+  "_selecao_sem_backup": "7.9 - SELECAO INTERATIVA SEM BACKUP (opcoes 5 e 13 do menu; nao ha tarefa de CLI/RMM): uso local ha 364 dias ou mais, OU ha 270 dias ou mais com a conta comprovadamente FORA do AD (ausencia completa e recente no dominio do SID, ou conta local da maquina). Remove so o PERFIL local; nenhuma conta local ou do AD e removida; nenhum processo e encerrado. 7.3.4: sem consentimento em chave. A pre-selecao nunca executa sozinha: plano final, EXCLUIR <n> e revalidacao de cada alvo.",
+  "SidsProtegidosAdicionais": [],
+  "ExigirContaADDesabilitada": false,
+  "TimeoutConsultaADSegundos": 15,
+  "MaxControladoresConsultaAD": 50,
+  "ColetaParalela": true,
+  "TelemetriaHabilitada": false,
+  "TelemetriaUrl": "",
+  "TelemetriaVariavelToken": "MW_TELEMETRIA_TOKEN",
+  "TelemetriaMascararIdentidade": true,
+  "TelemetriaTimeoutSegundos": 2,
+  "TempoMaximoAvaliacaoADMinutos": 30,
+
+  "_rede": "7.3.6 - opcao 15 do menu Tecnico (Rede). O teste de conectividade e somente leitura: ping ao gateway (informativo), DNS e HTTP do NCSI do Windows (dns.msftncsi.com e www.msftconnecttest.com, pelo proxy do sistema) e TCP aos alvos abaixo. TestarConectividadeExterna=false testa so a configuracao local e o gateway. AlvosConectividade: lista de \"host:porta\" (porta de 1 a 65535; IPv6 entre colchetes); entrada invalida e ignorada com AVISO. TimeoutConectividadeSegundos: prazo de cada sonda, de 1 a 30.",
+  "TestarConectividadeExterna": true,
+  "AlvosConectividade": [
+    "outlook.office365.com:443",
+    "login.microsoftonline.com:443"
+  ],
+  "TimeoutConectividadeSegundos": 3,
+
+  "_impressao": "7.3.6 - opcao 16 do menu Tecnico (Impressao): MinutosTrabalhoTravado define o trabalho TRAVADO (com erro ou na fila ha pelo menos esses minutos, de 1 a 1440) que o item 2 remove, depois da lista e de LIMPAR <n>. As filas de impressoras de rede (conexoes) ficam no servidor de impressao e nao sao lidas nem alteradas.",
+  "MinutosTrabalhoTravado": 30
+}

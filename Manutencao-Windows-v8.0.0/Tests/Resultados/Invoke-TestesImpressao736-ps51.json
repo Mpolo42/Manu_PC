@@ -1,0 +1,420 @@
+﻿{
+    "Suite":  "Impressao736",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "DataUtc":  "2026-12-09T23:42:06.6716918Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  49,
+    "Falhou":  0,
+    "Total":  49,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "I",
+                                               "T",
+                                               "C"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "I",
+                                               "T",
+                                               "C"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "PrinterStatus por tabela: os 28 nomes do enum Printer.PrinterStatus (PrintManagement) viram rótulo e nível; vários sinalizadores = o mais grave (texto do enum ou número, também os bits 25 e 26); \"Normal\" some quando há outro; vazio, desconhecido e bit fora do enum = SemDado (nunca Conforme)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "JobStatus: COM ERRO = Error, Offline, Blocked, PaperOut ou UserIntervention (texto do enum ou número, também combinado); os demais (Normal, Paused, Printing, Spooling, Deleting, Printed, Complete…) não; vazio = \"sem dado\" sem erro",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Tipo de porta pelo nome: WSD, TCP/IP (IP_… e IPv4 com ou sem _n), USB, LPT, arquivo (FILE:, PORTPROMPT:, XPSPort:, caminho) e Outro (COM, nul:, TS, nome de host, vazio)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Trabalho travado nos LIMITES: idade = limite (30 min) trava; limite - 1 min e 29 min 59 s não; erro trava com qualquer idade; sem hora de envio ou hora no futuro só trava com erro; o limite vem do parâmetro (1 e 120)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I5",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Validação da pasta da fila: padrão e personalizada DENTRO do Windows válidas; fora do Windows, reparse, a própria raiz, System32 (qualquer grafia), relativa/rede, inexistente, \"..\" e nome curto/ponto final (aliases) recusadas; caminho normalizado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I6",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Coleta com dublês: Spooler com dependentes; impressoras (local, USB pausada, CONEXÃO de rede, PDF sem fila); Get-PrintJob SÓ nas locais com fila (a conexão nunca é lida); trabalhos com Impressora, Id, Status e hora UTC — DocumentName e UserName NUNCA lidos; pasta padrão sem o valor no Registro, com 1 .SHD e 2 .SPL",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I7",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Coleta: cada fonte com Consultado e Erro próprios — Registro ilegível = pasta NÃO lida (o padrão não é presumido); caminho relativo e caminho de REDE no Registro não são sondados (nenhum acesso a \\\\servidor); Get-Printer que falha ou indisponível = impressoras e trabalhos não consultados; Get-Service que falha; fila de UMA impressora que falha",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I8",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Modelo (ConvertTo-EstadoImpressao): código do diagnóstico NA ORDEM — sem dado do Spooler, desativado, parado, impressoras sem dado, travados, impressora com erro, incompleto (fila ou pasta), sem impressoras, OK; avisos de compartilhada e de conexões; travados contados por impressora",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I9",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Resultados (puros): remoção pela fila RELIDA (removido/restante/em exclusão/não confirmado; impressora que sumiu = removido; fila não lida ANTES = PARCIAL; próximo passo genérico) e reinício (Spooler fora no fim = FALHOU com o próximo passo; parada que falhou = FALHOU mesmo com o Spooler de volta; algo ficou = PARCIAL; tudo = CONCLUÍDO)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I10",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Remover travados (operador, administrador): lista por impressora no plano, com o aviso da impressora COMPARTILHADA; \"LIMPAR 3\" exato remove SÓ os 3 travados (idade 45 min, erro e Offline), cada um com Remove-PrintJob próprio; o novo (5 min) e a CONEXÃO de rede ficam; a fila é relida uma vez (nada sobrou); CONCLUÍDO/TrabalhosRemovidos com 3 efeitos confirmados, pedido pelo menu e sob a trava de instância",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I11",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Remover travados SEM NENHUMA chamada com efeito: Auditoria = NÃO APLICÁVEL; limite fora de 1–1440 = BLOQUEADO (0 travaria tudo); Simulação = SIMULADO com \"[SIMULAÇÃO]\" no log; sem operador ($NaoPausar ou $Silencioso), sem administrador e com outra instância = BLOQUEADO — nenhuma leitura (os guardas do Harness ficam no lugar), nenhuma pergunta, nenhum Start-Sleep e a fila falsa intacta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I12",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Remover travados: confirmação EXATA \"LIMPAR 3\" — \"LIMPAR 2\", \"limpar 3\", \"LIMPAR3\", \"LIMPAR 3 4\", ENTER e fim da entrada (EOF) = IGNORADO, uma pergunta só, nenhum Remove-PrintJob e nenhum trabalho removido",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I13",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Remover travados com FALHA PARCIAL: Remove-PrintJob falha em 1 de 3 — os outros 2 são tentados e removidos (cada um no seu try); a fila é relida por TENTATIVAS (4 leituras, 3 Start-Sleep, nenhum relógio) e o que ficou é PARCIAL com efeito Parcial (2 confirmados, 1 não), próximo passo \"item 3\" e AVISO só com contagens",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I14",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Remover travados: nada travado = CONCLUÍDO/NadaAFazer sem pergunta; impressoras não consultadas = FALHOU (nunca \"nada a fazer\"); fila não lida sem travados nas outras = FALHOU; fila não lida COM travados nas outras = remove os conhecidos e fica PARCIAL (plano avisa); trabalho que continua \"excluindo\" = PARCIAL com \"em exclusão\"; Remove-PrintJob indisponível = FALHOU sem ler nada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I15",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Reiniciar o Spooler (máquina de estados + pasta falsa): plano com os dependentes, os arquivos, \"Os trabalhos de TODAS as impressoras deste computador são perdidos\", o aviso da compartilhada e \"O computador NÃO é reiniciado\"; \"SPOOLER\" exato; para DepA e DepB (DepC parado fica), para o Spooler (sondagem por tentativas), apaga SÓ os .SHD/.SPL do 1º nível (o .TMP e a subpasta com .SHD ficam), inicia o Spooler e religa DepB e DepA (ordem inversa); CONCLUÍDO/SpoolerReiniciado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I16",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Spooler que NÃO PARA no prazo: (a) continua em execução — 60 leituras por TENTATIVAS (o Start-Sleep dos testes não espera), FALHOU/ParadaFalhou, NADA apagado e DepA/DepB religados (inversa); (b) fica \"parando\" — FALHOU/SpoolerParado com o próximo passo \"inicie o serviço Spooler (services.msc)\", nada apagado e o Spooler não é forçado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I17",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Spooler que NÃO VOLTA: a fila foi limpa (só .SHD/.SPL), mas o Spooler continua parado no fim = FALHOU/SpoolerParado com o próximo passo \"inicie o serviço Spooler (services.msc)\", efeito Parcial (arquivos apagados), evidência \"spooler no fim: Stopped\"; os dependentes não voltam e são contados",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I18",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Reiniciar o Spooler: confirmação EXATA \"SPOOLER\" — \"spooler\", \"SPOOLE\", \"SPOOLER AGORA\", ENTER e EOF = IGNORADO, uma pergunta, nenhum Stop/Start-Service e a fila intacta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I19",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Reiniciar o Spooler SEM NENHUMA chamada com efeito: Auditoria = NÃO APLICÁVEL; Simulação = SIMULADO com \"[SIMULAÇÃO]\" no log; sem operador ($NaoPausar ou $Silencioso), sem administrador e com outra instância = BLOQUEADO — nenhuma leitura (guardas no lugar), nenhuma pergunta e a fila falsa intacta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I20",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Reiniciar o Spooler: recusas ANTES de tocar em qualquer serviço — Spooler desativado, em transição (StartPending), Registro ilegível (pasta não lida), pasta fora do Windows, pasta inexistente, a própria System32 e caminho de rede = BLOQUEADO; Get-Service que falha = FALHOU — nenhum Stop/Start-Service, nenhuma pergunta e a fila intacta",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I21",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Reiniciar o Spooler com JUNÇÃO (sandbox): a pasta da fila é uma junção = BLOQUEADO (reparse); um ANCESTRAL (\"spool\") é junção = BLOQUEADO (cadeia desde a raiz do Windows) — nenhum serviço tocado e os .SHD/.SPL dos destinos intactos",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I22",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Reiniciar o Spooler: (a) Spooler PARADO desde o início (Manual) — não é parado de novo, a fila é limpa e ele é iniciado: CONCLUÍDO; (b) dependente que NÃO PARA — FALHOU/ParadaFalhou, o Spooler nunca é parado, nada apagado e o dependente já parado é religado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I23",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Reiniciar o Spooler com um arquivo que NÃO SAI (em uso): os demais .SHD/.SPL são apagados, o Spooler e os dependentes voltam e o resultado é PARCIAL/ReinicioParcial (\"1 arquivo(s) não apagado(s)\", 1 restante), efeito Parcial",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I24",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Renderizadores PUROS (submenu nos 4 modos e com mensagem, diagnóstico em 6 estados, plano dos travados e do Spooler) em larguras 20–160: toda linha \u003c= Largura-1 (largura de exibição), também com nome de impressora longo sem espaço; a partir de 40 colunas o submenu tem [ 1] [ 2] [ 3] [ 0] e a nota da conta de execução, e os textos obrigatórios aparecem",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I25",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Submenu (Show-MenuImpressao): 1, 2 e 3 despacham diagnóstico, remoção e reinício (origem Menu), cada um seguido de ENTER; 0 e ENTER vazio voltam; fim da entrada (EOF) volta SEM executar nada e sem laço; opção inválida = mensagem \"Opção inválida: … Digite 0 a 3.\" na tela seguinte",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I26",
+                      "Tipo":  "Positivo",
+                      "Nome":  "Diagnóstico (Show-EstadoImpressao, somente leitura): CONCLUÍDO com o código no Resultado e evidências só com contagens; tela com Spooler, impressoras, trabalhos e pasta; uma linha de log LOCAL por impressora; fonte que falha = PARCIAL; todas = FALHOU; roda também em Auditoria e Simulação; $Silencioso = sem tela, com status; nada alterado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I27",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Estrutura: 26-Impressao e 26b-Impressao-Acoes com no máximo 600 linhas, UTF-8 com BOM e CRLF, cabeçalho do projeto e \"Só definições\"; só definições no nível superior; toda função com ajuda PURA/EFEITO/AÇÃO; carregadas pelo .psm1 depois da 23 (26 e logo 26b); as 21 funções nelas e o laço do submenu (Show-MenuImpressao) na 14e-Menus, uma vez só; nenhuma WaitForStatus, Restart-Computer/Stop-Computer, DocumentName ou UserName no código; funções puras sem Windows, $Host ou estado global (Get-ImpurezasFuncao)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I28",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Guardas do Harness: Get-Printer, Get-PrintJob, Remove-PrintJob e Read-EstadoImpressao NÃO simulados lançam e registram violação (nenhuma impressora real é lida nem alterada pelos testes); estão nas listas GuardasBloqueio e FuncoesComEfeito",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I29",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão R1 — impressora em ATENÇÃO ou com status DESCONHECIDO nunca dá IMPRESSAO_OK (\"nenhum problema encontrado\"): os 28 status do enum, vazio, nome e bit fora do enum, numa impressora só — Falha = IMPRESSAO_IMPRESSORA_COM_ERRO, Atencao = IMPRESSAO_IMPRESSORA_ATENCAO (\"impressora pede atenção\"), SemDado = IMPRESSAO_INCOMPLETO (\"status de impressora desconhecido\"), Conforme/Info = IMPRESSAO_OK; ordem com erro, travados, fila não lida e desconhecida; o item 1 com a impressora PAUSADA põe IMPRESSAO_IMPRESSORA_ATENCAO no Resultado e \"[AVISO] Impressora pede atenção.\" na tela",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I30",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão R2 — plano do reinício do Spooler com a fila NÃO lida nunca diz \"0 na fila\": impressoras não consultadas = \"(as filas não foram lidas; a pasta da fila tem 3 arquivo(s) .SHD/.SPL)\" e \"[SEM DADO] Impressoras não consultadas: não dá para saber se alguma é compartilhada…\"; uma fila não lida = \"(2 na fila das impressoras locais lidas; 1 fila(s) não lida(s))\"; tudo lido continua \"(2 na fila das impressoras locais)\" com o [AVISO] da compartilhada; larguras 20–160 \u003c= L-1; ponta a ponta: Spooler parado e Get-Printer falhando mostram o [SEM DADO] ANTES da confirmação",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I31",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão R3 — Spooler PARADO na leitura que volta a executar enquanto o plano está na tela: o estado é conferido de novo ANTES de apagar — (a) voltou: nada é apagado, nenhum Stop/Start-Service, FALHOU/ParadaFalhou \"não estava mais parado na hora da limpeza\" e o Spooler continua em execução; (b) a conferência não lê o serviço: nada é apagado e o Spooler não é iniciado (FALHOU); (c) parado de verdade continua limpando e iniciando (como o I22a), com UMA leitura do Spooler a mais (4)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I32",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (teste fraco: os mutantes M3/M4 sobreviviam) — pasta da fila TROCADA enquanto o plano está na tela (sandbox): (a) o ancestral \"spool\" vira junção para outra pasta com .SHD/.SPL — a revalidação de Remove-ArquivosFilaSpool (cadeia desde a raiz do Windows) recusa: nada é apagado no destino nem na pasta original, PARCIAL \"pasta da fila recusada na revalidação (nada apagado)\", Spooler e dependentes de volta; (b) a pasta some — recusada com \"a pasta não existe\" (Get-ValidacaoPastaSpool), nada apagado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I33",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Revisão (teste fraco: os mutantes M5/M6 sobreviviam) — o prazo da parada do Spooler é EXATAMENTE 60 leituras x 500 ms (30 s): Spooler que não para = 63 leituras do Spooler (1 coleta + 60 do prazo + 1 conferência + 1 releitura) e 61 esperas, TODAS de 500 ms (1 de DepA + 1 de DepB + 59 do prazo); a releitura da remoção espera 500 ms entre as 4 leituras (3 esperas)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I34",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Revisão (teste fraco: o mutante M20 sobrevivia) — a Simulação vem ANTES das travas de operador e de administrador (decisão documentada nas notas): nas duas ações, Simulação sem administrador, sem operador ($NaoPausar, $Silencioso) e sem os três = SIMULADO com \"[SIMULAÇÃO]\" no log, nenhuma chamada e a fila intacta; Auditoria continua NÃO APLICÁVEL mesmo com a Simulação ligada",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I35",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (teste fraco: os mutantes M9/M9b/M36 sobreviviam) — arquivo da fila TROCADO depois da listagem, na conferência de cada arquivo (sandbox): (a) o 00001.SPL vira uma PASTA vazia entre o Get-ChildItem e o Get-Item — recusado e não apagado, os demais .SHD/.SPL apagados, PARCIAL/ReinicioParcial \"1 arquivo(s) não apagado(s)\" (sem restantes), efeito Parcial, log \"recusado na conferência\", Spooler e dependentes de volta; (b) a conferência vê o 00001.SPL como reparse point (dublê do Get-Item: link criado por outro processo; criar link de arquivo exige privilégio) — recusado, o arquivo fica e o motivo diz também \"1 arquivo(s) .SHD/.SPL restante(s)\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I36",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (teste fraco: o mutante M30 sobrevivia) — o Spooler que para DEPOIS do prazo de 30 s (61ª leitura, a da conferência): FALHOU/ParadaFalhou, nada apagado, e o Spooler — que esta ação parou — é INICIADO de novo antes dos dependentes (Stop:DepA, Stop:DepB, Stop:Spooler, Start:Spooler, Start:DepB, Start:DepA): termina em execução, com o motivo \"o Spooler continua em execução\"",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I37",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (teste fraco: o mutante M34 sobrevivia) — hora de envio ABSURDA (1601-01-01 = FILETIME zero, 0001-01-01 = DateTime.MinValue, 1999-12-31) vira hora DESCONHECIDA na coleta: trabalho Normal com ela não é travado por idade e a remoção dá CONCLUÍDO/NadaAFazer sem pergunta e sem Remove-PrintJob; 2000-01-01 já é hora real (travado por idade)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I38",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão R4 — Spooler EM TRANSIÇÃO (iniciando, parando): o aviso do diagnóstico NÃO manda usar o item 3, que recusa o Spooler em transição (BLOQUEADO \"em transição\", nenhum Stop/Start-Service) — diz \"nada imprime agora. Aguarde e rode o item 1 de novo: o item 3 só age com o Spooler em execução ou parado.\"; parado continua com \"O item 3 inicia o Spooler (com a limpeza da fila).\"; o código continua IMPRESSAO_SPOOLER_PARADO",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I39",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (teste fraco: o mutante M39 sobrevivia) — Get-PrintJob INDISPONÍVEL (Test-ComandoDisponivel falso só para ele; Get-Printer responde): a impressora LOCAL com trabalhos vira fila NÃO lida (Falhas \"Get-PrintJob indisponível\", Trabalhos.Consultado falso, nenhuma chamada a Get-PrintJob), a local com fila 0 continua lida e a conexão fica de fora; o modelo é IMPRESSAO_INCOMPLETO (nunca IMPRESSAO_OK), o item 1 dá PARCIAL \"não consultado: trabalhos\" e a remoção dá FALHOU/ConsultaFalhou sem pergunta e sem Remove-PrintJob (nunca NadaAFazer)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I40",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (teste fraco: o mutante M37 sobrevivia) — o PRIMEIRO dependente (DepA) não para: a parada termina nele — DepB e o Spooler nunca recebem Stop-Service (ordem só Stop:DepA), nada é religado (o pedido de parada de DepA falhou), nada apagado e FALHOU/ParadaFalhou \"um serviço dependente não parou\"; DepB e o Spooler continuam em execução",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I41",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Revisão (teste fraco: o mutante M38 sobrevivia) — a conferência do Spooler PARADO antes da limpeza (R3) é UMA leitura, sem espera: Spooler que voltou a executar enquanto o plano estava na tela = 4 leituras do Spooler no total (coleta, conferência, releitura do caminho da falha e estado final) e nenhum Start-Sleep (não 60 leituras e 30 s de espera), com FALHOU e nada apagado",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "I42",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Revisão (README, seção 7: config.json local inválido = a sessão trava TODA operação destrutiva) — com DestrutivoBloqueado (configuração degradada), remover travados e reiniciar o Spooler = BLOQUEADO \"operações destrutivas travadas nesta execução\", também na Simulação: nenhuma chamada (nem a trava de instância, nem leitura), nenhuma pergunta, a fila falsa intacta e o SKIP no log; o submenu mostra [BLOQUEADO] nos itens 2 e 3 e o item 1 (somente leitura) continua",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "T1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Privacidade dos módulos da impressão (9 cenários): nenhum nome de impressora em Evidencias, Motivo ou Resultado (registro inteiro do módulo em JSON) nem em AVISO/ERRO do log; nome do documento e dono do trabalho em lugar nenhum (tela, log, status); os nomes aparecem SÓ na tela e no log local (INFO), como manda a especificação",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "T2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Telemetria pelo Write-Log REAL: as mensagens que vão para o relatório JSON e para a telemetria ($Script:Mensagens.Erros/Avisos) nos 9 cenários não têm nome de impressora, documento nem dono — e existem (controle)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "T3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Revisão (teste fraco: o mutante M15 sobrevivia) — privacidade nos ramos que a bateria de T1/T2 não exercitava, com o Write-Log de teste E com o REAL: remoção com fila NÃO lida e nenhum travado nas outras (FALHOU, \"Fila não lida: \u003cimpressora\u003e\" só no log local), reinício com as impressoras não consultadas (plano R2, cancelado) e Spooler que voltou antes da limpeza (R3) — nenhum nome de impressora no status, em AVISO/ERRO nem em $Script:Mensagens; o nome aparece no log local (controle)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "C1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Esquema: MinutosTrabalhoTravado = int, padrão 30, de 1 a 1440, Destrutiva (define o que pode ser removido); Get-DefaultConfig traz 30",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "C2",
+                      "Tipo":  "Positivo",
+                      "Nome":  "config.json do pacote: \"MinutosTrabalhoTravado\": 30 e o comentário \"_impressao\"; a carga REAL (Import-AppConfig) aceita sem erro nem aviso dessa chave e o valor efetivo é 30; arquivo com 0 = erro de faixa e o padrão seguro (30) continua",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "C3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Validação da chave (ConvertFrom-ValorConfig): 1, 30 e 1440 aceitos; 0, 1441, \"30\" (texto), 30.5, true e null recusados; configuração degradada (Disable-OperacoesDestrutivas) devolve o valor ao padrão 30",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Impressao736",
+                      "Id":  "C4",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Config\\config.schema.json (gerado por Tools\\Export-EsquemaConfig.ps1): MinutosTrabalhoTravado = integer, de 1 a 1440, padrão 30, marcada como destrutiva; o arquivo corresponde ao esquema do script (a comparação do -Verificar e do grupo CONFIG do Test-Pacote); chave desconhecida continua proibida",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  }
+              ]
+}

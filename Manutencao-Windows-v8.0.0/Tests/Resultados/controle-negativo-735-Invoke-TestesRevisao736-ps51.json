@@ -1,0 +1,174 @@
+﻿{
+    "Suite":  "Revisao736",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "81B7AA0CB570DB7A9EF3DB7951F89FD6863EE0CFA053B718B8EF4AC46468C6DD",
+    "DataUtc":  "2026-12-06T02:35:34.1144378Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  1,
+    "Falhou":  17,
+    "Total":  18,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "V",
+                                               "L",
+                                               "M",
+                                               "C"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "V",
+                                               "L",
+                                               "M",
+                                               "C"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "V1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Todas as 457 funções da 7.3.5 continuam presentes, com as assinaturas IGUAIS (nenhuma declarada com \"ASSINATURA:\" na 7.3.6)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "V2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Corpos alterados contra a 7.3.5 = EXATAMENTE os 5 declarados para 7.3.6-rede-impressao (Show-MenuTecnico, Get-ModeloMenuTecnico, o rodapé da paginação em Split-TelaEmPaginas e a documentação de Format-TelaPrincipalEnxuta e Format-TelaPrincipal), cada um com motivo; funções novas = exatamente as 37 declaradas; 494 funções",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "V3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Constantes de primeiro nível: nenhuma removida; alteradas ou novas = exatamente as 4 declaradas ($Script:Versao, $Script:Schema e $Script:FuncoesPurasTela alteradas; $Script:NomesModuloRede nova)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "V4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Estrutura: 43 partes; 25-Rede, 25b-Rede-Acoes-Tela, 26-Impressao e 26b-Impressao-Acoes logo depois da 23, nessa ordem (declaradas, com motivo; nenhuma função movida); Show-MenuRede e Show-MenuImpressao só na 14e; as outras 35 funções novas nas quatro partes novas (8, 6, 11 e 10); as 19 puras na lista de pureza (Get-BlocoSondaRede e as de efeito fora dela); as partes tocadas (14, 14b, 14e, 14g, 25, 25b, 26, 26b) com no máximo 600 linhas",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "V5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Manifesto do módulo: na FONTE, FileList = ManutencaoWindows.psd1, ManutencaoWindows.psm1 e TODAS as partes de Privado, na ordem de carga do .psm1 (43, com 25-Rede, 25b-Rede-Acoes-Tela, 26-Impressao e 26b-Impressao-Acoes depois da 23) e iguais ao disco; no PACOTE (um .psm1 só), FileList = .psd1 + .psm1",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "L1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Linhagem: 7.3.6-rede-impressao (pai 7.3.5-cabecalho-proposta) no manifesto; o atual é ele ou um descendente estrito; com a 7.3.6 atual, a origem é o ZIP da 7.3.5 com o hash EXATO; descende da 7.3.5, 7.3.4, 7.3.0-refatoracao e 7.12.0",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "L2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Versão do release atual (7.3.6 ou descendente) coerente em TODAS as fontes: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -\u003e CHANGELOG existente), .bat (2x), config.json, README, .NOTES, config.schema.json ($id) e Tools\\pontos-de-mutacao.json (Versao e ReleaseIdentity)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "L3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Documentação da 7.3.6 na entrega: README com a seção \"Versão 7.3.6\" ([15] Rede e [16] Impressão); CHANGELOG-v7.3.6.md com Validação e NÃO TESTADO; Tests\\TESTES-MANUAIS.md com o roteiro AL (impressão SOMENTE numa VM)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Modelo do menu: seis grupos na ordem (Limpeza e manutenção, Diagnóstico, Sistema e segurança, Perfis de usuário, Rede e impressão, Configuração); \"Rede e impressão\" na coluna 2 com [15] Rede e [16] Impressão, sem [ADM], sem bloqueio de configuração e com descrição; opções 0–16 uma vez cada; as [ADM] continuam 5, 8, 11, 12, 13 e 14; sem elevação, abrir 15 e 16 não exige administrador",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Menu Técnico REAL: \"15\" e \"16\" abrem Show-MenuRede e Show-MenuImpressao uma vez cada, DENTRO de Invoke-ComProtecao (\"Rede (inventário)\" e \"Impressão (diagnóstico)\"), sem Wait-Enter (cada item do submenu espera o seu) e sem registrar solicitação; sem elevação, NENHUM UAC para 15 e 16 (a [ADM] 8 continua pedindo e é cancelada); \"0\" sai; nenhuma leitura a mais",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Opção inválida (sem elevação): \"17\" e \"-1\" mostram \"Opção inválida: \u0027\u003cop\u003e\u0027. Digite um número de 0 a 16.\" na tela seguinte; nada é executado nem pede UAC; \"0\" sai",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Tela principal REAL (Show-TelaPrincipal) 120x40, com e sem elevação: as seis seções na ordem — \"--- REDE E IMPRESSÃO ---\" depois de \"--- PERFIS DE USUÁRIO ---\" e antes de \"--- CONFIGURAÇÃO ---\" —, \"  [15] Rede\" e \"  [16] Impressão\" logo abaixo do título (sem [ADM] e sem estado); opções 0–16 uma vez cada; nenhuma linha passa da janela e a tela cabe",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "120x30 (o tamanho mais comum), com e sem elevação — MUDANÇA DE CONTRATO medida: com as duas linhas novas a tela desce do nível 4 ao 6 e cabe sem páginas (28 linhas); o cabeçalho (título e versão, sistema, conta, domínio), \"Segurança do sistema\" com a última consulta e os CINCO itens ficam inteiros; saem a dica da opção 7 e os dois separadores; o menu tem as opções 0–16 sem títulos de seção; nenhuma linha passa da janela",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M6",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Larguras 20–160 x alturas 14–50 (três fixturas, com e sem elevação): as opções 0–16 sempre (nas páginas quando não cabe), 15 e 16 UMA vez cada, com o rótulo inteiro (\"Rede\", \"Impressão\") e sem [ADM]; com os títulos de seção na tela, \"--- REDE E IMPRESSÃO ---\" entre \"--- PERFIS DE USUÁRIO ---\" e \"--- CONFIGURAÇÃO ---\", logo acima de [15]; nenhuma linha passa da janela",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M7",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Menu em duas colunas (Add-LinhasMenu -DuasColunas, 120 colunas — o leiaute de Format-TelaPrincipal): \"--- REDE E IMPRESSÃO ---\" na coluna da DIREITA, abaixo de \"--- PERFIS DE USUÁRIO ---\", com [15] e [16] logo abaixo; \"--- CONFIGURAÇÃO ---\" continua na da esquerda; opções 0–16 uma vez cada",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "M8",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Paginação da tela principal: o rodapé de CADA página é \"[Página i/N] P próxima · A anterior · 0 sai · as opções 1–16 valem em qualquer página\" — o maior número citado é o maior do menu (o da 7.3.5 dizia 1–14; 15 e 16 também valem em qualquer página) — e as páginas juntas têm as opções 0–16; 80x24 (AcessoNegado: uma linha de contexto a mais), 60x25 e 40x25 (TodosConformes), com e sem elevação",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "C1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Esquema: 71 chaves = as 67 da 7.3.5 com a definição IGUAL (impressão canônica de cada uma) + TestarConectividadeExterna, AlvosConectividade, TimeoutConectividadeSegundos e MinutosTrabalhoTravado com a definição exata; nenhuma outra (fora o que um release posterior declarar); Get-DefaultConfig com as mesmas chaves",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao736",
+                      "Id":  "C2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Config\\config.json da entrega: \"_esquema\" com a versão, as quatro chaves novas com os valores PADRÃO do esquema e as notas \"_rede\" e \"_impressao\"; carregado por Import-AppConfig SEM erro e SEM aviso, com as quatro chaves nos padrões",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  }
+              ]
+}

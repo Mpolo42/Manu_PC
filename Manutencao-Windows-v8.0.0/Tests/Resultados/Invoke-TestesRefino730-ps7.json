@@ -1,0 +1,320 @@
+{
+  "Suite": "Refino730",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T13:59:53.2629730Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 37,
+  "Falhou": 0,
+  "Total": 37,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "UI"
+    ],
+    "GruposSolicitados": [
+      "UI"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Refino730",
+      "Id": "U01",
+      "Tipo": "Contrato",
+      "Nome": "Same OperationId keeps one operation with current copy",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "U02",
+      "Tipo": "Contrato",
+      "Nome": "Same SID in two OperationIds preserves both historical actions",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "U03",
+      "Tipo": "Contrato",
+      "Nome": "No OperationId merges only same reference, not unrelated legacy records",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "U04",
+      "Tipo": "Contrato",
+      "Nome": "OperationId comparison is ordinal and case sensitive",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "C01",
+      "Tipo": "Contrato",
+      "Nome": "HTML generation is enabled in default configuration",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "S01",
+      "Tipo": "Contrato",
+      "Nome": "Snapshot has two OperationIds and preserved legacy last-plan field",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "S02",
+      "Tipo": "Contrato",
+      "Nome": "Closed snapshot remains detached from producer and consumer",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H01",
+      "Tipo": "Contrato",
+      "Nome": "Pending messages deduplicated without mutating raw reasons",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H02",
+      "Tipo": "Contrato",
+      "Nome": "Legacy repeated last plan renders two rows, same SID history retained",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H03",
+      "Tipo": "Contrato",
+      "Nome": "Summary has a single identity block and a single pending list",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H04",
+      "Tipo": "Contrato",
+      "Nome": "Inline JavaScript hash matches CSP",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H05",
+      "Tipo": "Contrato",
+      "Nome": "Untrusted names/errors are escaped, not executable HTML",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H06",
+      "Tipo": "Contrato",
+      "Nome": "Attention and simulated nature remain independent in markup",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H07",
+      "Tipo": "Contrato",
+      "Nome": "Every local navigation link resolves to one section",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H08",
+      "Tipo": "Contrato",
+      "Nome": "Module next step is written once and module links to pending section",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "ESUCESSO",
+      "Tipo": "Contrato",
+      "Nome": "Empty execution preserves status and explicit empty sections",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "ESUCESSOPARCIAL",
+      "Tipo": "Contrato",
+      "Nome": "Empty execution preserves status and explicit empty sections",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "EFALHA",
+      "Tipo": "Contrato",
+      "Nome": "Empty execution preserves status and explicit empty sections",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "ECANCELADO",
+      "Tipo": "Contrato",
+      "Nome": "Empty execution preserves status and explicit empty sections",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H09",
+      "Tipo": "Contrato",
+      "Nome": "Print defines paper and ink independently from dark preference",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "H10",
+      "Tipo": "Contrato",
+      "Nome": "Filters are optional, keyboard focus is visible and report has no remote resources",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "P80",
+      "Tipo": "Contrato",
+      "Nome": "Panel renderer keeps width and every menu number 0-14 (7.3.6+: exactly 0-16; 80x25 paginates, so F80 exists)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "F80",
+      "Tipo": "Contrato",
+      "Nome": "Pagination preserves both identities and every menu number (7.3.6+: 0-16, each once)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "V80",
+      "Tipo": "Contrato",
+      "Nome": "Full version occurs once in normal header objects",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "P120",
+      "Tipo": "Contrato",
+      "Nome": "Panel renderer keeps width and every menu number 0-14 (7.3.6+: exactly 0-16)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "V120",
+      "Tipo": "Contrato",
+      "Nome": "Full version occurs once in normal header objects",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "P50",
+      "Tipo": "Contrato",
+      "Nome": "Panel renderer keeps width and every menu number 0-14 (7.3.6+: exactly 0-16)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "F50",
+      "Tipo": "Contrato",
+      "Nome": "Pagination preserves both identities and every menu number (7.3.6+: 0-16, each once)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "V50",
+      "Tipo": "Contrato",
+      "Nome": "Full version occurs once in normal header objects",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "P40",
+      "Tipo": "Contrato",
+      "Nome": "Panel renderer keeps width and every menu number 0-14 (7.3.6+: exactly 0-16)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "F40",
+      "Tipo": "Contrato",
+      "Nome": "Pagination preserves both identities and every menu number (7.3.6+: 0-16, each once)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "V40",
+      "Tipo": "Contrato",
+      "Nome": "Full version occurs once in normal header objects",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "P30",
+      "Tipo": "Contrato",
+      "Nome": "Panel renderer keeps width and every menu number 0-14 (7.3.6+: exactly 0-16)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "F30",
+      "Tipo": "Contrato",
+      "Nome": "Pagination preserves both identities and every menu number (7.3.6+: 0-16, each once)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "V30",
+      "Tipo": "Contrato",
+      "Nome": "Full version occurs once in normal header objects",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "PF01",
+      "Tipo": "Contrato",
+      "Nome": "Header too tall to repeat still appears in paginated flow",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refino730",
+      "Id": "PL01",
+      "Tipo": "Contrato",
+      "Nome": "Long domain identities remain complete across narrow fallback pages",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

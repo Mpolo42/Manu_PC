@@ -1,0 +1,148 @@
+{
+  "Suite": "Refatoracao730",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T13:59:48.8687856Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 15,
+  "Falhou": 0,
+  "Total": 15,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "L",
+      "M",
+      "V"
+    ],
+    "GruposSolicitados": [
+      "L",
+      "M",
+      "V"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L1",
+      "Tipo": "Contrato",
+      "Nome": "Versao publica 7.3.0 identifica a derivacao da 7.12.0 com o ZIP base exato, nao o historico 7.3",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L2",
+      "Tipo": "Positivo",
+      "Nome": "Nova identidade e descendente de todos os elos 7.5 ate 7.12; igualdade aceita e estrita recusa igualdade",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L3",
+      "Tipo": "Reproducao",
+      "Nome": "7.3 historica nao descende de 7.12; numero 7.3 sem identidade e ambiguo; ancestralidade inversa e ramo desconhecido rejeitados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L4",
+      "Tipo": "Reproducao",
+      "Nome": "Grafo malformado: ciclo, pai inexistente, ID duplicado e versao atual divergente nunca aprovam",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L5",
+      "Tipo": "Reproducao",
+      "Nome": "Manifesto ausente nao transforma o numero historico em release novo; manifesto invalido ou identidade do modulo trocada falha fechado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L6",
+      "Tipo": "Contrato",
+      "Nome": "Declaracoes posteriores incluem o release derivado depois da 7.12, sem aceitar a 7.3 historica ou ordenar apenas por numero",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "M1",
+      "Tipo": "Positivo",
+      "Nome": "Manifesto com SHA-256 de todos os arquivos: codigo 0 e comprovacao integral, somente leitura",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "M2",
+      "Tipo": "Reproducao",
+      "Nome": "Manifesto misto: codigo 4, hashes disponiveis conferidos e cobertura parcial explicita; nunca anuncia comprovacao integral",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "M3",
+      "Tipo": "Regressao",
+      "Nome": "Manifesto sem hashes preserva codigo 4 e diagnostico legado de conferencia somente por tamanho",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "M4",
+      "Tipo": "Regressao",
+      "Nome": "Hash divergente em manifesto parcial continua codigo 1: divergencia tem precedencia sobre cobertura parcial",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "M5",
+      "Tipo": "Contrato",
+      "Nome": "HashPorArquivo=true com SHA-256 ausente continua manifesto invalido, codigo 2 e nada conferido",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "V1",
+      "Tipo": "Contrato",
+      "Nome": "Todas as 435 funcoes da 7.12.0 continuam presentes com as mesmas assinaturas, inclusive a funcao aninhada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "V2",
+      "Tipo": "Contrato",
+      "Nome": "Corpos alterados e funcoes novas contra a 7.12.0 sao exatamente os declarados para a nova identidade, cada um com motivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "V3",
+      "Tipo": "Contrato",
+      "Nome": "Atribuicoes do modulo: nenhuma removida e alteracoes exatamente declaradas; marcadores do empacotamento tratados apenas como formato",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "Refatoracao730",
+      "Id": "L7",
+      "Tipo": "Contrato",
+      "Nome": "Pureza aceita somente os dois membros puros usados no historico e mantem bloqueio de I/O, host e membros nao revisados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

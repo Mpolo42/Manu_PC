@@ -1,0 +1,568 @@
+{
+  "Suite": "QA",
+  "Script": "Manutencao-Windows.ps1",
+  "ScriptSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+  "DataUtc": "2026-12-09T14:09:38.7142749Z",
+  "SO": "Microsoft Windows NT 10.0.26320.0",
+  "Importacao": "Modulo",
+  "PowerShell": "7.7.1",
+  "Edicao": "Core",
+  "Passou": 67,
+  "Falhou": 0,
+  "Total": 67,
+  "Execucao": {
+    "Completa": true,
+    "GruposDisponiveis": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ],
+    "GruposSolicitados": [
+      "Q1",
+      "Q2",
+      "Q3",
+      "Q4",
+      "Q5"
+    ]
+  },
+  "Casos": [
+    {
+      "Suite": "QA",
+      "Id": "Q1.1",
+      "Tipo": "Reproducao",
+      "Nome": "Salto de +2 anos com sincronização de 10 s atrás => evidência NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.2",
+      "Tipo": "Reproducao",
+      "Nome": "Salto de +2 anos => âncora NÃO é recriada com o relógio de parede (continua em 2026)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.3",
+      "Tipo": "Reproducao",
+      "Nome": "Salto detectado => nova evidência é buscada (medição de desvio chamada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.4",
+      "Tipo": "Reproducao",
+      "Nome": "Depois do salto a evidência não está vigente",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.5",
+      "Tipo": "Reproducao",
+      "Nome": "Sem o gancho: perfil usado em 25/09/2026 NÃO passa de 365 dias pela âncora armazenada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.6",
+      "Tipo": "Reproducao",
+      "Nome": "Salto de -2 anos => NÃO confiável e âncora preservada",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.7",
+      "Tipo": "Reproducao",
+      "Nome": "Desvio de +120 s (dentro de 300 s): confiável, e \"agora\" = UTC validado + tempo monotônico (T0+20 s), não o relógio de parede",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.8",
+      "Tipo": "Positivo",
+      "Nome": "Desvio pequeno permitido não gera medição nova",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.9",
+      "Tipo": "Regressao",
+      "Nome": "Salto de 301 s => nova medição; medição dentro do limite cria âncora NOVA de origem \"Desvio\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.10",
+      "Tipo": "Positivo",
+      "Nome": "Validade expirada => medição nova; medição boa => confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.11",
+      "Tipo": "Positivo",
+      "Nome": "Validade expirada e medição indisponível => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.12",
+      "Tipo": "Positivo",
+      "Nome": "Prova de sincronização de OUTRO RunId não vale",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.13",
+      "Tipo": "Reproducao",
+      "Nome": "Âncora de OUTRO RunId é ignorada por Get-AgoraUtc (usa o relógio de parede)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.14",
+      "Tipo": "Reproducao",
+      "Nome": "Sincronização \"no futuro\" do relógio monotônico (5000 s > 1000 s) => NÃO confiável",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.15",
+      "Tipo": "Reproducao",
+      "Nome": "Âncora com instante monotônico no futuro é ignorada por Get-AgoraUtc",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.16",
+      "Tipo": "Positivo",
+      "Nome": "Sem âncora, sem sincronização e sem medição => NÃO confiável (SEM_PROVA)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.17",
+      "Tipo": "Regressao",
+      "Nome": "Sincronização normal: âncora = {UTC validado, instante monotônico, origem, RunId, validade} da PROVA, não do relógio de parede",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.18",
+      "Tipo": "Regressao",
+      "Nome": "Prova de sincronização SEM o UTC validado é incompleta (e sem medição => NÃO confiável)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.19",
+      "Tipo": "Reproducao",
+      "Nome": "Transição de estados normal -> salto -> bloqueio -> volta: a_normal=True b_vigente_falso=True c_bloqueio_relogio=True d_reavaliacao_falsa=True e_volta_normal=True",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.20",
+      "Tipo": "Reproducao",
+      "Nome": "Política 365 com relógio de parede +2 anos: ZERO exclusões de perfil e de conta sem perfil (uso real há 10 dias)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.21",
+      "Tipo": "Positivo",
+      "Nome": "Relógio coerente e travas ligadas: o fluxo autorizado continua possível (1 perfil + 1 conta sem perfil)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.22",
+      "Tipo": "Reproducao",
+      "Nome": "Conta sem perfil com relógio saltado: não removida, zero chamadas de exclusão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q1.23",
+      "Tipo": "Reproducao",
+      "Nome": "Revalidação imediata com relógio saltado aborta por [RELOGIO] (nenhuma etapa posterior é alcançada)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.1",
+      "Tipo": "Reproducao",
+      "Nome": "Só Fontes.TPM (Principal, Consultada) => PARCIAL, motivo cita SecureBoot e CertificadosUEFI ausentes",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.2",
+      "Tipo": "Positivo",
+      "Nome": "Fontes nulo => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.3",
+      "Tipo": "Positivo",
+      "Nome": "Fontes vazio => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.4",
+      "Tipo": "Reproducao",
+      "Nome": "Chave presente com valor nulo (SecureBoot = $null) => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.5",
+      "Tipo": "Reproducao",
+      "Nome": "Campo Principal ausente numa fonte obrigatória => PARCIAL (não é descartada em silêncio)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.6",
+      "Tipo": "Positivo",
+      "Nome": "Campo Estado ausente => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.7",
+      "Tipo": "Positivo",
+      "Nome": "Erro parcial (SecureBoot = Falhou / SemPrivilegio) => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.8",
+      "Tipo": "Reproducao",
+      "Nome": "Dado contraditório: fonte obrigatória marcada Principal=$false => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.9",
+      "Tipo": "Reproducao",
+      "Nome": "Estado com valor desconhecido ou caixa diferente (\"consultada\", \"Talvez\") => PARCIAL",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.10",
+      "Tipo": "Positivo",
+      "Nome": "Positivo: as três consultadas (disco com falha, complementar) => CONCLUÍDO/Realizado",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q2.11",
+      "Tipo": "Regressao",
+      "Nome": "Fontes em forma de objeto (ex.: lido de JSON) com as três consultadas => CONCLUÍDO",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.1",
+      "Tipo": "Reproducao",
+      "Nome": "PorSid vazio e Fontes só com Servicos consultada (sem Tarefas) => [DEPENDENCIA_FONTE]",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.2",
+      "Tipo": "Positivo",
+      "Nome": "Fontes nulo => bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.3",
+      "Tipo": "Positivo",
+      "Nome": "Fontes vazio => bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.4",
+      "Tipo": "Positivo",
+      "Nome": "Chave Tarefas com valor nulo => bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.5",
+      "Tipo": "Positivo",
+      "Nome": "Campo Consultada ausente => bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.6",
+      "Tipo": "Reproducao",
+      "Nome": "Contraditório: Tarefas Consultada=$true mas Disponivel=$false => bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.7",
+      "Tipo": "Reproducao",
+      "Nome": "Tipo errado: Consultada = \"False\" (texto) => bloqueia (só [bool]$true vale)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.8",
+      "Tipo": "Reproducao",
+      "Nome": "PorSid nulo (inventário malformado) => bloqueia, sem exceção",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.9",
+      "Tipo": "Positivo",
+      "Nome": "Erro parcial registrado (Consultada=$true + Erro) => bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.10",
+      "Tipo": "Positivo",
+      "Nome": "Positivo: Servicos e Tarefas consultadas, zero itens, PorSid vazio => nenhum motivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.11",
+      "Tipo": "Regressao",
+      "Nome": "Fontes em forma de objeto (ex.: lido de JSON) completas => nenhum motivo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.12",
+      "Tipo": "Positivo",
+      "Nome": "Fonte extra não consultada também bloqueia",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q3.13",
+      "Tipo": "Positivo",
+      "Nome": "Dependência real por SID continua bloqueando ([DEPENDENCIA])",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.1",
+      "Tipo": "Reproducao",
+      "Nome": "Largura real de 30 colunas: nenhuma linha passa de 29 (sem inventar geometria de 40)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.2",
+      "Tipo": "Reproducao",
+      "Nome": "Largura real de 39 colunas: nenhuma linha passa de 38",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.3",
+      "Tipo": "Regressao",
+      "Nome": "Abaixo do mínimo suportado (40): aviso explícito, todas as opções 0–14 (7.3.6+: 0–16) e \">9 meses\" (opção 13) inteiro",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.4",
+      "Tipo": "Regressao",
+      "Nome": "Dimensões do console: valores reais são repassados (30 colunas continua 30)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.5",
+      "Tipo": "Reproducao",
+      "Nome": "Altura insuficiente (80x10): aviso de janela baixa com a altura necessária; opções 0–14 continuam todas presentes (7.3.6+: 0–16)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.5b",
+      "Tipo": "Regressao",
+      "Nome": "Aviso de janela baixa: o número sugerido é a altura necessária e, com ela, a mesma tela cabe sem aviso (80x10, 40x12, 30x20)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.6",
+      "Tipo": "Positivo",
+      "Nome": "Caso observado: 80x20 cabe exatamente, sem aviso (7.3.6+: com as duas linhas das opções 15 e 16, o mesmo caso cabe exatamente em 80x22; em 80x20 o aviso pede 22 linhas; 8.0.0+: com 17, 18 e 19, exatamente em 80x25 — em 80x24 e 80x20 o aviso pede 25 linhas)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.7",
+      "Tipo": "Positivo",
+      "Nome": "80/100/120 colunas x 24/30/40 linhas: cabe, sem aviso, sem passar da largura (8.0.0+: menos em 80x24, onde nenhuma cabe — cada uma avisa a menor altura, de 25 a 27 linhas, e nela cabe)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.8",
+      "Tipo": "Positivo",
+      "Nome": "Larguras 40/79/99 sem passar da largura e com todas as opções",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.9",
+      "Tipo": "Reproducao",
+      "Nome": "Duas colunas (100/120): nota de bloqueio da opção 13 numa linha só, sem continuação ao lado de ações da outra coluna",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.10",
+      "Tipo": "Reproducao",
+      "Nome": "Consulta não realizada/acesso negado usa [SEM DADO]; [FALHA] fica para falha do equipamento/processo",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.11",
+      "Tipo": "Regressao",
+      "Nome": "Desconhecido nunca vira ausente, desativado nem OK (varredura de falhas e valores inventados)",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.12",
+      "Tipo": "Reproducao",
+      "Nome": "Resultado antigo conforme usa [ANTERIOR] (nunca [OK]); resultado antigo com problema mantém o marcador e diz \"(anterior)\"",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.13",
+      "Tipo": "Reproducao",
+      "Nome": "Texto de leitura usa a cor PADRÃO do tema (legível em tema claro): nenhum segmento forçado em White/Gray",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.14",
+      "Tipo": "Regressao",
+      "Nome": "Redimensionamento: cada redesenho usa o tamanho atual (120x40 -> 80x24 -> 30x15 -> 100x30), sem consulta nova",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.15",
+      "Tipo": "Regressao",
+      "Nome": "Fundo claro do console: nenhuma cor abaixo de 4,5:1 (WCAG, paleta Campbell); fundo escuro e cor padrão inalterados; estado continua no marcador",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.16",
+      "Tipo": "Regressao",
+      "Nome": "Adaptador Write-Host: em fundo claro TODAS as telas trocam a cor ilegível (amarelo some); fundo escuro inalterado; texto e -NoNewline preservados",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q4.17",
+      "Tipo": "Regressao",
+      "Nome": "NO_COLOR definido: nenhuma cor em nenhuma tela (fundo invisível ao script, ex.: Windows Terminal claro); vazio ou ausente: cores normais",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q5.1",
+      "Tipo": "Regressao",
+      "Nome": "Remoção recursiva só da pasta da sandbox: recusa raiz, perfil, pasta fora do temporário e nome fora do padrão",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    },
+    {
+      "Suite": "QA",
+      "Id": "Q5.2",
+      "Tipo": "Regressao",
+      "Nome": "Detector de impureza aponta .NET estático, comando qualificado por módulo, invocação dinâmica e .Invoke()",
+      "Resultado": "PASS",
+      "Detalhe": ""
+    }
+  ]
+}

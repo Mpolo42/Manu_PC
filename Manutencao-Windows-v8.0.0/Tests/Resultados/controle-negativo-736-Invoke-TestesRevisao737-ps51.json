@@ -1,0 +1,220 @@
+﻿{
+    "Suite":  "Revisao737",
+    "Script":  "Manutencao-Windows.ps1",
+    "ScriptSha256":  "D8F921F8F31C8B7C1E75A4F627D7C140B15F797F7EE1D15510812C8224ABCC4F",
+    "DataUtc":  "2026-12-08T11:08:05.3415899Z",
+    "SO":  "Microsoft Windows NT 10.0.26320.0",
+    "Importacao":  "Modulo",
+    "PowerShell":  "5.1.26100.10137",
+    "Edicao":  "Desktop",
+    "Passou":  5,
+    "Falhou":  18,
+    "Total":  23,
+    "Execucao":  {
+                     "Completa":  true,
+                     "GruposDisponiveis":  [
+                                               "V",
+                                               "L",
+                                               "A",
+                                               "M",
+                                               "O",
+                                               "C",
+                                               "S"
+                                           ],
+                     "GruposSolicitados":  [
+                                               "V",
+                                               "L",
+                                               "A",
+                                               "M",
+                                               "O",
+                                               "C",
+                                               "S"
+                                           ]
+                 },
+    "Casos":  [
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "V1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Todas as 494 funções da 7.3.6 continuam presentes, com as assinaturas IGUAIS (nenhuma declarada com \"ASSINATURA:\" na 7.3.7)",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "V2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Corpos alterados contra a 7.3.6 = EXATAMENTE os 8 declarados para 7.3.7-diagnosticos-leitura (Invoke-ReinicioSpooler, Show-MenuTecnico, Show-DetalhesDiagnostico, Get-ModeloConfiguracoesAtual, Show-Configuracoes, New-SnapshotExecucao, ConvertTo-ObjetoRelatorioJson e ConvertTo-RelatorioHtml), cada um com motivo; funções novas = exatamente as 33 declaradas; 527 funções",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "V3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Constantes de primeiro nível: nenhuma removida; alteradas ou novas = exatamente as 6 declaradas ($Script:Versao, $Script:Estado, $Script:EsquemaSnapshot, $Script:FuncoesPurasTela e $Script:CamposIdentidadeTelemetria alteradas; $Script:FontesEquipamento nova) — as tarefas da linha de comando, os códigos de saída e o menu ficam iguais",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "V4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Estrutura: 46 partes; 27-Equipamento-Leituras, 27b-Equipamento-Decisoes e 27c-Equipamento-Tela-Relatorio logo depois da 26b, nessa ordem (declaradas, com motivo; nenhuma função movida), com 5, 22 e 6 funções = as 33 novas; as 26 puras na lista de pureza (Get-BlocoLeituraEquipamento, ConvertTo-SecaoHtmlEquipamento e as de efeito fora dela); as partes tocadas (01, 14, 14d, 14e, 14f, 19, 20, 20b, 26b, 27, 27b, 27c) com no máximo 600 linhas",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "V5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Manifesto do módulo: na FONTE, FileList = ManutencaoWindows.psd1, ManutencaoWindows.psm1 e TODAS as partes de Privado, na ordem de carga do .psm1 (46, com 27, 27b e 27c depois da 26b) e iguais ao disco; no PACOTE (um .psm1 só), FileList = .psd1 + .psm1",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "L1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Linhagem: 7.3.7-diagnosticos-leitura (pai 7.3.6-rede-impressao) no manifesto; o atual é ele ou um descendente estrito; com a 7.3.7 atual, a origem é o ZIP da 7.3.6 com o hash EXATO; descende da 7.3.6, 7.3.5, 7.3.4, 7.3.0-refatoracao e 7.12.0",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "L2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Versão do release atual (7.3.7 ou descendente) coerente em TODAS as fontes: $Script:Versao, manifesto (ModuleVersion, ReleaseIdentity, ReleaseNotes -\u003e CHANGELOG existente), .bat (2x), config.json, README, .NOTES, config.schema.json ($id) e Tools\\pontos-de-mutacao.json (Versao e ReleaseIdentity)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "L3",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Documentação da 7.3.7 na entrega: README com a seção \"Versão 7.3.7\" (opção 7 somente leitura; opção 10, itens 20–23); CHANGELOG-v7.3.7.md com Validação e NÃO TESTADO; Tests\\TESTES-MANUAIS.md com o roteiro AM (somente leitura, opção 10 e o launcher com a pasta Modulo)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "A1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Inventário de mutações: Tools\\Test-Pacote.ps1 conhece Remove-PrintJob e Clear-DnsClientCache; Tools\\pontos-de-mutacao.json lista Clear-CacheDns|Clear-DnsClientCache, Invoke-RemocaoTrabalhosTravados|Remove-PrintJob e Read-EntraDsregcmd|Invoke-NativeCommand, 1 ocorrência cada, com a guarda — as MESMAS ocorrências do código —; 65 pontos com a 7.3.7 atual",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "A2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Textos internos: a ajuda de Invoke-ReinicioSpooler diz QUAIS regras de modo valem (as da remoção, na mesma ordem, com Assert-OperationAllowed -Operacao \u0027Servico\u0027 e a trava de instância) e que a faixa de MinutosTrabalhoTravado só a remoção confere; os motivos da 7.3.6 de Invoke-ReinicioSpooler (a trava de instância) e de Clear-CacheDns (Clear-DnsClientCache com a contagem do cache) dizem o que o código faz",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "A3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Pastas temporárias das suítes: a Refino730 sem -Output usa uma pasta PRÓPRIA (mw-refino730-\u003cGUID\u003e) e a apaga (Remove-Item -Recurse dela mesma, dentro da função que confere o nome) no fim e quando aborta (trap), só com o nome conferido (com -Output, a pasta fica com quem pediu); o Regressao.Tests.ps1 e as duas suítes da 7.3.7 (Equipamento737 e esta) apagam a sandbox também quando um erro interrompe o arquivo (trap logo depois de Initialize-Sandbox) e no fim",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "exceção: Exceção ao chamar \"ReadAllText\" com \"1\" argumento(s): \"Não foi possível localizar o arquivo \u0027C:\\Users\\sappi\\OneDrive\\Área de Trabalho\\SCRIPS\\Manutencao-Windows-v7.3.6\\Tests\\Invoke-TestesEquipamento737.ps1\u0027.\""
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "M1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Modelo do menu SEM mudança de contrato: os seis grupos na ordem; opções 0–16 uma vez cada (nenhuma nova); as [ADM] continuam 5, 8, 11, 12, 13 e 14; a 7 (consulta, em destaque) no grupo Diagnóstico, sem [ADM] — o diagnóstico do equipamento não pede elevação",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "M2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Menu Técnico REAL, opção 7, com e sem elevação: solicitação registrada; \"Diagnóstico\" protegido (identidade, IP e diagnóstico); depois o diagnóstico do EQUIPAMENTO no SEU Invoke-ComProtecao (\"Diagnóstico do equipamento\"), UMA vez; só então os detalhes e UMA pausa; nenhum UAC; \"0\" sai; nenhuma leitura a mais",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "M3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Um caminho só (AST): Start-DiagnosticoEquipamento é chamado UMA vez, por Show-MenuTecnico (a opção 7); as leituras (Invoke-LeiturasEquipamento, Read-RegistroEquipamento, Read-EntraDsregcmd e Get-AlvosEspacoEquipamento) só por Start-DiagnosticoEquipamento e Get-BlocoLeituraEquipamento só por Invoke-LeiturasEquipamento — nenhuma na Auditoria, no Corporativo, na linha de comando nem no relatório",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "O1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Modelo e tela (opção 10): 20 \"Conectividade externa (opção 15)\", 21 \"Alvos TCP da conectividade\" (a lista no detalhe) e 22 \"Prazo de cada sonda (segundos)\" depois do 19, na sessão; 23 \"Impressão: trabalho travado após (min)\" depois do 12, em Avançado; valores dos padrões (sim, 2 alvo(s), 3 s, 30 min); chave 20 ausente = sim; desligada = não, com o que deixa de ser testado; sem alvos = nenhum; linhas \"[20] … sim\" e \"[23] … 30 min\" em 120 colunas; nenhuma linha passa da janela (40, 60, 80 e 120)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "O2",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Item 20 (tela REAL): alterna TestarConectividadeExterna NESTA sessão — com a chave AUSENTE (= ligada) o 1º \"20\" desliga e o 2º liga, cada um com \"[INFO] TestarConectividadeExterna: desligado|ligado (somente nesta sessão).\"; a tela seguinte mostra o valor novo; ligada no config, \"20\" desliga; nada gravado",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "O3",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Item 21 (tela REAL): lista válida (nome, [IPv6]:porta e IPv4, espaços aparados) vale nesta sessão com o INFO exato; \"-\" = nenhum alvo; erros = NADA muda e o motivo na tela seguinte, exato: item vazio, repetido (sem diferenciar maiúsculas, como o teste), inválido (sem porta, porta fora de 1–65535, texto longo cortado em 40), até 3 motivos e \"e mais N\"; ENTER e fim da entrada = nada muda, sem mensagem",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "O4",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Item 22 (tela REAL): 1 a 30 segundos (as faixas do esquema) valem nesta sessão com \"[INFO] TimeoutConectividadeSegundos: N s (somente nesta sessão).\"; 0, 31, \"abc\" e \"2.5\" = NADA muda e \"Prazo NÃO alterado: use um número inteiro de 1 a 30 (segundos).\" na tela seguinte; ENTER = nada; com a configuração degradada continua disponível (não é destrutivo)",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "O5",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "Item 23 (tela REAL): 1 a 1440 minutos valem nesta sessão com \"[INFO] MinutosTrabalhoTravado: A -\u003e N min (somente nesta sessão).\"; 0, 1441 e \"x\" = NADA muda e \"Tempo NÃO alterado: use um número inteiro de 1 a 1440 (minutos).\"; ENTER = nada; com a configuração degradada fica INDISPONÍVEL (como 10 e 12): o motivo na tela seguinte e nenhuma pergunta",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "O6",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Só nesta sessão: Show-Configuracoes e Get-ModeloConfiguracoesAtual não chamam nenhum comando com efeito do inventário (Tools\\Test-Pacote.ps1) nem gravação do .NET; nenhuma tela do grupo gravou; Config\\config.json com o MESMO hash do início do grupo; \"24\" é opção inválida (com o motivo de sempre) e nada muda",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "C1",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Esquema: 71 chaves = as 67 da 7.3.5 e as 4 da 7.3.6 com a definição IGUAL (impressão canônica de cada uma); a 7.3.7 não acrescenta chave (nenhuma outra, fora o que um release posterior declarar); Get-DefaultConfig com as mesmas chaves",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "C2",
+                      "Tipo":  "Contrato",
+                      "Nome":  "Config\\config.json da entrega: \"_esquema\" com a versão, as notas \"_rede\" e \"_impressao\", as quatro chaves da 7.3.6 nos padrões do esquema; carregado por Import-AppConfig SEM erro e SEM aviso",
+                      "Resultado":  "PASS",
+                      "Detalhe":  ""
+                  },
+                  {
+                      "Suite":  "Revisao737",
+                      "Id":  "S1",
+                      "Tipo":  "Reproducao",
+                      "Nome":  "New-SnapshotExecucao: esquema 6; os campos de primeiro nível da 7.3.6 TODOS, na mesma ordem, e UM acréscimo — Equipamento, logo antes de Privacidade —; sem o diagnóstico da opção 7, Equipamento nulo",
+                      "Resultado":  "FAIL",
+                      "Detalhe":  "condição falsa"
+                  }
+              ]
+}

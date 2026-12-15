@@ -1,0 +1,1349 @@
+{
+  "Ferramenta": "Measure-Desempenho",
+  "VersaoFerramenta": "7.12.0",
+  "CodigoMedido": {
+    "Versao": "8.0.0",
+    "CodigoSha256": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "Entrada": "Manutencao-Windows-v8.0.0",
+    "ArquivosModulo": {
+      "01-Identidade-Estado.ps1": "D5D5DFFC3636E2ED242883B74A6CFA02A6F5DED6FE04F07A05DCFFC618C4B04B",
+      "02b-Configuracao-Carga.ps1": "AE58F526C5DDE0A11BCCE1BE9CE46FF886BAFB1816FD01DC99714D4B491A1F69",
+      "02c-Configuracao-Coerencia.ps1": "C4F4E70FBE27E095C10BA6C022C5F7C337AC046ECE26A0E6EB30263E16B63C9A",
+      "02-Configuracao.ps1": "E05A36F050279DC229B08F096A0EE4F5215290872B0216BE77FB3FFE84110D80",
+      "03b-Execucao-Status.ps1": "05DF206F259FC5EB560C73C9225A8882EB6C775AF0C3E6703C051365FFD2C814",
+      "03c-Tema-Cores.ps1": "73E7C038527E6B69E957CE795669DC849EC965671827CBA53D2A6E196C430558",
+      "03-Log-Relatorio.ps1": "619E64072B67881C0508FA7F1A4E59549C8AC59E6BB445125ACE8BCD09B81929",
+      "04-Ambiente-Privilegios.ps1": "1422A0B96308DE5D87D52F8C8CBB7CA7056C1D47BF6909018FF032503BD31B74",
+      "05-Seguranca-Caminhos.ps1": "EE215F539BEB79DC65863B53ACB2FC81B3DA121707CA7F6EC92D13560756DBE3",
+      "06-Motor-Limpeza.ps1": "C1E6C74882F3D27F6305E6A44CCD9021E46983E8EDD09DC39D9EEF85772B502E",
+      "07-Fallback-Perfil.ps1": "772D5E6B8BC02AF3221469C5FB07785721925D05F4540A4BD46090B8027BC8AC",
+      "08b-Navegadores-Execucao.ps1": "F81AE7076FF5ABF26B2E9EACA88F854F5EA9C27018890F34651993DF21A32BF3",
+      "08-Limpeza.ps1": "91960E026C3A72D7B3130339AA1D3377EE9A836A87D160DFFD98C1AD3BB577FC",
+      "09b-Perfis-Regras.ps1": "6645080AF375C14040F5DE76C25BC374DFA35483B2B208591FDD977AC3176B66",
+      "09-Identidade-Perfis.ps1": "061CA4219092903DFFDA7C770CD378165E804313BC048FA160B3057FD6AD9869",
+      "10b-Politica-AD9Meses.ps1": "77A7F5DD58481CD22E1DB3F4519CD9C3E268A88724119ADAB5411CF7E2E8B565",
+      "10c-Decisao-Unica.ps1": "5D89FF96A3EE027635BCC53CFDD7A3B83062F9D3E45DD3073AB5C0147C805BA7",
+      "10d-Backup-Perfil.ps1": "D31A5CA7AB0D1AD4A82406A44D560C7737F982473DB829D14D8F9D7DB20F52FE",
+      "10e-Executor-Exclusao.ps1": "A6669F81E8DBE732E3A707D2745C21FB981B147A32A405D12A0A6D51A8E26365",
+      "10f-Atalhos-Perfis.ps1": "8F6FB4373270ABFBAD67F27CAD5D37C0F5A253213060E0CE132C7111C06AE052",
+      "10g-Executor-Etapas.ps1": "E388372052DB228E68FD6CDC6805062F35134F2134227788BFEF83EA27CE33AF",
+      "10h-Resultado-Exclusao.ps1": "9B18D2FDA9A51213F3339014E28BD9E89652ACFD12E96436CDFD13AD9998FCCC",
+      "10i-Politica-AD9Meses-Evidencias.ps1": "3336F81BE7177EF0A1BB1B6DD691DC581EDBC28D8689A0717E1BD9F97B386BBF",
+      "10j-Decisao-Unica-Tela.ps1": "758F2893E10E7E338909DC23E3683C89C13B796AC299A44E717A0DA4797F7764",
+      "10-Selecao-Usuarios.ps1": "087410EB5148E68B023ECD37BC78A13715CD27EE92798B7D232861AAA46040CF",
+      "11b-Diagnostico-UEFI.ps1": "89F0EEA4451F742706041CF52CAF744C4E390CB457EF35A01FA37351E6C8D51B",
+      "11-Diagnostico.ps1": "435EB2D28946CFA8EA9C507C7802BF672F627D319087D5D5D787B52CCE6F65E2",
+      "12b-Referencia-Temporal.ps1": "F6DBA1154642C5301789B50B1F9B4FF1BC2AF6BA6B3197ADF1BFC42C4B1E4622",
+      "12-Data-Hora.ps1": "9ABE805B71B86F643D21CD6A13C2ACD95D4487DB5814750627DC5022C96A8DB2",
+      "13b-Servicing-Sistema.ps1": "05E94D44CBEB4026C0F16AF4FDAAA58FF5825A7EF3C837335D348E0EC7277C7B",
+      "13-Orquestracao.ps1": "AF247D7EC4665ABA9178D448E5FA2EB3B1FBF8BA6E9AA800D80254AF8C8A8C57",
+      "14b-Tela-Modelos.ps1": "E2FE1F962CC32BFA725697C5073349E9748473E795CE841B058B3B4CD5C2578C",
+      "14c-Tela-Renderizadores.ps1": "EDFB1FDE89B837B34A52407B036B68EC627B42300A9EA0055B6E9BEEAB6D948D",
+      "14d-Tela-Console.ps1": "B176B45EE8CE081EE199D249CFBD3EA6B72800551C839638540B8B8FFE37759F",
+      "14e-Menus.ps1": "32E2D42818FC39015B25E9241B2570805CD5A170BE191B7C07FF5E881889823B",
+      "14f-Tela-Configuracoes.ps1": "C9206E54727DC9D49C8991EFE143178B73D5F90CA36DE484F450F7A2ECEA3426",
+      "14g-Tela-Detalhes.ps1": "4B6D35E650FB4DA11D6329B718DD0E789A9F27D3EE3CCBDA253D83728A58FE52",
+      "14h-Tela-Painel-Seguranca.ps1": "A59785DDB19D28A16852712E84757E07BC8FC64A71D2EFA73EA625DBDFCCBF5C",
+      "14-Tela-Primitivas.ps1": "08EC250CE998624E236564EFA660E9E973A7D65618B18384426A051FE97714EC",
+      "15-Corporativo.ps1": "4CD540AA802DA3632BD0E8D12C17B06016E0F93574179F2EBF210E55062687DF",
+      "16-Inicializacao.ps1": "EB8503416D4A881AE27371E5F1511E4C391D7B40443B64E086116DBD8641D0BF",
+      "17-PreVoo-Elevacao.ps1": "A851311DE56C27176BA5F9230AFB991D0D3697B9486DAC875A38FD7652B4B77C",
+      "18-Coleta-Paralela.ps1": "6F8BD9188064CDE89D1F8D950C140DC4365476DB8232921EED7AFAD5C91F632B",
+      "19-Telemetria.ps1": "C4E50BDD67390023A9D3A42E515405663B06EB4E160BDC6201A1021E87E5D448",
+      "20b-Relatorio-Renderizadores.ps1": "8B1B518EC4095F8DC78A13D0F695338BD9C2C0D8759E607798930716821F6DD4",
+      "20c-Relatorio-Painel.ps1": "8182B1A6B2471B569B8E1DCFB8386E8653AE4C2A6AFE94A0EA5814FDDB7B8B9E",
+      "20d-Relatorio-Html.ps1": "D7A298C8C7CAA2BED728E10CC5F32DFC37A6371B592B2BF0CA590A82B24636F5",
+      "20-Snapshot-Relatorio.ps1": "8EE7582B878D08DB8B10D9CB1A35793027B54592C6BCEDA591B555ACA4497340",
+      "21-Presenca-AD.ps1": "E877C0C33446E560CE6136C6C2920FEAF551A4914EC7894ADEDCEEF2D3E6CAAD",
+      "22-Inventario-Perfis.ps1": "31A485D6CFD98F510E8339D0342099A307135C38F68E13D7169F19106A7F7B0F",
+      "23b-Selecao-SemBackup-Tela.ps1": "128BCEE4A649E064E84965198CFB931779D838B6B54DA885C7A6752988296903",
+      "23-Selecao-SemBackup.ps1": "65FE8DA3EF27A470890D1ECFC8665A9F0FDCC4A40F1D68A5A1BCEF40433AAFC2",
+      "25b-Rede-Acoes-Tela.ps1": "D4DC7987D8F11D032B93CB29C585D168596195E332E2DDC957B940CA83A0DF4E",
+      "25c-Rede-Interpretacao.ps1": "0730A6A8A06C1F463BF3E2B580C8FC7C48BBF2C5FECC2D57F5FCB67031334469",
+      "25-Rede.ps1": "A3E4815EAA33FD7B6B573FD6F0050222407FA2D32D0AB5B1D46E1DD1F083925A",
+      "26b-Impressao-Acoes.ps1": "AB37EBC1FE257D3D31DE7EFF2639BC166AD36611724EA52CFAE62E770323464B",
+      "26-Impressao.ps1": "8C8DC67CDB9CC6FBF8EDF22F5992F4F3FAB0FC9EFECBAF22DD1FF77F320A7DFC",
+      "27b-Equipamento-Decisoes.ps1": "5975AEEC7708578DB7EEA709EBBE314A75473D8AD40F093E0A375462EF6985B4",
+      "27c-Equipamento-Tela-Relatorio.ps1": "4AE7EA765C1CEDF339AC86FB193365B9BA5FE9A27CD8E2106AB8879A0135F343",
+      "27d-Equipamento-WindowsUpdate.ps1": "F0BAF381F26866E5414ADDEEED3B994E603E168EEA5C446A6AEBFFEEAA45E56F",
+      "27-Equipamento-Leituras.ps1": "9F729B7534BFEAA1CF02B384A31DAF940ACFB7A9E562BD76F75C193BBFFC9ED2",
+      "28-Analise-Leituras.ps1": "F3DE35F804F289CF3900625720BE72C60B9BEBB968F6AAE58D3C6AC7009AFA75",
+      "28b-Analise-Decisoes.ps1": "D00476539B395DFA96807AF720F0077C06532D3324C0083E170A030EC03B6103",
+      "28c-Analise-Tela-Relatorio.ps1": "9511D1A327E92D528A68DC526AE080308ED8119A69D091F1C7EB8B5B49999498",
+      "29b-Atendimento.ps1": "56123B0D3CDDE8756D176E102C006C00B440CA657F42CA4AB6E2A9B0694118E6",
+      "29-Programas-Inicializacao.ps1": "36310E00D830B73F368FA370F6F9027C19CF6A7B48E3B168864FCDB841D5D5BD",
+      "30-Saude-Guia.ps1": "30F0F3D228E5CFA2CCAD83A99500689AAB32616C7C357F25CA5CA63DD71F255D"
+    },
+    "RegioesDivergentes": []
+  },
+  "Ambiente": {
+    "Edicao": "Desktop",
+    "PowerShell": "5.1.26100.10137",
+    "SO": "Microsoft Windows NT 10.0.26320.0",
+    "Processadores": 20,
+    "Processador": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "Bits64": true
+  },
+  "Repeticoes": 5,
+  "RepeticoesFluxo": 3,
+  "SomenteInvariantes": false,
+  "DataUtc": "12/09/2026 13:52:33",
+  "Observacao": "AD, perfis, contas e processos SIMULADOS (respostas instantâneas): custo local do processo, não de rede. Cenários conferidos pelas travas antes de medir. Medidas coletadas em processos separados por cenario/quantidade, com concorrencia local: nao usadas para inferir ganho causal antes/depois.",
+  "Memoria": {
+    "Heap": "MemoriaKB de cada medida = variação APROXIMADA do heap gerenciado ([GC]::GetTotalMemory) depois de UMA execução — não é o pico do processo nem a memória nativa",
+    "PicoProcessoMB": 735.7,
+    "NotaPico": "Maior PeakWorkingSet64 entre os 16 processos separados; nao e soma, pico simultaneo nem atribuicao a um cenario."
+  },
+  "TetoQuantidades": "até 100000 alvos por quantidade: teto OPERACIONAL desta ferramenta (fixturas inteiras em memória e tempo de medição), não um limite funcional do produto",
+  "Etapas": "RelatorioSnapshot/RelatorioJson/RelatorioHtml: as três partes do Relatorio medidas à parte (mesmo snapshot fechado); EtapasMs: tempo INCLUSIVO numa execução instrumentada à parte (aninhadas contam nas duas)",
+  "Resultados": [
+    {
+      "Cenario": "Misto",
+      "Alvos": 10,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 3,
+          "Ramo270ForaAD": 2,
+          "Preservados": 3,
+          "Bloqueados": 1,
+          "Omitidos": 1,
+          "Indeterminados": 0,
+          "PreSelecionados": 5,
+          "ContasComConsultaAD": 5,
+          "ConsultasAD": 7
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 8.7,
+        "MinMs": 5.1,
+        "MaxMs": 17.2,
+        "DesvioMs": 4.7,
+        "Execucoes": 5,
+        "MemoriaKB": 6368
+      },
+      "Avaliacao": {
+        "MedianaMs": 134.8,
+        "MinMs": 121.5,
+        "MaxMs": 164.1,
+        "DesvioMs": 15.9,
+        "Execucoes": 5,
+        "MemoriaKB": 9153
+      },
+      "Modelo": {
+        "MedianaMs": 7.7,
+        "MinMs": 5.4,
+        "MaxMs": 18.6,
+        "DesvioMs": 5.3,
+        "Execucoes": 5,
+        "MemoriaKB": 7255
+      },
+      "Tela": {
+        "MedianaMs": 50.8,
+        "MinMs": 44.8,
+        "MaxMs": 92.9,
+        "DesvioMs": 19.4,
+        "Execucoes": 5,
+        "MemoriaKB": 4816
+      },
+      "Redesenho": {
+        "MedianaMs": 25.4,
+        "MinMs": 24.4,
+        "MaxMs": 35.5,
+        "DesvioMs": 4.6,
+        "Execucoes": 5,
+        "MemoriaKB": 7595
+      },
+      "Relatorio": {
+        "MedianaMs": 313.8,
+        "MinMs": 257.1,
+        "MaxMs": 386,
+        "DesvioMs": 53.1,
+        "Execucoes": 5,
+        "MemoriaKB": 40580
+      },
+      "JsonKB": 71,
+      "HtmlKB": 27,
+      "RelatorioSnapshot": {
+        "MedianaMs": 203.8,
+        "MinMs": 181.7,
+        "MaxMs": 208.7,
+        "DesvioMs": 11.1,
+        "Execucoes": 5,
+        "MemoriaKB": 3421
+      },
+      "RelatorioJson": {
+        "MedianaMs": 1.2,
+        "MinMs": 1.2,
+        "MaxMs": 1.4,
+        "DesvioMs": 0.1,
+        "Execucoes": 5,
+        "MemoriaKB": 1466
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 71.6,
+        "MinMs": 46.9,
+        "MaxMs": 76.8,
+        "DesvioMs": 14.9,
+        "Execucoes": 5,
+        "MemoriaKB": 5011
+      }
+    },
+    {
+      "Cenario": "Misto",
+      "Alvos": 100,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 30,
+          "Ramo270ForaAD": 20,
+          "Preservados": 30,
+          "Bloqueados": 10,
+          "Omitidos": 10,
+          "Indeterminados": 0,
+          "PreSelecionados": 50,
+          "ContasComConsultaAD": 50,
+          "ConsultasAD": 70
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 64.3,
+        "MinMs": 56.4,
+        "MaxMs": 70.7,
+        "DesvioMs": 5.3,
+        "Execucoes": 5,
+        "MemoriaKB": 4455
+      },
+      "Avaliacao": {
+        "MedianaMs": 1031.8,
+        "MinMs": 956.3,
+        "MaxMs": 1072.2,
+        "DesvioMs": 42.4,
+        "Execucoes": 5,
+        "MemoriaKB": 13436
+      },
+      "Modelo": {
+        "MedianaMs": 28.8,
+        "MinMs": 22,
+        "MaxMs": 39.6,
+        "DesvioMs": 7.6,
+        "Execucoes": 5,
+        "MemoriaKB": 8850
+      },
+      "Tela": {
+        "MedianaMs": 259.2,
+        "MinMs": 243.9,
+        "MaxMs": 293.1,
+        "DesvioMs": 20.8,
+        "Execucoes": 5,
+        "MemoriaKB": 13934
+      },
+      "Redesenho": {
+        "MedianaMs": 46.6,
+        "MinMs": 36.1,
+        "MaxMs": 52.2,
+        "DesvioMs": 6.2,
+        "Execucoes": 5,
+        "MemoriaKB": 3707
+      },
+      "Relatorio": {
+        "MedianaMs": 1988.2,
+        "MinMs": 1855.8,
+        "MaxMs": 2084,
+        "DesvioMs": 107.2,
+        "Execucoes": 5,
+        "MemoriaKB": 28364
+      },
+      "JsonKB": 577,
+      "HtmlKB": 98,
+      "RelatorioSnapshot": {
+        "MedianaMs": 1537.4,
+        "MinMs": 1497.1,
+        "MaxMs": 1663.3,
+        "DesvioMs": 73.2,
+        "Execucoes": 5,
+        "MemoriaKB": 11288
+      },
+      "RelatorioJson": {
+        "MedianaMs": 7,
+        "MinMs": 5.8,
+        "MaxMs": 10.7,
+        "DesvioMs": 1.9,
+        "Execucoes": 5,
+        "MemoriaKB": 9700
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 287.1,
+        "MinMs": 271.9,
+        "MaxMs": 353,
+        "DesvioMs": 32.2,
+        "Execucoes": 5,
+        "MemoriaKB": 8688
+      }
+    },
+    {
+      "Cenario": "Misto",
+      "Alvos": 600,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 180,
+          "Ramo270ForaAD": 120,
+          "Preservados": 180,
+          "Bloqueados": 60,
+          "Omitidos": 60,
+          "Indeterminados": 0,
+          "PreSelecionados": 300,
+          "ContasComConsultaAD": 300,
+          "ConsultasAD": 420
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 298.4,
+        "MinMs": 250.8,
+        "MaxMs": 358,
+        "DesvioMs": 47.3,
+        "Execucoes": 5,
+        "MemoriaKB": 12359
+      },
+      "Avaliacao": {
+        "MedianaMs": 6305.9,
+        "MinMs": 6158,
+        "MaxMs": 6392.4,
+        "DesvioMs": 92.9,
+        "Execucoes": 5,
+        "MemoriaKB": 15442
+      },
+      "Modelo": {
+        "MedianaMs": 400.5,
+        "MinMs": 359.5,
+        "MaxMs": 418.4,
+        "DesvioMs": 22.8,
+        "Execucoes": 5,
+        "MemoriaKB": 12339
+      },
+      "Tela": {
+        "MedianaMs": 1345.9,
+        "MinMs": 1320.6,
+        "MaxMs": 1469.7,
+        "DesvioMs": 59.8,
+        "Execucoes": 5,
+        "MemoriaKB": 15063
+      },
+      "Redesenho": {
+        "MedianaMs": 84.9,
+        "MinMs": 77,
+        "MaxMs": 95.1,
+        "DesvioMs": 8.5,
+        "Execucoes": 5,
+        "MemoriaKB": 6841
+      },
+      "Relatorio": {
+        "MedianaMs": 12141.6,
+        "MinMs": 11534.4,
+        "MaxMs": 12243.1,
+        "DesvioMs": 319.3,
+        "Execucoes": 5,
+        "MemoriaKB": 61591
+      },
+      "JsonKB": 3386,
+      "HtmlKB": 494,
+      "RelatorioSnapshot": {
+        "MedianaMs": 10146.5,
+        "MinMs": 9781,
+        "MaxMs": 10287.8,
+        "DesvioMs": 221.9,
+        "Execucoes": 5,
+        "MemoriaKB": 58825
+      },
+      "RelatorioJson": {
+        "MedianaMs": 47.6,
+        "MinMs": 38.8,
+        "MaxMs": 63,
+        "DesvioMs": 10,
+        "Execucoes": 5,
+        "MemoriaKB": 45571
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 1808.5,
+        "MinMs": 1655,
+        "MaxMs": 1815.5,
+        "DesvioMs": 76,
+        "Execucoes": 5,
+        "MemoriaKB": 12877
+      }
+    },
+    {
+      "Cenario": "Misto",
+      "Alvos": 1000,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 300,
+          "Ramo270ForaAD": 200,
+          "Preservados": 300,
+          "Bloqueados": 100,
+          "Omitidos": 100,
+          "Indeterminados": 0,
+          "PreSelecionados": 500,
+          "ContasComConsultaAD": 500,
+          "ConsultasAD": 700
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 466.8,
+        "MinMs": 453.1,
+        "MaxMs": 496.1,
+        "DesvioMs": 16.7,
+        "Execucoes": 5,
+        "MemoriaKB": 9228
+      },
+      "Avaliacao": {
+        "MedianaMs": 11084.8,
+        "MinMs": 10676.9,
+        "MaxMs": 11149.6,
+        "DesvioMs": 208.4,
+        "Execucoes": 5,
+        "MemoriaKB": 28973
+      },
+      "Modelo": {
+        "MedianaMs": 861.2,
+        "MinMs": 764.1,
+        "MaxMs": 905.6,
+        "DesvioMs": 53.3,
+        "Execucoes": 5,
+        "MemoriaKB": 10278
+      },
+      "Tela": {
+        "MedianaMs": 2268.6,
+        "MinMs": 2077.2,
+        "MaxMs": 2333.6,
+        "DesvioMs": 106.4,
+        "Execucoes": 5,
+        "MemoriaKB": 14567
+      },
+      "Redesenho": {
+        "MedianaMs": 108.9,
+        "MinMs": 86.5,
+        "MaxMs": 121.8,
+        "DesvioMs": 15.3,
+        "Execucoes": 5,
+        "MemoriaKB": 6847
+      },
+      "Relatorio": {
+        "MedianaMs": 20052.4,
+        "MinMs": 19620.3,
+        "MaxMs": 20268.4,
+        "DesvioMs": 241.3,
+        "Execucoes": 5,
+        "MemoriaKB": 103170
+      },
+      "JsonKB": 5633,
+      "HtmlKB": 811,
+      "RelatorioSnapshot": {
+        "MedianaMs": 16281.7,
+        "MinMs": 16072.9,
+        "MaxMs": 16685.3,
+        "DesvioMs": 240.7,
+        "Execucoes": 5,
+        "MemoriaKB": 71125
+      },
+      "RelatorioJson": {
+        "MedianaMs": 75.1,
+        "MinMs": 54.3,
+        "MaxMs": 126.5,
+        "DesvioMs": 31.9,
+        "Execucoes": 5,
+        "MemoriaKB": 48605
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 2952.2,
+        "MinMs": 2897.4,
+        "MaxMs": 3112,
+        "DesvioMs": 87.5,
+        "Execucoes": 5,
+        "MemoriaKB": 27929
+      }
+    },
+    {
+      "Cenario": "Bloqueados",
+      "Alvos": 10,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 0,
+          "Ramo270ForaAD": 0,
+          "Preservados": 0,
+          "Bloqueados": 10,
+          "Omitidos": 0,
+          "Indeterminados": 0,
+          "PreSelecionados": 0,
+          "ContasComConsultaAD": 0,
+          "ConsultasAD": 0
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 6.4,
+        "MinMs": 4.9,
+        "MaxMs": 11,
+        "DesvioMs": 2.5,
+        "Execucoes": 5,
+        "MemoriaKB": 10672
+      },
+      "Avaliacao": {
+        "MedianaMs": 99.1,
+        "MinMs": 68.9,
+        "MaxMs": 117.6,
+        "DesvioMs": 19.4,
+        "Execucoes": 5,
+        "MemoriaKB": 10773
+      },
+      "Modelo": {
+        "MedianaMs": 5.8,
+        "MinMs": 4.4,
+        "MaxMs": 14.4,
+        "DesvioMs": 4.2,
+        "Execucoes": 5,
+        "MemoriaKB": 7826
+      },
+      "Tela": {
+        "MedianaMs": 104.6,
+        "MinMs": 77.2,
+        "MaxMs": 121.9,
+        "DesvioMs": 16.8,
+        "Execucoes": 5,
+        "MemoriaKB": 9502
+      },
+      "Redesenho": {
+        "MedianaMs": 38.7,
+        "MinMs": 36.8,
+        "MaxMs": 48.7,
+        "DesvioMs": 5.2,
+        "Execucoes": 5,
+        "MemoriaKB": 9173
+      }
+    },
+    {
+      "Cenario": "Bloqueados",
+      "Alvos": 100,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 0,
+          "Ramo270ForaAD": 0,
+          "Preservados": 0,
+          "Bloqueados": 100,
+          "Omitidos": 0,
+          "Indeterminados": 0,
+          "PreSelecionados": 0,
+          "ContasComConsultaAD": 0,
+          "ConsultasAD": 0
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 60.8,
+        "MinMs": 52.4,
+        "MaxMs": 64.1,
+        "DesvioMs": 4.6,
+        "Execucoes": 5,
+        "MemoriaKB": 1164
+      },
+      "Avaliacao": {
+        "MedianaMs": 652.4,
+        "MinMs": 619.6,
+        "MaxMs": 672.8,
+        "DesvioMs": 21.8,
+        "Execucoes": 5,
+        "MemoriaKB": 14547
+      },
+      "Modelo": {
+        "MedianaMs": 27.5,
+        "MinMs": 17.6,
+        "MaxMs": 31.9,
+        "DesvioMs": 6.1,
+        "Execucoes": 5,
+        "MemoriaKB": 5220
+      },
+      "Tela": {
+        "MedianaMs": 475.9,
+        "MinMs": 428.6,
+        "MaxMs": 525.2,
+        "DesvioMs": 38.7,
+        "Execucoes": 5,
+        "MemoriaKB": 14299
+      },
+      "Redesenho": {
+        "MedianaMs": 40,
+        "MinMs": 28.7,
+        "MaxMs": 48.8,
+        "DesvioMs": 9.7,
+        "Execucoes": 5,
+        "MemoriaKB": 10343
+      }
+    },
+    {
+      "Cenario": "Bloqueados",
+      "Alvos": 600,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 0,
+          "Ramo270ForaAD": 0,
+          "Preservados": 0,
+          "Bloqueados": 600,
+          "Omitidos": 0,
+          "Indeterminados": 0,
+          "PreSelecionados": 0,
+          "ContasComConsultaAD": 0,
+          "ConsultasAD": 0
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 304.4,
+        "MinMs": 274.6,
+        "MaxMs": 373,
+        "DesvioMs": 37.6,
+        "Execucoes": 5,
+        "MemoriaKB": 8581
+      },
+      "Avaliacao": {
+        "MedianaMs": 3882.5,
+        "MinMs": 3629.1,
+        "MaxMs": 3930.8,
+        "DesvioMs": 128.2,
+        "Execucoes": 5,
+        "MemoriaKB": 18786
+      },
+      "Modelo": {
+        "MedianaMs": 139.6,
+        "MinMs": 117.8,
+        "MaxMs": 157.2,
+        "DesvioMs": 17,
+        "Execucoes": 5,
+        "MemoriaKB": 8225
+      },
+      "Tela": {
+        "MedianaMs": 2841.5,
+        "MinMs": 2733.9,
+        "MaxMs": 2891.9,
+        "DesvioMs": 61.9,
+        "Execucoes": 5,
+        "MemoriaKB": 5593
+      },
+      "Redesenho": {
+        "MedianaMs": 42.5,
+        "MinMs": 36.7,
+        "MaxMs": 58.2,
+        "DesvioMs": 9.9,
+        "Execucoes": 5,
+        "MemoriaKB": 4439
+      }
+    },
+    {
+      "Cenario": "Bloqueados",
+      "Alvos": 1000,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 0,
+          "Ramo270ForaAD": 0,
+          "Preservados": 0,
+          "Bloqueados": 1000,
+          "Omitidos": 0,
+          "Indeterminados": 0,
+          "PreSelecionados": 0,
+          "ContasComConsultaAD": 0,
+          "ConsultasAD": 0
+        }
+      },
+      "Inventario": {
+        "MedianaMs": 526.8,
+        "MinMs": 482.9,
+        "MaxMs": 552.7,
+        "DesvioMs": 29.5,
+        "Execucoes": 5,
+        "MemoriaKB": 4874
+      },
+      "Avaliacao": {
+        "MedianaMs": 6498.6,
+        "MinMs": 6353.2,
+        "MaxMs": 6803.9,
+        "DesvioMs": 165,
+        "Execucoes": 5,
+        "MemoriaKB": 32757
+      },
+      "Modelo": {
+        "MedianaMs": 222.9,
+        "MinMs": 214.5,
+        "MaxMs": 249,
+        "DesvioMs": 15.1,
+        "Execucoes": 5,
+        "MemoriaKB": 12050
+      },
+      "Tela": {
+        "MedianaMs": 4685.5,
+        "MinMs": 4595.9,
+        "MaxMs": 4877.2,
+        "DesvioMs": 119.1,
+        "Execucoes": 5,
+        "MemoriaKB": 8806
+      },
+      "Redesenho": {
+        "MedianaMs": 44.3,
+        "MinMs": 43.8,
+        "MaxMs": 71.4,
+        "DesvioMs": 14.5,
+        "Execucoes": 5,
+        "MemoriaKB": 9171
+      }
+    },
+    {
+      "Cenario": "Simulacao",
+      "Alvos": 10,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 3,
+          "Ramo270ForaAD": 2,
+          "Preservados": 3,
+          "Bloqueados": 1,
+          "Omitidos": 1,
+          "Indeterminados": 0,
+          "PreSelecionados": 5,
+          "ContasComConsultaAD": 5,
+          "ConsultasAD": 30
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 487.1,
+        "MinMs": 460.8,
+        "MaxMs": 510.2,
+        "DesvioMs": 24.7,
+        "Execucoes": 3,
+        "MemoriaKB": 7564
+      },
+      "EtapasMs": {
+        "Coleta": 92.3,
+        "Revalidacao": 181,
+        "Decisao": 14.5,
+        "PosCondicao": 0
+      },
+      "Relatorio": {
+        "MedianaMs": 356.8,
+        "MinMs": 288.4,
+        "MaxMs": 432.2,
+        "DesvioMs": 60.5,
+        "Execucoes": 5,
+        "MemoriaKB": 25940
+      },
+      "JsonKB": 87,
+      "HtmlKB": 28,
+      "RelatorioSnapshot": {
+        "MedianaMs": 296.5,
+        "MinMs": 240.8,
+        "MaxMs": 312.7,
+        "DesvioMs": 31.9,
+        "Execucoes": 5,
+        "MemoriaKB": 6535
+      },
+      "RelatorioJson": {
+        "MedianaMs": 1.4,
+        "MinMs": 1.3,
+        "MaxMs": 1.5,
+        "DesvioMs": 0.1,
+        "Execucoes": 5,
+        "MemoriaKB": 1771
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 69.3,
+        "MinMs": 63.5,
+        "MaxMs": 81.2,
+        "DesvioMs": 6.9,
+        "Execucoes": 5,
+        "MemoriaKB": 7673
+      }
+    },
+    {
+      "Cenario": "Simulacao",
+      "Alvos": 100,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 30,
+          "Ramo270ForaAD": 20,
+          "Preservados": 30,
+          "Bloqueados": 10,
+          "Omitidos": 10,
+          "Indeterminados": 0,
+          "PreSelecionados": 50,
+          "ContasComConsultaAD": 50,
+          "ConsultasAD": 300
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 3937,
+        "MinMs": 3732.2,
+        "MaxMs": 3973.4,
+        "DesvioMs": 130.1,
+        "Execucoes": 3,
+        "MemoriaKB": 9558
+      },
+      "EtapasMs": {
+        "Coleta": 1131.2,
+        "Revalidacao": 2188,
+        "Decisao": 197.4,
+        "PosCondicao": 0
+      },
+      "Relatorio": {
+        "MedianaMs": 2411.9,
+        "MinMs": 2345.2,
+        "MaxMs": 2556.9,
+        "DesvioMs": 81.1,
+        "Execucoes": 5,
+        "MemoriaKB": 35854
+      },
+      "JsonKB": 715,
+      "HtmlKB": 103,
+      "RelatorioSnapshot": {
+        "MedianaMs": 2056.6,
+        "MinMs": 1766.4,
+        "MaxMs": 2106.6,
+        "DesvioMs": 143.2,
+        "Execucoes": 5,
+        "MemoriaKB": 13053
+      },
+      "RelatorioJson": {
+        "MedianaMs": 14,
+        "MinMs": 11.3,
+        "MaxMs": 22.3,
+        "DesvioMs": 4.2,
+        "Execucoes": 5,
+        "MemoriaKB": 12527
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 294.6,
+        "MinMs": 236.7,
+        "MaxMs": 340.7,
+        "DesvioMs": 42.4,
+        "Execucoes": 5,
+        "MemoriaKB": 10530
+      }
+    },
+    {
+      "Cenario": "Simulacao",
+      "Alvos": 600,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 180,
+          "Ramo270ForaAD": 120,
+          "Preservados": 180,
+          "Bloqueados": 60,
+          "Omitidos": 60,
+          "Indeterminados": 0,
+          "PreSelecionados": 300,
+          "ContasComConsultaAD": 300,
+          "ConsultasAD": 1800
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 30919.2,
+        "MinMs": 30589,
+        "MaxMs": 31837.7,
+        "DesvioMs": 647,
+        "Execucoes": 3,
+        "MemoriaKB": 55761
+      },
+      "EtapasMs": {
+        "Coleta": 6957.4,
+        "Revalidacao": 18858.9,
+        "Decisao": 1186.6,
+        "PosCondicao": 0
+      },
+      "Relatorio": {
+        "MedianaMs": 14216.7,
+        "MinMs": 13871.3,
+        "MaxMs": 14596.3,
+        "DesvioMs": 288.5,
+        "Execucoes": 5,
+        "MemoriaKB": 108724
+      },
+      "JsonKB": 4204,
+      "HtmlKB": 516,
+      "RelatorioSnapshot": {
+        "MedianaMs": 9900.1,
+        "MinMs": 9527.3,
+        "MaxMs": 12216.6,
+        "DesvioMs": 1348.9,
+        "Execucoes": 5,
+        "MemoriaKB": 76615
+      },
+      "RelatorioJson": {
+        "MedianaMs": 52.8,
+        "MinMs": 45.5,
+        "MaxMs": 60.1,
+        "DesvioMs": 6,
+        "Execucoes": 5,
+        "MemoriaKB": 28701
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 1449.4,
+        "MinMs": 1399.6,
+        "MaxMs": 1570.5,
+        "DesvioMs": 66.4,
+        "Execucoes": 5,
+        "MemoriaKB": 17882
+      }
+    },
+    {
+      "Cenario": "Simulacao",
+      "Alvos": 1000,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 300,
+          "Ramo270ForaAD": 200,
+          "Preservados": 300,
+          "Bloqueados": 100,
+          "Omitidos": 100,
+          "Indeterminados": 0,
+          "PreSelecionados": 500,
+          "ContasComConsultaAD": 500,
+          "ConsultasAD": 3000
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 60721.7,
+        "MinMs": 60493.2,
+        "MaxMs": 61080.9,
+        "DesvioMs": 296.3,
+        "Execucoes": 3,
+        "MemoriaKB": 90887
+      },
+      "EtapasMs": {
+        "Coleta": 11994.2,
+        "Revalidacao": 38110.7,
+        "Decisao": 2000.1,
+        "PosCondicao": 0
+      },
+      "Relatorio": {
+        "MedianaMs": 17570.1,
+        "MinMs": 16839.1,
+        "MaxMs": 18047.7,
+        "DesvioMs": 486.5,
+        "Execucoes": 5,
+        "MemoriaKB": 137497
+      },
+      "JsonKB": 6996,
+      "HtmlKB": 848,
+      "RelatorioSnapshot": {
+        "MedianaMs": 14227.3,
+        "MinMs": 13842.9,
+        "MaxMs": 14395.4,
+        "DesvioMs": 207.3,
+        "Execucoes": 5,
+        "MemoriaKB": 120539
+      },
+      "RelatorioJson": {
+        "MedianaMs": 88.4,
+        "MinMs": 75.7,
+        "MaxMs": 105.7,
+        "DesvioMs": 11.2,
+        "Execucoes": 5,
+        "MemoriaKB": 78804
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 2145.9,
+        "MinMs": 2115.2,
+        "MaxMs": 2184.4,
+        "DesvioMs": 26.2,
+        "Execucoes": 5,
+        "MemoriaKB": 29243
+      }
+    },
+    {
+      "Cenario": "EfeitosFicticios",
+      "Alvos": 10,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 3,
+          "Ramo270ForaAD": 2,
+          "Preservados": 3,
+          "Bloqueados": 1,
+          "Omitidos": 1,
+          "Indeterminados": 0,
+          "PreSelecionados": 5,
+          "ContasComConsultaAD": 5,
+          "ConsultasAD": 30
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 526.2,
+        "MinMs": 480.4,
+        "MaxMs": 571.8,
+        "DesvioMs": 45.7,
+        "Execucoes": 3,
+        "MemoriaKB": 12033
+      },
+      "EtapasMs": {
+        "Coleta": 122.5,
+        "Revalidacao": 191.7,
+        "Decisao": 18.2,
+        "PosCondicao": 16.3
+      },
+      "Relatorio": {
+        "MedianaMs": 451.8,
+        "MinMs": 366.7,
+        "MaxMs": 478.3,
+        "DesvioMs": 43.9,
+        "Execucoes": 5,
+        "MemoriaKB": 36358
+      },
+      "JsonKB": 94,
+      "HtmlKB": 28,
+      "RelatorioSnapshot": {
+        "MedianaMs": 277.2,
+        "MinMs": 261.1,
+        "MaxMs": 338.8,
+        "DesvioMs": 33.5,
+        "Execucoes": 5,
+        "MemoriaKB": 6301
+      },
+      "RelatorioJson": {
+        "MedianaMs": 1.5,
+        "MinMs": 1.5,
+        "MaxMs": 1.7,
+        "DesvioMs": 0.1,
+        "Execucoes": 5,
+        "MemoriaKB": 1890
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 63.7,
+        "MinMs": 47.5,
+        "MaxMs": 87.2,
+        "DesvioMs": 17.6,
+        "Execucoes": 5,
+        "MemoriaKB": 8494
+      }
+    },
+    {
+      "Cenario": "EfeitosFicticios",
+      "Alvos": 100,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 30,
+          "Ramo270ForaAD": 20,
+          "Preservados": 30,
+          "Bloqueados": 10,
+          "Omitidos": 10,
+          "Indeterminados": 0,
+          "PreSelecionados": 50,
+          "ContasComConsultaAD": 50,
+          "ConsultasAD": 300
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 4366.6,
+        "MinMs": 4131.7,
+        "MaxMs": 4453.4,
+        "DesvioMs": 166.4,
+        "Execucoes": 3,
+        "MemoriaKB": 16565
+      },
+      "EtapasMs": {
+        "Coleta": 1171.2,
+        "Revalidacao": 2121.1,
+        "Decisao": 185.8,
+        "PosCondicao": 199.3
+      },
+      "Relatorio": {
+        "MedianaMs": 2706.4,
+        "MinMs": 2456.8,
+        "MaxMs": 2791.2,
+        "DesvioMs": 127.5,
+        "Execucoes": 5,
+        "MemoriaKB": 36773
+      },
+      "JsonKB": 779,
+      "HtmlKB": 109,
+      "RelatorioSnapshot": {
+        "MedianaMs": 2397.9,
+        "MinMs": 2078.3,
+        "MaxMs": 2441.3,
+        "DesvioMs": 148,
+        "Execucoes": 5,
+        "MemoriaKB": 24883
+      },
+      "RelatorioJson": {
+        "MedianaMs": 15.3,
+        "MinMs": 11.2,
+        "MaxMs": 18.8,
+        "DesvioMs": 3.5,
+        "Execucoes": 5,
+        "MemoriaKB": 13777
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 284.7,
+        "MinMs": 251,
+        "MaxMs": 338.7,
+        "DesvioMs": 31.9,
+        "Execucoes": 5,
+        "MemoriaKB": 9405
+      }
+    },
+    {
+      "Cenario": "EfeitosFicticios",
+      "Alvos": 600,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 180,
+          "Ramo270ForaAD": 120,
+          "Preservados": 180,
+          "Bloqueados": 60,
+          "Omitidos": 60,
+          "Indeterminados": 0,
+          "PreSelecionados": 300,
+          "ContasComConsultaAD": 300,
+          "ConsultasAD": 1800
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 36795.9,
+        "MinMs": 36758.3,
+        "MaxMs": 37049.1,
+        "DesvioMs": 158.2,
+        "Execucoes": 3,
+        "MemoriaKB": 43557
+      },
+      "EtapasMs": {
+        "Coleta": 6774.5,
+        "Revalidacao": 17611.6,
+        "Decisao": 1150.6,
+        "PosCondicao": 3433.7
+      },
+      "Relatorio": {
+        "MedianaMs": 13220.6,
+        "MinMs": 12454.2,
+        "MaxMs": 16132.2,
+        "DesvioMs": 1814.2,
+        "Execucoes": 5,
+        "MemoriaKB": 125116
+      },
+      "JsonKB": 4585,
+      "HtmlKB": 555,
+      "RelatorioSnapshot": {
+        "MedianaMs": 9884.6,
+        "MinMs": 9861,
+        "MaxMs": 10233.2,
+        "DesvioMs": 155.9,
+        "Execucoes": 5,
+        "MemoriaKB": 77163
+      },
+      "RelatorioJson": {
+        "MedianaMs": 63.2,
+        "MinMs": 40.8,
+        "MaxMs": 84.3,
+        "DesvioMs": 17.6,
+        "Execucoes": 5,
+        "MemoriaKB": 37732
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 1432.9,
+        "MinMs": 1363.5,
+        "MaxMs": 1548.5,
+        "DesvioMs": 71.1,
+        "Execucoes": 5,
+        "MemoriaKB": 25082
+      }
+    },
+    {
+      "Cenario": "EfeitosFicticios",
+      "Alvos": 1000,
+      "Invariantes": {
+        "Aprovado": true,
+        "Falhas": [],
+        "Obtido": {
+          "Ramo364": 300,
+          "Ramo270ForaAD": 200,
+          "Preservados": 300,
+          "Bloqueados": 100,
+          "Omitidos": 100,
+          "Indeterminados": 0,
+          "PreSelecionados": 500,
+          "ContasComConsultaAD": 500,
+          "ConsultasAD": 3000
+        }
+      },
+      "Fluxo": {
+        "MedianaMs": 74891.4,
+        "MinMs": 73839.7,
+        "MaxMs": 76271.2,
+        "DesvioMs": 1219.4,
+        "Execucoes": 3,
+        "MemoriaKB": 54778
+      },
+      "EtapasMs": {
+        "Coleta": 11693.6,
+        "Revalidacao": 30732.2,
+        "Decisao": 1793,
+        "PosCondicao": 7431
+      },
+      "Relatorio": {
+        "MedianaMs": 18893.6,
+        "MinMs": 18437.1,
+        "MaxMs": 19208.6,
+        "DesvioMs": 301.9,
+        "Execucoes": 5,
+        "MemoriaKB": 151118
+      },
+      "JsonKB": 7630,
+      "HtmlKB": 912,
+      "RelatorioSnapshot": {
+        "MedianaMs": 15363.1,
+        "MinMs": 15016.5,
+        "MaxMs": 15742.4,
+        "DesvioMs": 281.8,
+        "Execucoes": 5,
+        "MemoriaKB": 128748
+      },
+      "RelatorioJson": {
+        "MedianaMs": 97.1,
+        "MinMs": 68.4,
+        "MaxMs": 122.6,
+        "DesvioMs": 20,
+        "Execucoes": 5,
+        "MemoriaKB": 91787
+      },
+      "RelatorioHtml": {
+        "MedianaMs": 2238.5,
+        "MinMs": 2190.3,
+        "MaxMs": 2315,
+        "DesvioMs": 46.3,
+        "Execucoes": 5,
+        "MemoriaKB": 34634
+      }
+    }
+  ],
+  "ExecucaoParticionada": {
+    "Motivo": "Rodadas 7.3.1, 7.3.2, 7.3.3, 7.3.4, 7.3.5, 7.3.6, 7.3.7 e 8.0.0: tempo total menor com processos separados por combinacao; ferramenta original, repeticoes e travas inalteradas.",
+    "ConcorrenciaMaxima": 6,
+    "Verificacoes": "Cada parte: codigo de saida 0, stderr vazio, uma combinacao, travas aprovadas, edicao do motor, CodigoSha256 igual ao Get-HashCodigo da fonte calculado pela ferramenta; no 5.1, PSModulePath igual ao do operador & (sonda antes de medir).",
+    "CodigoEsperado": "07EC8199E4A0CCA0F8AC7F3CAA4E6F940D284FDF69A0949242C9C6DF8586CB56",
+    "Partes": [
+      {
+        "Arquivo": "Desktop-Misto-10.json",
+        "Sha256": "8AFE05544C854B735750C6A564FC910FF8C96E2B8A9F805A42F31BCB254368B8",
+        "Inicio": "2026-12-09T13:46:12.5484168Z",
+        "Termino": "2026-12-09T13:46:23.4735889Z"
+      },
+      {
+        "Arquivo": "Desktop-Misto-100.json",
+        "Sha256": "5F6AB0016461708BA87A6BA71BF8F398500C9B3636C5025F5F2AD3FC44AFCDD5",
+        "Inicio": "2026-12-09T13:43:51.4338764Z",
+        "Termino": "2026-12-09T13:44:32.8734873Z"
+      },
+      {
+        "Arquivo": "Desktop-Misto-600.json",
+        "Sha256": "782B59B43C6E9FA84000E7379CE9A55600D90EEA6FAFD0C48A5EEB5D34D7D824",
+        "Inicio": "2026-12-09T13:40:11.3570761Z",
+        "Termino": "2026-12-09T13:43:51.3219618Z"
+      },
+      {
+        "Arquivo": "Desktop-Misto-1000.json",
+        "Sha256": "12D1702BB8E36D1B3EAA26314A7E0505A9EBBCF3935081AB9FF93A5E3F631D7F",
+        "Inicio": "2026-12-09T13:40:11.2473016Z",
+        "Termino": "2026-12-09T13:46:12.4008334Z"
+      },
+      {
+        "Arquivo": "Desktop-Bloqueados-10.json",
+        "Sha256": "C5F8D27A00CCF0DB3C965B7FC312602F4A460E4060B08747771CA4B737619217",
+        "Inicio": "2026-12-09T13:46:23.7512643Z",
+        "Termino": "2026-12-09T13:46:30.1443508Z"
+      },
+      {
+        "Arquivo": "Desktop-Bloqueados-100.json",
+        "Sha256": "686F44F3AC8699A6D3428A057C09F851E9D0849AD80E77F80DC495DDC3EE8707",
+        "Inicio": "2026-12-09T13:44:33.0600616Z",
+        "Termino": "2026-12-09T13:44:47.5124240Z"
+      },
+      {
+        "Arquivo": "Desktop-Bloqueados-600.json",
+        "Sha256": "167E570BCFED6DE890BDF60D7701C369F6EB4800F1BCCAF79BA8070C8F8DF1B6",
+        "Inicio": "2026-12-09T13:40:11.4023368Z",
+        "Termino": "2026-12-09T13:41:10.5193878Z"
+      },
+      {
+        "Arquivo": "Desktop-Bloqueados-1000.json",
+        "Sha256": "797276F3945ED1285CCD122C6DE137537457FD12E86DC2E80B854B3BE80AC4C8",
+        "Inicio": "2026-12-09T13:40:11.2719579Z",
+        "Termino": "2026-12-09T13:41:47.0370562Z"
+      },
+      {
+        "Arquivo": "Desktop-Simulacao-10.json",
+        "Sha256": "16ECD80A7BAEF9D2F57E1E9126406DA0E969287EDE7C798A34B680B307C8280D",
+        "Inicio": "2026-12-09T13:46:30.3768657Z",
+        "Termino": "2026-12-09T13:46:44.2060149Z"
+      },
+      {
+        "Arquivo": "Desktop-Simulacao-100.json",
+        "Sha256": "A8E13FB641EB6758FC17C9BA8443A569D9FFED4AF2C2E93C21CB9AF4BACC72F2",
+        "Inicio": "2026-12-09T13:44:47.8079554Z",
+        "Termino": "2026-12-09T13:45:52.1997367Z"
+      },
+      {
+        "Arquivo": "Desktop-Simulacao-600.json",
+        "Sha256": "E6EAE1350C0DD0EF48F54FCC8475ADDA0895665F00750F5C83902238A5906F57",
+        "Inicio": "2026-12-09T13:41:10.6755328Z",
+        "Termino": "2026-12-09T13:47:45.6594997Z"
+      },
+      {
+        "Arquivo": "Desktop-Simulacao-1000.json",
+        "Sha256": "BA3467D53D707FC24817C1920386DA9A20789119F580A6138E98BC96AA177F4D",
+        "Inicio": "2026-12-09T13:40:11.2958061Z",
+        "Termino": "2026-12-09T13:50:59.2833653Z"
+      },
+      {
+        "Arquivo": "Desktop-EfeitosFicticios-10.json",
+        "Sha256": "FFD510DE0B6F268AB9EC075F3549A7C06E8DEB04ADCBA931F301A1F99033BE60",
+        "Inicio": "2026-12-09T13:46:44.6084641Z",
+        "Termino": "2026-12-09T13:46:59.4022750Z"
+      },
+      {
+        "Arquivo": "Desktop-EfeitosFicticios-100.json",
+        "Sha256": "C63A627EAE5DD7F5B916F895F64AA43B71E6347E1391F18C47C1590276B6AAB3",
+        "Inicio": "2026-12-09T13:45:52.2442975Z",
+        "Termino": "2026-12-09T13:47:02.8602659Z"
+      },
+      {
+        "Arquivo": "Desktop-EfeitosFicticios-600.json",
+        "Sha256": "62407DBAD9844D3151BC97C8991F34A7102E692B71B41E9D4B523FBEA96FFA31",
+        "Inicio": "2026-12-09T13:41:47.1853276Z",
+        "Termino": "2026-12-09T13:48:53.4125595Z"
+      },
+      {
+        "Arquivo": "Desktop-EfeitosFicticios-1000.json",
+        "Sha256": "4FBB2BCC9210476453BDE22AB8396653B70284BB051783D2610355B0749E3DBB",
+        "Inicio": "2026-12-09T13:40:11.3250095Z",
+        "Termino": "2026-12-09T13:52:33.1483737Z"
+      }
+    ]
+  }
+}
